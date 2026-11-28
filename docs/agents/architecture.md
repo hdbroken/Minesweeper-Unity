@@ -11,4 +11,8 @@
 
 GameInitializer crea Board, GameTimer y GameController, conecta TimerDriver e inicializa BoardView y HudView. Al reiniciar libera la vista y las suscripciones de la partida previa. Board distribuye las minas al construirse, así que el primer clic puede tocar una mina. GameController decide la victoria cuando se revelan todas las celdas seguras y la derrota cuando se revela una mina.
 
+Board cuenta las minas de cada celda segura en sus hasta ocho vecinas inmediatas, incluidas las diagonales. Al revelar una celda vacía, usa la misma vecindad para recorrer las celdas vacías conectadas y revelar las numeradas del borde sin seguir a través de ellas. La expansión respeta las minas, las banderas y las dudas.
+
+Las pruebas del modelo se ejecutan en Unity Test Runner (EditMode → BoardTests) o con `unity test . --mode EditMode --filter BoardTests`.
+
 Las referencias de cámaras, HUD y sesión se editan en escenas y prefabs. Para un cambio de apariencia, comprobar primero el prefab del tema y mantener la lógica compartida de Board y GameController.

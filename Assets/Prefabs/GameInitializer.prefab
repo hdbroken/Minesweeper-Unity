@@ -48,6 +48,5 @@ MonoBehaviour:
   _columns: 10
   _rows: 10
   _mines: 5
-  _proximityRange: 1
   paddingX: 0.5
   paddingY: 5

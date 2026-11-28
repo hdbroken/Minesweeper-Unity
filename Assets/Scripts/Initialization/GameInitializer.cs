@@ -12,7 +12,6 @@ public class GameInitializer : MonoBehaviour
     [SerializeField, Min(1)] private int _columns = 10;
     [SerializeField, Min(1)] private int _rows = 10;
     [SerializeField, Min(0)] private int _mines = 5;
-    [SerializeField, Min(1)] private int _proximityRange = 1;
     [SerializeField] private BoardDecorationSettings _decorationSettings;
 
     [SerializeField] private float paddingX;
@@ -31,7 +30,7 @@ public class GameInitializer : MonoBehaviour
         _hudView = hudview ?? throw new System.ArgumentNullException(nameof(hudview));
 
         Shutdown();
-        Board board = new Board(_columns, _rows, _mines, _proximityRange);
+        Board board = new Board(_columns, _rows, _mines);
         GameTimer gameTimer = new GameTimer();
         _gameController = new GameController(board, gameTimer);
         _boardViewController = new BoardViewController(_gameController);

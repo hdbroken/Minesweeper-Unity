@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 
 /// <summary>
@@ -16,7 +16,6 @@ public class Board
     private int _columns;
     private int _rows;
     private int _mineCount;
-    private int _proximityRange;
 
     private Cell[,] _grid;
     private int _revealedCellsCount = 0;
@@ -38,17 +37,19 @@ public class Board
     public event Action<int, int> OnCellRevealed;
     public event Action<int, int> OnFlagToggled;
 
-    public Board(int columns, int rows, int mineCount, int proximityRange = 1)
+    public Board(int columns, int rows, int mineCount)
     {
         if (columns < 1 || rows < 1 || (long)columns * rows > int.MaxValue)
+        {
             throw new ArgumentOutOfRangeException(nameof(columns));
+        }
         if (mineCount < 0 || mineCount >= (long)columns * rows)
+        {
             throw new ArgumentOutOfRangeException(nameof(mineCount));
-        if (proximityRange < 1) throw new ArgumentOutOfRangeException(nameof(proximityRange));
+        }
         _columns = columns;
         _rows = rows;
         _mineCount = mineCount;
-        _proximityRange = proximityRange;
         _grid = new Cell[_columns, _rows];
         _revealedCellsCount = 0;
         _totalCells = _columns * _rows;
@@ -96,24 +97,38 @@ public class Board
         {
             for (int row = 0; row < _rows; row++)
             {
-                if (_grid[column, row].IsMine) continue;
+                Cell cell = GetCell(column, row);
+                if (cell.IsMine)
+                {
+                    continue;
+                }
 
                 int count = 0;
-                for (int offsetColumn = -_proximityRange; offsetColumn <= _proximityRange; offsetColumn++)
+                foreach ((int neighborColumn, int neighborRow) in GetNeighbors(column, row))
                 {
-                    for (int offsetRow = -_proximityRange; offsetRow <= _proximityRange; offsetRow++)
+                    if (GetCell(neighborColumn, neighborRow).IsMine)
                     {
-                        int neighborColumn = column + offsetColumn;
-                        int neighborRow = row + offsetRow;
-
-                        if (neighborColumn >= 0 && neighborColumn < _columns && neighborRow >= 0 && neighborRow < _rows)
-                        {
-                            if (_grid[neighborColumn, neighborRow].IsMine) count++;
-                        }
+                        count++;
                     }
                 }
 
-                _grid[column, row].SetProximityCount(count);
+                cell.SetProximityCount(count);
+            }
+        }
+    }
+
+    private IEnumerable<(int Column, int Row)> GetNeighbors(int column, int row)
+    {
+        int lastColumn = Math.Min(_columns - 1, column + 1);
+        int lastRow = Math.Min(_rows - 1, row + 1);
+        for (int neighborColumn = Math.Max(0, column - 1); neighborColumn <= lastColumn; neighborColumn++)
+        {
+            for (int neighborRow = Math.Max(0, row - 1); neighborRow <= lastRow; neighborRow++)
+            {
+                if (neighborColumn != column || neighborRow != row)
+                {
+                    yield return (neighborColumn, neighborRow);
+                }
             }
         }
     }
@@ -140,48 +155,40 @@ public class Board
         OnCellRevealed?.Invoke(column, row);
     }
 
-    /// <summary> 
-    /// Automatically reveals neighbors if the cell is safe and proximity = 0.
+    /// <summary>
+    /// Expands from an unmarked zero through adjoining zero cells and reveals their numbered neighbors.
     /// </summary>
     public void AutoRevealCells(Cell startCell, int column, int row)
     {
-        Queue<(Cell, int, int)> queue = new Queue<(Cell, int, int)>();
-        HashSet<(int, int)> visited = new HashSet<(int, int)>();
+        if (startCell.IsMine || startCell.ProximityCount != 0 || startCell.MarkState != CellMarkState.Empty)
+        {
+            return;
+        }
 
-        queue.Enqueue((startCell, column, row));
-        visited.Add((column, row));
+        Queue<(int Column, int Row)> queue = new Queue<(int Column, int Row)>();
+        queue.Enqueue((column, row));
 
         while (queue.Count > 0)
         {
-            (Cell cell, int currentColumn, int currentRow) = queue.Dequeue();
-
-            if (cell.IsMine) continue;
-
-            for (int offsetColumn = -_proximityRange; offsetColumn <= _proximityRange; offsetColumn++)
+            (int currentColumn, int currentRow) = queue.Dequeue();
+            foreach ((int neighborColumn, int neighborRow) in GetNeighbors(currentColumn, currentRow))
             {
-                for (int offsetRow = -_proximityRange; offsetRow <= _proximityRange; offsetRow++)
+                if (neighborColumn == column && neighborRow == row)
                 {
-                    int neighborColumn = currentColumn + offsetColumn;
-                    int neighborRow = currentRow + offsetRow;
+                    continue;
+                }
 
-                    if (neighborColumn >= 0 && neighborColumn < _columns &&
-                        neighborRow >= 0 && neighborRow < _rows)
-                    {
-                        if (!visited.Contains((neighborColumn, neighborRow)))
-                        {
-                            Cell neighborCell = GetCell(neighborColumn, neighborRow);
-                            if (!neighborCell.IsRevealed && neighborCell.MarkState == CellMarkState.Empty)
-                            {
-                                RevealCell(neighborColumn, neighborRow);
-                                visited.Add((neighborColumn, neighborRow));
+                Cell neighbor = GetCell(neighborColumn, neighborRow);
+                if (neighbor.IsRevealed || neighbor.IsMine || neighbor.MarkState != CellMarkState.Empty)
+                {
+                    continue;
+                }
 
-                                if (neighborCell.ProximityCount == 0)
-                                {
-                                    queue.Enqueue((neighborCell, neighborColumn, neighborRow));
-                                }
-                            }
-                        }
-                    }
+                // Revealing before enqueueing also marks the cell as visited.
+                RevealCell(neighborColumn, neighborRow);
+                if (neighbor.ProximityCount == 0)
+                {
+                    queue.Enqueue((neighborColumn, neighborRow));
                 }
             }
         }
