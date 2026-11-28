@@ -1,0 +1,1014 @@
+fileFormatVersion: 2
+guid: 62fa9f4b08fbe4041bc711d4691f8190
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -101376514380470071
+    second: Space-atlas_0
+  - first:
+      213: -7958799015626414492
+    second: Space-atlas_1
+  - first:
+      213: 690765026585660985
+    second: Space-atlas_2
+  - first:
+      213: 7739616070820599727
+    second: Space-atlas_3
+  - first:
+      213: 5229431075332052884
+    second: Space-atlas_4
+  - first:
+      213: -8447832297621065494
+    second: Space-atlas_5
+  - first:
+      213: -3922523920212058876
+    second: Space-atlas_6
+  - first:
+      213: 7507388423613850053
+    second: Space-atlas_7
+  - first:
+      213: -7903856677590879812
+    second: Space-atlas_8
+  - first:
+      213: -27989056052473723
+    second: Space-atlas_9
+  - first:
+      213: -3240236783385588344
+    second: Space-atlas_10
+  - first:
+      213: 1072898285315594
+    second: Space-atlas_11
+  - first:
+      213: 973499192390543473
+    second: Space-atlas_12
+  - first:
+      213: -4824885083589468638
+    second: Space-atlas_13
+  - first:
+      213: -6959270180087201016
+    second: Space-atlas_14
+  - first:
+      213: -1201340072273767800
+    second: Space-atlas_15
+  - first:
+      213: -3259742548193993423
+    second: Space-atlas_16
+  - first:
+      213: -8898967108781067987
+    second: Space-atlas_17
+  - first:
+      213: -7626451557630404858
+    second: Space-atlas_18
+  - first:
+      213: 5559583430805309961
+    second: Space-atlas_19
+  - first:
+      213: 4674488603998529172
+    second: Space-atlas_20
+  - first:
+      213: -1148736351444673499
+    second: Space-atlas_21
+  - first:
+      213: 4284140378724813002
+    second: Space-atlas_22
+  - first:
+      213: 789045392181434630
+    second: Space-atlas_23
+  - first:
+      213: -6920519054350081603
+    second: Space-atlas_24
+  - first:
+      213: 2022325189120659846
+    second: Space-atlas_25
+  - first:
+      213: 2682923684841448901
+    second: Space-atlas_26
+  - first:
+      213: -4505847901235750736
+    second: Space-atlas_27
+  - first:
+      213: 7419918455920781841
+    second: Space-atlas_28
+  - first:
+      213: 7625212159275844026
+    second: Space-atlas_29
+  - first:
+      213: -6024021777847957054
+    second: Space-atlas_30
+  - first:
+      213: -1937784363642655047
+    second: Space-atlas_31
+  - first:
+      213: -37833344333274965
+    second: Space-atlas_32
+  - first:
+      213: 6964976763498595455
+    second: Space-atlas_33
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Space-atlas_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 911
+        width: 357
+        height: 322
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c8e8c7e896d79ef0800000000000000
+      internalID: -101376514380470071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Space-atlas_1
+      rect:
+        serializedVersion: 2
+        x: 393
+        y: 1205
+        width: 12
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 466ebda767aac8190800000000000000
+      internalID: -7958799015626414492
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Space-atlas_2
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 1201
+        width: 21
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93ec6e0c127169900800000000000000
+      internalID: 690765026585660985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Space-atlas_3
+      rect:
+        serializedVersion: 2
+        x: 482
+        y: 1199
+        width: 38
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa79a276fc3a86b60800000000000000
+      internalID: 7739616070820599727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Space-atlas_4
+      rect:
+        serializedVersion: 2
+        x: 547
+        y: 1197
+        width: 19
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4975e863bdba29840800000000000000
+      internalID: 5229431075332052884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Space-atlas_5
+      rect:
+        serializedVersion: 2
+        x: 651
+        y: 905
+        width: 266
+        height: 302
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae0793aa84543ca80800000000000000
+      internalID: -8447832297621065494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Space-atlas_6
+      rect:
+        serializedVersion: 2
+        x: 930
+        y: 893
+        width: 303
+        height: 311
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40d99c8e6456099c0800000000000000
+      internalID: -3922523920212058876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Space-atlas_7
+      rect:
+        serializedVersion: 2
+        x: 1009
+        y: 1205
+        width: 25
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c12264def99f2860800000000000000
+      internalID: 7507388423613850053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Space-atlas_8
+      rect:
+        serializedVersion: 2
+        x: 1115
+        y: 1203
+        width: 52
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb1b8986a3cdf4290800000000000000
+      internalID: -7903856677590879812
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Space-atlas_9
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 621
+        width: 285
+        height: 291
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 580d4601a109c9ff0800000000000000
+      internalID: -27989056052473723
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Space-atlas_10
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 843
+        width: 284
+        height: 358
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88dc52220dd5803d0800000000000000
+      internalID: -3240236783385588344
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Space-atlas_11
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 867
+        width: 19
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a062d299bcfc30000800000000000000
+      internalID: 1072898285315594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Space-atlas_12
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 895
+        width: 27
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 178619f8b50928d00800000000000000
+      internalID: 973499192390543473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Space-atlas_13
+      rect:
+        serializedVersion: 2
+        x: 577
+        y: 883
+        width: 17
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22e919e64909a0db0800000000000000
+      internalID: -4824885083589468638
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Space-atlas_14
+      rect:
+        serializedVersion: 2
+        x: 641
+        y: 618
+        width: 262
+        height: 270
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8030feb94a4bb6f90800000000000000
+      internalID: -6959270180087201016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Space-atlas_15
+      rect:
+        serializedVersion: 2
+        x: 940
+        y: 642
+        width: 289
+        height: 255
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8821ea9b19bf35fe0800000000000000
+      internalID: -1201340072273767800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Space-atlas_16
+      rect:
+        serializedVersion: 2
+        x: 338
+        y: 666
+        width: 300
+        height: 175
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13d9bab5c6113c2d0800000000000000
+      internalID: -3259742548193993423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Space-atlas_17
+      rect:
+        serializedVersion: 2
+        x: 916
+        y: 821
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2138353094808480800000000000000
+      internalID: -8898967108781067987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Space-atlas_18
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 594
+        width: 61
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60717ba07b6692690800000000000000
+      internalID: -7626451557630404858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Space-atlas_19
+      rect:
+        serializedVersion: 2
+        x: 346
+        y: 333
+        width: 278
+        height: 305
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90a4c44acab972d40800000000000000
+      internalID: 5559583430805309961
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Space-atlas_20
+      rect:
+        serializedVersion: 2
+        x: 868
+        y: 624
+        width: 23
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 496a1fb6e9e1fd040800000000000000
+      internalID: 4674488603998529172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Space-atlas_21
+      rect:
+        serializedVersion: 2
+        x: 892
+        y: 626
+        width: 31
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52cdf87ef5ede00f0800000000000000
+      internalID: -1148736351444673499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Space-atlas_22
+      rect:
+        serializedVersion: 2
+        x: 916
+        y: 608
+        width: 22
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac8ccc1e9f2547b30800000000000000
+      internalID: 4284140378724813002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Space-atlas_23
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 316
+        width: 298
+        height: 299
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60912a88a9043fa00800000000000000
+      internalID: 789045392181434630
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Space-atlas_24
+      rect:
+        serializedVersion: 2
+        x: 637
+        y: 318
+        width: 282
+        height: 280
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db12428269065ff90800000000000000
+      internalID: -6920519054350081603
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Space-atlas_25
+      rect:
+        serializedVersion: 2
+        x: 924
+        y: 562
+        width: 18
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6819cd57b0eb01c10800000000000000
+      internalID: 2022325189120659846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Space-atlas_26
+      rect:
+        serializedVersion: 2
+        x: 937
+        y: 568
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c5e47a60e8ab3520800000000000000
+      internalID: 2682923684841448901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Space-atlas_27
+      rect:
+        serializedVersion: 2
+        x: 965
+        y: 315
+        width: 266
+        height: 298
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b857e2f4330871c0800000000000000
+      internalID: -4505847901235750736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Space-atlas_28
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 31
+        width: 323
+        height: 289
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11ae583f588d8f660800000000000000
+      internalID: 7419918455920781841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Space-atlas_29
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 309
+        width: 13
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab140aa0f0232d960800000000000000
+      internalID: 7625212159275844026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Space-atlas_30
+      rect:
+        serializedVersion: 2
+        x: 329
+        y: 0
+        width: 311
+        height: 309
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c9c7241c10666ca0800000000000000
+      internalID: -6024021777847957054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Space-atlas_31
+      rect:
+        serializedVersion: 2
+        x: 673
+        y: 45
+        width: 261
+        height: 264
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9bee5c9536b9b15e0800000000000000
+      internalID: -1937784363642655047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Space-atlas_32
+      rect:
+        serializedVersion: 2
+        x: 959
+        y: 0
+        width: 265
+        height: 309
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba0a95616c6997ff0800000000000000
+      internalID: -37833344333274965
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Space-atlas_33
+      rect:
+        serializedVersion: 2
+        x: 522
+        y: 31
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f740f21e67198a060800000000000000
+      internalID: 6964976763498595455
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Space-atlas_0: -101376514380470071
+      Space-atlas_1: -7958799015626414492
+      Space-atlas_10: -3240236783385588344
+      Space-atlas_11: 1072898285315594
+      Space-atlas_12: 973499192390543473
+      Space-atlas_13: -4824885083589468638
+      Space-atlas_14: -6959270180087201016
+      Space-atlas_15: -1201340072273767800
+      Space-atlas_16: -3259742548193993423
+      Space-atlas_17: -8898967108781067987
+      Space-atlas_18: -7626451557630404858
+      Space-atlas_19: 5559583430805309961
+      Space-atlas_2: 690765026585660985
+      Space-atlas_20: 4674488603998529172
+      Space-atlas_21: -1148736351444673499
+      Space-atlas_22: 4284140378724813002
+      Space-atlas_23: 789045392181434630
+      Space-atlas_24: -6920519054350081603
+      Space-atlas_25: 2022325189120659846
+      Space-atlas_26: 2682923684841448901
+      Space-atlas_27: -4505847901235750736
+      Space-atlas_28: 7419918455920781841
+      Space-atlas_29: 7625212159275844026
+      Space-atlas_3: 7739616070820599727
+      Space-atlas_30: -6024021777847957054
+      Space-atlas_31: -1937784363642655047
+      Space-atlas_32: -37833344333274965
+      Space-atlas_33: 6964976763498595455
+      Space-atlas_4: 5229431075332052884
+      Space-atlas_5: -8447832297621065494
+      Space-atlas_6: -3922523920212058876
+      Space-atlas_7: 7507388423613850053
+      Space-atlas_8: -7903856677590879812
+      Space-atlas_9: -27989056052473723
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

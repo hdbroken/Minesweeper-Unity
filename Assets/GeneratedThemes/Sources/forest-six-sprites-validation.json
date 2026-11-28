@@ -1,0 +1,71 @@
+{
+  "result": "PASS",
+  "frame": 1068,
+  "marks": "Covered caps preserved for flags and questions",
+  "sizes": [
+    {
+      "columns": 8,
+      "rows": 9,
+      "grass": 64,
+      "bottom": 8,
+      "grassVariants": 3,
+      "soilVariants": 3
+    },
+    {
+      "columns": 10,
+      "rows": 12,
+      "grass": 110,
+      "bottom": 10,
+      "grassVariants": 3,
+      "soilVariants": 3
+    },
+    {
+      "columns": 12,
+      "rows": 10,
+      "grass": 108,
+      "bottom": 12,
+      "grassVariants": 3,
+      "soilVariants": 3
+    },
+    {
+      "columns": 4,
+      "rows": 7,
+      "grass": 24,
+      "bottom": 4,
+      "grassVariants": 3,
+      "soilVariants": 3
+    },
+    {
+      "columns": 1,
+      "rows": 13,
+      "grass": 12,
+      "bottom": 1,
+      "grassVariants": 3,
+      "soilVariants": 1
+    },
+    {
+      "columns": 13,
+      "rows": 1,
+      "grass": 0,
+      "bottom": 13,
+      "grassVariants": 0,
+      "soilVariants": 3
+    },
+    {
+      "columns": 1,
+      "rows": 1,
+      "grass": 0,
+      "bottom": 1,
+      "grassVariants": 0,
+      "soilVariants": 1
+    },
+    {
+      "columns": 8,
+      "rows": 9,
+      "grass": 64,
+      "bottom": 8,
+      "grassVariants": 3,
+      "soilVariants": 3
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "reason": "Replaced by approved six forest sprites; direct asset dependencies checked before deletion",
+  "removed": [
+    {
+      "path": "Assets/GeneratedThemes/Art/Forest/TileCovered.png",
+      "guid": "b95f53ee326f8bb4192a3edc5d36b054"
+    },
+    {
+      "path": "Assets/GeneratedThemes/ArtV2/Forest/Covered0.png",
+      "guid": "fcf539cc7f4f48f42bc3e021db1e9072"
+    },
+    {
+      "path": "Assets/GeneratedThemes/ArtV2/Forest/Covered1.png",
+      "guid": "203ff66fc099b2b4eb2f2984cdc3485e"
+    },
+    {
+      "path": "Assets/GeneratedThemes/ArtV2/Forest/Covered2.png",
+      "guid": "66b57b02015b60d40873589ed49177e4"
+    },
+    {
+      "path": "Assets/GeneratedThemes/ArtV2/Forest/Covered3.png",
+      "guid": "568c7f8eff8061c4fb5c2edd978ed85b"
+    }
+  ]
+}

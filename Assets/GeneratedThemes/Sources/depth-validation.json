@@ -1,0 +1,19 @@
+{
+  "editor": "6000.3.5f2",
+  "spriteReview": {
+    "previousPngs": 105,
+    "previousIssues": 34,
+    "finalPngs": 117,
+    "opaqueClippedEdges": 0,
+    "acceptedDetachedDetails": "Beach/Prop0 wave droplets, visually checked"
+  },
+  "checks": [
+    "Covered neighbor creates an inset wall and shadow on the open floor",
+    "Shared walls disappear between revealed neighbors",
+    "GPU material property block matches neighbor mask",
+    "Covered surfaces render above the floor and shadows, with text above both",
+    "Restart disables old depth overlays",
+    "10x12 runtime board inherits depth components from the cell prefab",
+    "Rendered pixels become darker when the shadow layer is enabled"
+  ]
+}

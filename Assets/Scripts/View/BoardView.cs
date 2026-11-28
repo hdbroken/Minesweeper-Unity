@@ -1,140 +1,124 @@
-﻿using System;
-using System.Collections.Generic;
+using System;
 using UnityEngine;
 
-/// <summary> 
-/// Main board view. 
-/// - Initialized with a BoardViewController and a CameraController. 
-/// - Subscribes to BoardViewController event: 
-///   OnCellUpdated: refreshes the visual cell.
-/// - Generates the cell grid using a pool (CellViewPool).
-/// </summary>
+/// <summary>Binds the game model to a cell source; allocation and theme rendering are separate.</summary>
 public class BoardView : MonoBehaviour, IBoardView
 {
     [SerializeField] private Transform _cellsParent;
     [SerializeField] private CellView _cellPrefab;
-
-    private CellViewPool _cellPool;
-    private List<CellView> _activeCells = new List<CellView>();
-
+    [SerializeField] private int _authoredColumns;
+    [SerializeField] private int _authoredRows;
+    [SerializeField] private CellView[] _authoredCells = Array.Empty<CellView>();
+    [SerializeField] private bool _fitCameraToBoard = true;
+    [SerializeField] private Vector2 _layoutBounds;
+    [SerializeField] private float _cellStep;
+    [SerializeField] private BoardDecorationSettings _decorationSettings;
+    [SerializeField] private BoardSurface _boardSurface;
+    private IBoardCellSource _cellSource;
+    private CellView[] _activeCells = Array.Empty<CellView>();
+    private int _columns, _rows;
     private BoardViewController _boardViewController;
-    private float _spacing;
+    public int Columns => _columns;
+    public int Rows => _rows;
+    public int CellCount => _activeCells.Length;
 
-    /// <summary>
-    /// Cleanup when the view is disabled:
-    /// - Unsubscribes from BoardViewController events. 
-    /// </summary>
-    private void OnDisable()
-    {
-        _boardViewController.OnCellUpdated -= UpdateCell;
-        _boardViewController.UnsubscribeEvents();
-    }
-
-    /// <summary>
-    /// Initializes the view with the camera and board controllers.
-    /// - Subscribes to OnCellUpdated. 
-    /// - Initializes the mine counter.
-    /// - Generates the visual grid. 
-    /// - Adjusts the camera to board size.
-    /// </summary>
     public void Init(BoardViewController boardViewController, CameraController cameraController)
     {
         if (cameraController == null) throw new ArgumentNullException(nameof(cameraController));
+        Release();
         _boardViewController = boardViewController ?? throw new ArgumentNullException(nameof(boardViewController));
-
+        GenerateBoard(boardViewController.Columns, boardViewController.Rows);
         _boardViewController.OnCellUpdated += UpdateCell;
-
         _boardViewController.InitializeMineCounter();
-
-        _spacing = _cellPrefab.CellSize * 0.1f; // 10% cell's size
-
-        GenerateBoard(_boardViewController.Columns, _boardViewController.Rows);
-
-        cameraController.FitCameraToBoard(_boardViewController.Rows, _boardViewController.Columns, _cellPrefab.CellSize, _spacing);
+        if (_fitCameraToBoard)
+        {
+            float size = _activeCells[0].CellSize;
+            cameraController.FitCameraToBoard(Rows, Columns, size, size * .1f);
+        }
     }
 
-    /// <summary> 
-    /// Generates the visual grid: 
-    /// - Requests cells from the pool. 
-    /// - Positions them centered on the board.
-    /// - Initializes each cell with its data and click callback. 
-    /// </summary>
+    // Reuses the authored grid or requests pooled prefab instances for a different size.
     public void GenerateBoard(int columns, int rows)
     {
-        ClearBoard();
-
-        int cellsNeeded = columns * rows;
-
-        // Create or ensure pool capacity with the correct size
-        if (_cellPool == null)
+        if (_cellSource == null)
         {
-            _cellPool = new CellViewPool(_cellPrefab, cellsNeeded, _cellsParent);
+            float step = _cellStep > 0 ? _cellStep : _cellPrefab.CellSize * 1.1f;
+            _cellSource = new PrefabBoardCellSource(_cellPrefab, _cellsParent ? _cellsParent : transform,
+                _authoredCells, _authoredColumns, _authoredRows, _layoutBounds, step);
         }
-        else
-        {
-            _cellPool.EnsureCapacity(cellsNeeded);
-        }
-
-        float step = _cellPrefab.CellSize + _spacing;
-
-        // Calculate offset to center the board
-        float offsetX = -(columns - 1) * step / 2f;
-        float offsetY = (rows - 1) * step / 2f;
-
-        // Instantiate visual cells from the pool
+        _activeCells = _cellSource.GetCells(columns, rows);
+        _columns = columns;
+        _rows = rows;
         for (int row = 0; row < rows; row++)
-        {
             for (int column = 0; column < columns; column++)
             {
-                Cell cell = _boardViewController.GetCell(column, row);
-#if UNITY_EDITOR
-                string content = cell.IsMine ? "💣" : cell.ProximityCount.ToString();
-                Debug.Log($"Cell[column: {column},row: {row}] → {content}");
-#endif
-                CellView cellView = _cellPool.Get();
-                cellView.transform.SetParent(_cellsParent, false);
-
-                // Cell's position in world space (centered)
-                cellView.transform.localPosition = new Vector3(column * step + offsetX, -(row * step - offsetY), 0);
-
-                // Initializes the visual cell:
-                // Cell model data, his coordinates on the grid.
-                // and the click callback (HandleCellClick) provided by CellViewController.
-                // When the player clicks
-                // the event is forwared to the controller for handling.
-                cellView.Init(cell, column, row, _boardViewController.CellViewController.HandleCellClick);
-
-                _activeCells.Add(cellView);
+                CellView view = _activeCells[row * columns + column];
+                if (!view) throw new InvalidOperationException($"Missing authored cell {column},{row}.");
+                // Row zero is at the top; recalculate this for every generated grid and pooled reuse.
+                bool isBottomRow = row == rows - 1;
+                view.Init(_boardViewController.GetCell(column, row), column, row,
+                    _boardViewController.CellViewController.HandleCellClick, isBottomRow);
             }
-        }
+        for (int row = 0; row < rows; row++)
+            for (int column = 0; column < columns; column++) RefreshDepthNeighbors(column, row);
+        RefreshDecorations();
+        RefreshBoardSurface();
     }
 
-    public void ClearBoard()
+    public void RefreshBoardSurface()
     {
-        if (_activeCells == null) return;
-
-        foreach (CellView cellView in _activeCells)
+        if (_boardSurface == null)
         {
-            _cellPool?.Return(cellView);
+            return;
         }
-        _activeCells.Clear();
+        int columns = Application.isPlaying ? _columns : _authoredColumns;
+        int rows = Application.isPlaying ? _rows : _authoredRows;
+        float step = _layoutBounds.x > 0 && _layoutBounds.y > 0
+            ? Mathf.Min(_layoutBounds.x / columns, _layoutBounds.y / rows) : _cellStep;
+        _boardSurface.FitGrid(columns, rows, step);
     }
 
-    /// <summary> 
-    /// Refreshes the visual cell at the given coordinates. 
-    /// Triggered when BoardViewController raises OnCellUpdated. 
-    /// </summary>
+    public void SetDecorationSettings(BoardDecorationSettings settings)
+    {
+        if (settings) _decorationSettings = settings;
+    }
+
+    public void RefreshDecorations()
+    {
+        if (!_decorationSettings) return;
+        CellView[] cells = Application.isPlaying ? _activeCells : _authoredCells;
+        bool[] mask = DecorationDistribution.CreateMask(cells.Length,
+            _decorationSettings.DecorationPercentage, _decorationSettings.Seed);
+        for (int i = 0; i < cells.Length; i++)
+            if (cells[i]) cells[i].ConfigureDecoration(mask[i], _decorationSettings.DecorationSize);
+    }
     public void UpdateCell(int column, int row)
     {
-        Cell cell = _boardViewController.GetCell(column, row);
-
-        foreach (CellView cellView in _activeCells)
-        {
-            if (cellView.Column == column && cellView.Row == row)
-            {
-                cellView.UpdateVisual();
-                break;
-            }
-        }
+        _activeCells[row * Columns + column].UpdateVisual();
+        RefreshDepthNeighbors(column, row);
+        RefreshDepthNeighbors(column - 1, row);
+        RefreshDepthNeighbors(column + 1, row);
+        RefreshDepthNeighbors(column, row - 1);
+        RefreshDepthNeighbors(column, row + 1);
     }
+    private bool IsSurfaceExposed(int column, int row) => column >= 0 && column < Columns && row >= 0 && row < Rows
+        && _activeCells[row * Columns + column].IsSurfaceExposed;
+    private void RefreshDepthNeighbors(int column, int row)
+    {
+        if (column < 0 || column >= Columns || row < 0 || row >= Rows) return;
+        _activeCells[row * Columns + column].SetRevealedNeighbors(IsSurfaceExposed(column - 1, row),
+            IsSurfaceExposed(column + 1, row), IsSurfaceExposed(column, row - 1), IsSurfaceExposed(column, row + 1));
+    }
+    public void ClearBoard()
+    {
+        foreach (CellView cell in _activeCells) if (cell) cell.Unbind();
+    }
+    public void Release()
+    {
+        if (_boardViewController != null) _boardViewController.OnCellUpdated -= UpdateCell;
+        _boardViewController = null;
+        ClearBoard();
+    }
+    private void OnDisable() => Release();
 }
+

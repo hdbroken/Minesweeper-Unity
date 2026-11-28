@@ -1,0 +1,650 @@
+fileFormatVersion: 2
+guid: 94eb350e8b477584fba049b2428a1403
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8368846271821961507
+    second: Beach-atlas_0
+  - first:
+      213: 7225874084933874315
+    second: Beach-atlas_1
+  - first:
+      213: -2781957137376123036
+    second: Beach-atlas_2
+  - first:
+      213: 742102036702273427
+    second: Beach-atlas_3
+  - first:
+      213: -6651077794565700876
+    second: Beach-atlas_4
+  - first:
+      213: -7813500898472240881
+    second: Beach-atlas_5
+  - first:
+      213: -1361626884861506947
+    second: Beach-atlas_6
+  - first:
+      213: 725051661887864614
+    second: Beach-atlas_7
+  - first:
+      213: 20497510403678960
+    second: Beach-atlas_8
+  - first:
+      213: 3506132219866666917
+    second: Beach-atlas_9
+  - first:
+      213: 52540043014836123
+    second: Beach-atlas_10
+  - first:
+      213: -5304005016521469440
+    second: Beach-atlas_11
+  - first:
+      213: -4867198921448627576
+    second: Beach-atlas_12
+  - first:
+      213: 2272722566108464060
+    second: Beach-atlas_13
+  - first:
+      213: -8647737629267979428
+    second: Beach-atlas_14
+  - first:
+      213: 3473346169952237942
+    second: Beach-atlas_15
+  - first:
+      213: 2853765980102647287
+    second: Beach-atlas_16
+  - first:
+      213: -5957069346994496869
+    second: Beach-atlas_17
+  - first:
+      213: -6835185337812433014
+    second: Beach-atlas_18
+  - first:
+      213: -5217419049336974022
+    second: Beach-atlas_19
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Beach-atlas_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 875
+        width: 321
+        height: 357
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd62334e7a2ebdb80800000000000000
+      internalID: -8368846271821961507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Beach-atlas_1
+      rect:
+        serializedVersion: 2
+        x: 344
+        y: 933
+        width: 276
+        height: 299
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b823f282236774460800000000000000
+      internalID: 7225874084933874315
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Beach-atlas_2
+      rect:
+        serializedVersion: 2
+        x: 794
+        y: 1185
+        width: 45
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 467655619b08469d0800000000000000
+      internalID: -2781957137376123036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Beach-atlas_3
+      rect:
+        serializedVersion: 2
+        x: 848
+        y: 1189
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39f9bbcded97c4a00800000000000000
+      internalID: 742102036702273427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Beach-atlas_4
+      rect:
+        serializedVersion: 2
+        x: 860
+        y: 1195
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f24c691cff92b3a0800000000000000
+      internalID: -6651077794565700876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Beach-atlas_5
+      rect:
+        serializedVersion: 2
+        x: 918
+        y: 891
+        width: 317
+        height: 332
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f09dd5e945ed09390800000000000000
+      internalID: -7813500898472240881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Beach-atlas_6
+      rect:
+        serializedVersion: 2
+        x: 603
+        y: 1000
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7a453bff878a1de0800000000000000
+      internalID: -1361626884861506947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Beach-atlas_7
+      rect:
+        serializedVersion: 2
+        x: 671
+        y: 877
+        width: 246
+        height: 317
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62ff1ae15a6ef0a00800000000000000
+      internalID: 725051661887864614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Beach-atlas_8
+      rect:
+        serializedVersion: 2
+        x: 345
+        y: 640
+        width: 279
+        height: 280
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f2246a8062d84000800000000000000
+      internalID: 20497510403678960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Beach-atlas_9
+      rect:
+        serializedVersion: 2
+        x: 613
+        y: 907
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a754bc7da848a030800000000000000
+      internalID: 3506132219866666917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Beach-atlas_10
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 640
+        width: 277
+        height: 236
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9f026804e8aab000800000000000000
+      internalID: 52540043014836123
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Beach-atlas_11
+      rect:
+        serializedVersion: 2
+        x: 648
+        y: 648
+        width: 265
+        height: 216
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 002195f0a836466b0800000000000000
+      internalID: -5304005016521469440
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Beach-atlas_12
+      rect:
+        serializedVersion: 2
+        x: 938
+        y: 618
+        width: 295
+        height: 237
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 882e3e35e5c347cb0800000000000000
+      internalID: -4867198921448627576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Beach-atlas_13
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 31
+        width: 333
+        height: 585
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb3c8e9e1255a8f10800000000000000
+      internalID: 2272722566108464060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Beach-atlas_14
+      rect:
+        serializedVersion: 2
+        x: 350
+        y: 337
+        width: 262
+        height: 273
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5314b0a1701df780800000000000000
+      internalID: -8647737629267979428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Beach-atlas_15
+      rect:
+        serializedVersion: 2
+        x: 621
+        y: 359
+        width: 23
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67977f160fdc33030800000000000000
+      internalID: 3473346169952237942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Beach-atlas_16
+      rect:
+        serializedVersion: 2
+        x: 641
+        y: 341
+        width: 282
+        height: 266
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7fddc1cf90d9a9720800000000000000
+      internalID: 2853765980102647287
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Beach-atlas_17
+      rect:
+        serializedVersion: 2
+        x: 961
+        y: 333
+        width: 232
+        height: 281
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9a5606adfc345da0800000000000000
+      internalID: -5957069346994496869
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Beach-atlas_18
+      rect:
+        serializedVersion: 2
+        x: 350
+        y: 23
+        width: 879
+        height: 317
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a874bbd462b8421a0800000000000000
+      internalID: -6835185337812433014
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Beach-atlas_19
+      rect:
+        serializedVersion: 2
+        x: 621
+        y: 337
+        width: 21
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a35d9e784010897b0800000000000000
+      internalID: -5217419049336974022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Beach-atlas_0: -8368846271821961507
+      Beach-atlas_1: 7225874084933874315
+      Beach-atlas_10: 52540043014836123
+      Beach-atlas_11: -5304005016521469440
+      Beach-atlas_12: -4867198921448627576
+      Beach-atlas_13: 2272722566108464060
+      Beach-atlas_14: -8647737629267979428
+      Beach-atlas_15: 3473346169952237942
+      Beach-atlas_16: 2853765980102647287
+      Beach-atlas_17: -5957069346994496869
+      Beach-atlas_18: -6835185337812433014
+      Beach-atlas_19: -5217419049336974022
+      Beach-atlas_2: -2781957137376123036
+      Beach-atlas_3: 742102036702273427
+      Beach-atlas_4: -6651077794565700876
+      Beach-atlas_5: -7813500898472240881
+      Beach-atlas_6: -1361626884861506947
+      Beach-atlas_7: 725051661887864614
+      Beach-atlas_8: 20497510403678960
+      Beach-atlas_9: 3506132219866666917
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

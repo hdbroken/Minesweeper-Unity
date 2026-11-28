@@ -22,6 +22,17 @@ public class BoardViewController
     public bool IsTimerRunning => _gameController.IsTimerRunning;
     public TimeSpan GetTime => _gameController.GetTime();
     public bool IsMarkMode => _gameController.IsMarkMode;
+    public CellInteractionMode InteractionMode => _gameController.InteractionMode;
+    public event Action<CellInteractionMode> OnInteractionModeChanged
+    {
+        add { _gameController.OnInteractionModeChanged += value; }
+        remove { _gameController.OnInteractionModeChanged -= value; }
+    }
+
+    public void SelectMode(CellInteractionMode mode)
+    {
+        _gameController.SetInteractionMode(mode);
+    }
     // Access to board dimensions (without exposing the Board directly).
     public int Rows => _gameController.GetBoardDimensions().Rows; 
     public int Columns => _gameController.GetBoardDimensions().Columns;

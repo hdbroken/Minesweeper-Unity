@@ -13,7 +13,7 @@ public class HamburgerMenuView : MonoBehaviour
     [SerializeField] private Button _mainMenuButton;
     [SerializeField] private Button _settingsButton;
 
-    private void Awake()
+    private void OnEnable()
     {
         if (_restartButton != null) _restartButton.onClick.AddListener(HandleRestart);
         if (_mainMenuButton != null) _mainMenuButton.onClick.AddListener(HandleMainMenu);

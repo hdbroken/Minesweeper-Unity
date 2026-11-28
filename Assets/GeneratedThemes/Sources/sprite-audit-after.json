@@ -1,0 +1,41 @@
+{
+  "examined": 117,
+  "issues": [
+    {
+      "path": "Assets/GeneratedThemes/Art/Beach/Prop0.png",
+      "width": 278,
+      "height": 238,
+      "edge": false,
+      "parts": [
+        {
+          "area": 45278,
+          "left": 5,
+          "right": 272,
+          "top": 5,
+          "bottom": 232
+        },
+        {
+          "area": 824,
+          "left": 16,
+          "right": 47,
+          "top": 76,
+          "bottom": 108
+        },
+        {
+          "area": 540,
+          "left": 55,
+          "right": 79,
+          "top": 75,
+          "bottom": 102
+        },
+        {
+          "area": 307,
+          "left": 81,
+          "right": 100,
+          "top": 46,
+          "bottom": 66
+        }
+      ]
+    }
+  ]
+}

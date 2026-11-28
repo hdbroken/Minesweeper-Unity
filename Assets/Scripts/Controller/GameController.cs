@@ -16,18 +16,20 @@ public enum GameState
 /// - Handles cell clicks: reveal or flag depending on current mode.
 /// - Evaluates win/lose conditions. 
 /// </summary>
-public class GameController
+public class GameController : IDisposable
 {
     private Board _board;
     private GameState _gameState;
-    private bool _isMarkMode = false;
+    private CellInteractionMode _interactionMode = CellInteractionMode.Reveal;
     private bool _mineRevealed = false;
     private GameTimer _timer;
 
     public Action<GameState> OnGameStateChanged;
 
     // Properties exposed to view/controllers
-    public bool IsMarkMode => _isMarkMode;
+    public bool IsMarkMode => _interactionMode == CellInteractionMode.Flag;
+    public CellInteractionMode InteractionMode => _interactionMode;
+    public event Action<CellInteractionMode> OnInteractionModeChanged;
     public bool IsTimerRunning => _timer.IsRunning;
     public Cell GetCell(int column, int row) => _board.GetCell(column, row);
     public int MineCount => _board.MineCount;
@@ -72,7 +74,7 @@ public class GameController
         _timer = timer;
         _gameState = GameState.Playing;
         _mineRevealed = false;
-        _isMarkMode = false;
+        _interactionMode = CellInteractionMode.Reveal;
 
         _board.OnCellRevealed += HandleCellRevealed;
 
@@ -128,11 +130,11 @@ public class GameController
         CheckVictory();
     }
 
-    private void ToggleCellMark(int column, int row)
+    private void ToggleCellMark(int column, int row, CellMarkState mark)
     {
         if (_gameState != GameState.Playing) return;
 
-        _board.ToggleCellMark(column, row);
+        _board.ToggleCellMark(column, row, mark);
     }
 
     /// <summary> 
@@ -194,19 +196,43 @@ public class GameController
 
     public void HandleCellClick(int column, int row)
     {
-        if (_isMarkMode)
-            ToggleCellMark(column, row);
+        if (_interactionMode == CellInteractionMode.Flag)
+        {
+            ToggleCellMark(column, row, CellMarkState.Flag);
+        }
+        else if (_interactionMode == CellInteractionMode.Question)
+        {
+            ToggleCellMark(column, row, CellMarkState.Question);
+        }
         else if (GetCell(column, row).MarkState == CellMarkState.Empty)// Ignore flagged or questioned cells
             RevealCell(column, row);
     }
 
     public void SetMarkMode(bool mark)
     {
-        _isMarkMode = mark;
+        SetInteractionMode(mark ? CellInteractionMode.Flag : CellInteractionMode.Reveal);
+    }
+
+    public void SetInteractionMode(CellInteractionMode mode)
+    {
+        if (mode < CellInteractionMode.Reveal || mode > CellInteractionMode.Question)
+        {
+            throw new ArgumentOutOfRangeException(nameof(mode));
+        }
+
+        if (_interactionMode == mode)
+        {
+            return;
+        }
+
+        _interactionMode = mode;
+        OnInteractionModeChanged?.Invoke(mode);
     }
 
     public (int Rows, int Columns) GetBoardDimensions()
     {
         return (_board.Rows, _board.Columns);
     }
+
+    public void Dispose() => EndGame();
 }

@@ -31,21 +31,19 @@ public class Cell
     public void Reveal() => _isRevealed = true;
     public void Interactable(bool isInteractable) => _isInteractable = isInteractable;
 
-    public void ToggleMark() 
+    public void ToggleMark(CellMarkState mark = CellMarkState.Flag)
     {
-        switch (_markState) 
-        { 
-            case CellMarkState.Empty: 
-                _markState = CellMarkState.Flag;
-                _isInteractable = false;
-                break; 
-            case CellMarkState.Flag:
-                _markState = CellMarkState.Question;
-                _isInteractable = false;
-                break; 
-            case CellMarkState.Question: _markState = CellMarkState.Empty;
-                _isInteractable = true;
-                break;
-        }        
+        if (_isRevealed)
+        {
+            return;
+        }
+
+        if (mark != CellMarkState.Flag && mark != CellMarkState.Question)
+        {
+            throw new System.ArgumentOutOfRangeException(nameof(mark));
+        }
+
+        _markState = _markState == mark ? CellMarkState.Empty : mark;
+        _isInteractable = _markState == CellMarkState.Empty;
     }
 }

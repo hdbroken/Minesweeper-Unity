@@ -20,6 +20,10 @@ public class HudView : MonoBehaviour
     [SerializeField] private TextMeshProUGUI _mineCounterText;
     [SerializeField] private Button _toggleModeButton;
     [SerializeField] private TextMeshProUGUI _modeButtonText;
+    [SerializeField] private bool _showMilliseconds = true;
+    [SerializeField] private Button _revealModeButton;
+    [SerializeField] private Button _questionModeButton;
+    [SerializeField] private ModeButtonState[] _modeButtons;
 
     private BoardViewController _boardViewController;
     private Coroutine _updateTimer;
@@ -47,12 +51,22 @@ public class HudView : MonoBehaviour
 
         _boardViewController = controller ?? throw new ArgumentNullException(nameof(controller));
         _boardViewController.OnMineCounterChanged += UpdateMineCounter;
+        _boardViewController.OnInteractionModeChanged += UpdateModeSelection;
         _updateTimer = StartCoroutine(UpdateTimer());
-        UpdateModeText(false);
+        UpdateModeSelection(_boardViewController.InteractionMode);
+        _boardViewController.InitializeMineCounter();
     }
 
     private void OnEnable()
     {
+        if (_revealModeButton != null)
+        {
+            _revealModeButton.onClick.AddListener(SelectRevealMode);
+        }
+        if (_questionModeButton != null)
+        {
+            _questionModeButton.onClick.AddListener(SelectQuestionMode);
+        }
         if (_toggleModeButton != null)
             _toggleModeButton.onClick.AddListener(OnToggleModeClicked);
 
@@ -69,6 +83,14 @@ public class HudView : MonoBehaviour
 
     private void OnDisable()
     {
+        if (_revealModeButton != null)
+        {
+            _revealModeButton.onClick.RemoveListener(SelectRevealMode);
+        }
+        if (_questionModeButton != null)
+        {
+            _questionModeButton.onClick.RemoveListener(SelectQuestionMode);
+        }
         UnsubscribeFromBoard();
         StopTimerCoroutine();
 
@@ -108,9 +130,29 @@ public class HudView : MonoBehaviour
 
     private void OnToggleModeClicked()
     {
-        bool isMarkMode =_boardViewController.ToggleMarkMode();
-        UpdateModeText(isMarkMode);
+        if (_boardViewController == null)
+        {
+            return;
+        }
+        if (_revealModeButton == null && _questionModeButton == null)
+        {
+            _boardViewController.ToggleMarkMode();
+        }
+        else
+        {
+            _boardViewController.SelectMode(CellInteractionMode.Flag);
+        }
     }    
+
+    public void SelectRevealMode()
+    {
+        _boardViewController?.SelectMode(CellInteractionMode.Reveal);
+    }
+
+    public void SelectQuestionMode()
+    {
+        _boardViewController?.SelectMode(CellInteractionMode.Question);
+    }
 
     private IEnumerator UpdateTimer()
     {
@@ -125,6 +167,7 @@ public class HudView : MonoBehaviour
 
     private string FormatTime(TimeSpan time)
     {
+        if (!_showMilliseconds) return $"{(int)time.TotalMinutes:D2}:{time.Seconds:D2}";
         // Formats time as MM:SS.mmm (e.g. 02:15.347)
         return string.Format("{0:D2}:{1:D2}.{2:D3}",
             time.Minutes,
@@ -134,13 +177,28 @@ public class HudView : MonoBehaviour
 
     private void UpdateMineCounter(int remaining) => _mineCounterText.text = remaining.ToString();
 
-    private void UpdateModeText(bool isMarkMode) => _modeButtonText.text = isMarkMode ? "Mark" : "Reveal";
+    private void UpdateModeSelection(CellInteractionMode mode)
+    {
+        _modeButtonText.text = mode.ToString();
+        if (_modeButtons == null)
+        {
+            return;
+        }
+        foreach (ModeButtonState button in _modeButtons)
+        {
+            if (button != null)
+            {
+                button.SetMode(mode);
+            }
+        }
+    }
 
     private void UnsubscribeFromBoard()
     {
         if (_boardViewController != null)
         {
             _boardViewController.OnMineCounterChanged -= UpdateMineCounter;
+            _boardViewController.OnInteractionModeChanged -= UpdateModeSelection;
             _boardViewController = null;
         }
 

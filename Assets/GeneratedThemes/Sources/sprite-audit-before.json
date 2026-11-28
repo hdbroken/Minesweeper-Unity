@@ -1,0 +1,683 @@
+{
+  "examined": 105,
+  "issues": [
+    {
+      "path": "Assets/GeneratedThemes/Art/Beach/Button.png",
+      "width": 313,
+      "height": 313,
+      "edge": true,
+      "parts": [
+        {
+          "area": 229,
+          "left": 72,
+          "right": 97,
+          "top": 299,
+          "bottom": 312
+        },
+        {
+          "area": 64511,
+          "left": 48,
+          "right": 309,
+          "top": 22,
+          "bottom": 281
+        }
+      ]
+    },
+    {
+      "path": "Assets/GeneratedThemes/Art/Beach/Decor0.png",
+      "width": 313,
+      "height": 313,
+      "edge": false,
+      "parts": [
+        {
+          "area": 36796,
+          "left": 61,
+          "right": 298,
+          "top": 73,
+          "bottom": 283
+        },
+        {
+          "area": 188,
+          "left": 86,
+          "right": 273,
+          "top": 0,
+          "bottom": 0
+        }
+      ]
+    },
+    {
+      "path": "Assets/GeneratedThemes/Art/Beach/Decor2.png",
+      "width": 313,
+      "height": 313,
+      "edge": true,
+      "parts": [
+        {
+          "area": 34669,
+          "left": 29,
+          "right": 260,
+          "top": 82,
+          "bottom": 284
+        }
+      ]
+    },
+    {
+      "path": "Assets/GeneratedThemes/Art/Beach/Decor3.png",
+      "width": 313,
+      "height": 313,
+      "edge": true,
+      "parts": [
+        {
+          "area": 34002,
+          "left": 20,
+          "right": 262,
+          "top": 91,
+          "bottom": 281
+        },
+        {
+          "area": 232,
+          "left": 33,
+          "right": 57,
+          "top": 0,
+          "bottom": 12
+        },
+        {
+          "area": 226,
+          "left": 203,
+          "right": 226,
+          "top": 0,
+          "bottom": 12
+        }
+      ]
+    },
+    {
+      "path": "Assets/GeneratedThemes/Art/Beach/Flag.png",
+      "width": 313,
+      "height": 313,
+      "edge": true,
+      "parts": [
+        {
+          "area": 28857,
+          "left": 57,
+          "right": 282,
+          "top": 64,
+          "bottom": 312
+        },
+        {
+          "area": 368,
+          "left": 299,
+          "right": 312,
+          "top": 240,
+          "bottom": 275
+        }
+      ]
+    },
+    {
+      "path": "Assets/GeneratedThemes/Art/Beach/Foreground.png",
+      "width": 313,
+      "height": 313,
+      "edge": true,
+      "parts": [
+        {
+          "area": 54063,
+          "left": 48,
+          "right": 312,
+          "top": 0,
+          "bottom": 270
+        }
+      ]
+    },
+    {
+      "path": "Assets/GeneratedThemes/Art/Beach/Mascot.png",
+      "width": 313,
+      "height": 313,
+      "edge": true,
+      "parts": [
+        {
+          "area": 45528,
+          "left": 0,
+          "right": 274,
+          "top": 95,
+          "bottom": 312
+        }
+      ]
+    },
+    {
+      "path": "Assets/GeneratedThemes/Art/Beach/Panel.png",
+      "width": 313,
+      "height": 313,
+      "edge": true,
+      "parts": [
+        {
+          "area": 69758,
+          "left": 0,
+          "right": 274,
+          "top": 0,
+          "bottom": 262
+        }
+      ]
+    },
+    {
+      "path": "Assets/GeneratedThemes/Art/Beach/Prop0.png",
+      "width": 313,
+      "height": 313,
+      "edge": true,
+      "parts": [
+        {
+          "area": 764,
+          "left": 0,
+          "right": 10,
+          "top": 180,
+          "bottom": 269
+        },
+        {
+          "area": 45278,
+          "left": 42,
+          "right": 309,
+          "top": 39,
+          "bottom": 266
+        },
+        {
+          "area": 824,
+          "left": 53,
+          "right": 84,
+          "top": 110,
+          "bottom": 142
+        },
+        {
+          "area": 540,
+          "left": 92,
+          "right": 116,
+          "top": 109,
+          "bottom": 136
+        },
+        {
+          "area": 307,
+          "left": 118,
+          "right": 137,
+          "top": 80,
+          "bottom": 100
+        }
+      ]
+    },
+    {
+      "path": "Assets/GeneratedThemes/Art/Beach/TileCovered.png",
+      "width": 313,
+      "height": 313,
+      "edge": true,
+      "parts": [
+        {
+          "area": 64158,
+          "left": 54,
+          "right": 307,
+          "top": 53,
+          "bottom": 312
+        }
+      ]
+    },
+    {
+      "path": "Assets/GeneratedThemes/Art/Beach/Timer.png",
+      "width": 313,
+      "height": 313,
+      "edge": true,
+      "parts": [
+        {
+          "area": 1401,
+          "left": 33,
+          "right": 241,
+          "top": 306,
+          "bottom": 312
+        },
+        {
+          "area": 42378,
+          "left": 26,
+          "right": 245,
+          "top": 25,
+          "bottom": 287
+        }
+      ]
+    },
+    {
+      "path": "Assets/GeneratedThemes/Art/Forest/Button.png",
+      "width": 313,
+      "height": 313,
+      "edge": true,
+      "parts": [
+        {
+          "area": 72248,
+          "left": 35,
+          "right": 312,
+          "top": 26,
+          "bottom": 295
+        }
+      ]
+    },
+    {
+      "path": "Assets/GeneratedThemes/Art/Forest/Decor0.png",
+      "width": 313,
+      "height": 313,
+      "edge": true,
+      "parts": [
+        {
+          "area": 44663,
+          "left": 37,
+          "right": 301,
+          "top": 58,
+          "bottom": 301
+        },
+        {
+          "area": 1790,
+          "left": 52,
+          "right": 282,
+          "top": 0,
+          "bottom": 11
+        }
+      ]
+    },
+    {
+      "path": "Assets/GeneratedThemes/Art/Forest/Decor1.png",
+      "width": 313,
+      "height": 313,
+      "edge": true,
+      "parts": [
+        {
+          "area": 43472,
+          "left": 37,
+          "right": 284,
+          "top": 63,
+          "bottom": 303
+        },
+        {
+          "area": 404,
+          "left": 56,
+          "right": 263,
+          "top": 0,
+          "bottom": 1
+        }
+      ]
+    },
+    {
+      "path": "Assets/GeneratedThemes/Art/Forest/Decor2.png",
+      "width": 313,
+      "height": 313,
+      "edge": true,
+      "parts": [
+        {
+          "area": 41377,
+          "left": 38,
+          "right": 283,
+          "top": 55,
+          "bottom": 306
+        },
+        {
+          "area": 315,
+          "left": 59,
+          "right": 96,
+          "top": 0,
+          "bottom": 10
+        }
+      ]
+    },
+    {
+      "path": "Assets/GeneratedThemes/Art/Forest/Decor3.png",
+      "width": 313,
+      "height": 313,
+      "edge": true,
+      "parts": [
+        {
+          "area": 37896,
+          "left": 25,
+          "right": 283,
+          "top": 93,
+          "bottom": 290
+        },
+        {
+          "area": 1835,
+          "left": 43,
+          "right": 198,
+          "top": 0,
+          "bottom": 14
+        }
+      ]
+    },
+    {
+      "path": "Assets/GeneratedThemes/Art/Forest/Flag.png",
+      "width": 313,
+      "height": 313,
+      "edge": true,
+      "parts": [
+        {
+          "area": 30782,
+          "left": 50,
+          "right": 283,
+          "top": 49,
+          "bottom": 312
+        }
+      ]
+    },
+    {
+      "path": "Assets/GeneratedThemes/Art/Forest/Foreground.png",
+      "width": 313,
+      "height": 313,
+      "edge": true,
+      "parts": [
+        {
+          "area": 52152,
+          "left": 28,
+          "right": 312,
+          "top": 3,
+          "bottom": 276
+        }
+      ]
+    },
+    {
+      "path": "Assets/GeneratedThemes/Art/Forest/Mascot.png",
+      "width": 313,
+      "height": 313,
+      "edge": true,
+      "parts": [
+        {
+          "area": 53355,
+          "left": 19,
+          "right": 284,
+          "top": 51,
+          "bottom": 312
+        }
+      ]
+    },
+    {
+      "path": "Assets/GeneratedThemes/Art/Forest/Prop0.png",
+      "width": 313,
+      "height": 313,
+      "edge": true,
+      "parts": [
+        {
+          "area": 49141,
+          "left": 29,
+          "right": 312,
+          "top": 53,
+          "bottom": 265
+        }
+      ]
+    },
+    {
+      "path": "Assets/GeneratedThemes/Art/Forest/Prop1.png",
+      "width": 313,
+      "height": 313,
+      "edge": true,
+      "parts": [
+        {
+          "area": 35341,
+          "left": 67,
+          "right": 307,
+          "top": 37,
+          "bottom": 269
+        },
+        {
+          "area": 5927,
+          "left": 0,
+          "right": 43,
+          "top": 95,
+          "bottom": 265
+        }
+      ]
+    },
+    {
+      "path": "Assets/GeneratedThemes/Art/Forest/Shovel.png",
+      "width": 313,
+      "height": 313,
+      "edge": true,
+      "parts": [
+        {
+          "area": 29098,
+          "left": 54,
+          "right": 297,
+          "top": 29,
+          "bottom": 292
+        },
+        {
+          "area": 450,
+          "left": 0,
+          "right": 2,
+          "top": 64,
+          "bottom": 257
+        }
+      ]
+    },
+    {
+      "path": "Assets/GeneratedThemes/Art/Forest/TileCovered.png",
+      "width": 313,
+      "height": 313,
+      "edge": true,
+      "parts": [
+        {
+          "area": 68623,
+          "left": 30,
+          "right": 305,
+          "top": 49,
+          "bottom": 312
+        }
+      ]
+    },
+    {
+      "path": "Assets/GeneratedThemes/Art/Forest/TileOpen.png",
+      "width": 313,
+      "height": 313,
+      "edge": true,
+      "parts": [
+        {
+          "area": 61959,
+          "left": 37,
+          "right": 282,
+          "top": 58,
+          "bottom": 312
+        }
+      ]
+    },
+    {
+      "path": "Assets/GeneratedThemes/Art/Space/Button.png",
+      "width": 313,
+      "height": 313,
+      "edge": true,
+      "parts": [
+        {
+          "area": 69821,
+          "left": 44,
+          "right": 312,
+          "top": 27,
+          "bottom": 295
+        }
+      ]
+    },
+    {
+      "path": "Assets/GeneratedThemes/Art/Space/Decor0.png",
+      "width": 313,
+      "height": 313,
+      "edge": true,
+      "parts": [
+        {
+          "area": 45066,
+          "left": 50,
+          "right": 293,
+          "top": 36,
+          "bottom": 303
+        },
+        {
+          "area": 654,
+          "left": 58,
+          "right": 124,
+          "top": 0,
+          "bottom": 11
+        },
+        {
+          "area": 714,
+          "left": 227,
+          "right": 299,
+          "top": 0,
+          "bottom": 11
+        }
+      ]
+    },
+    {
+      "path": "Assets/GeneratedThemes/Art/Space/Decor2.png",
+      "width": 313,
+      "height": 313,
+      "edge": true,
+      "parts": [
+        {
+          "area": 36165,
+          "left": 36,
+          "right": 264,
+          "top": 61,
+          "bottom": 289
+        },
+        {
+          "area": 523,
+          "left": 41,
+          "right": 93,
+          "top": 0,
+          "bottom": 11
+        }
+      ]
+    },
+    {
+      "path": "Assets/GeneratedThemes/Art/Space/Decor3.png",
+      "width": 313,
+      "height": 313,
+      "edge": true,
+      "parts": [
+        {
+          "area": 34548,
+          "left": 13,
+          "right": 270,
+          "top": 70,
+          "bottom": 286
+        },
+        {
+          "area": 2801,
+          "left": 21,
+          "right": 262,
+          "top": 0,
+          "bottom": 11
+        }
+      ]
+    },
+    {
+      "path": "Assets/GeneratedThemes/Art/Space/Flag.png",
+      "width": 313,
+      "height": 313,
+      "edge": true,
+      "parts": [
+        {
+          "area": 31988,
+          "left": 40,
+          "right": 275,
+          "top": 51,
+          "bottom": 312
+        }
+      ]
+    },
+    {
+      "path": "Assets/GeneratedThemes/Art/Space/Mascot.png",
+      "width": 313,
+      "height": 313,
+      "edge": true,
+      "parts": [
+        {
+          "area": 50780,
+          "left": 3,
+          "right": 279,
+          "top": 75,
+          "bottom": 312
+        }
+      ]
+    },
+    {
+      "path": "Assets/GeneratedThemes/Art/Space/Shovel.png",
+      "width": 313,
+      "height": 313,
+      "edge": true,
+      "parts": [
+        {
+          "area": 26486,
+          "left": 53,
+          "right": 291,
+          "top": 28,
+          "bottom": 281
+        },
+        {
+          "area": 227,
+          "left": 0,
+          "right": 1,
+          "top": 63,
+          "bottom": 260
+        }
+      ]
+    },
+    {
+      "path": "Assets/GeneratedThemes/Art/Space/TileCovered.png",
+      "width": 313,
+      "height": 313,
+      "edge": true,
+      "parts": [
+        {
+          "area": 65533,
+          "left": 40,
+          "right": 312,
+          "top": 56,
+          "bottom": 312
+        }
+      ]
+    },
+    {
+      "path": "Assets/GeneratedThemes/Art/Space/TileOpen.png",
+      "width": 313,
+      "height": 313,
+      "edge": true,
+      "parts": [
+        {
+          "area": 54041,
+          "left": 52,
+          "right": 289,
+          "top": 80,
+          "bottom": 308
+        },
+        {
+          "area": 275,
+          "left": 0,
+          "right": 4,
+          "top": 240,
+          "bottom": 299
+        },
+        {
+          "area": 333,
+          "left": 0,
+          "right": 5,
+          "top": 83,
+          "bottom": 145
+        }
+      ]
+    },
+    {
+      "path": "Assets/GeneratedThemes/ArtV2/Beach/Timer.png",
+      "width": 268,
+      "height": 247,
+      "edge": true,
+      "parts": [
+        {
+          "area": 37251,
+          "left": 53,
+          "right": 265,
+          "top": 2,
+          "bottom": 244
+        },
+        {
+          "area": 382,
+          "left": 0,
+          "right": 17,
+          "top": 49,
+          "bottom": 81
+        }
+      ]
+    }
+  ]
+}

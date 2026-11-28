@@ -1,0 +1,858 @@
+fileFormatVersion: 2
+guid: 585b0c88ba816cd499f83a7d58236a73
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7753211986315434881
+    second: Forest-v2-atlas_0
+  - first:
+      213: -3476157517284923892
+    second: Forest-v2-atlas_1
+  - first:
+      213: -7901931008964629902
+    second: Forest-v2-atlas_2
+  - first:
+      213: -5700924629738085602
+    second: Forest-v2-atlas_3
+  - first:
+      213: -3512717971848749695
+    second: Forest-v2-atlas_4
+  - first:
+      213: 3527608997305134827
+    second: Forest-v2-atlas_5
+  - first:
+      213: 3852570957849646833
+    second: Forest-v2-atlas_6
+  - first:
+      213: 7846843006159525535
+    second: Forest-v2-atlas_7
+  - first:
+      213: 5166289860267222253
+    second: Forest-v2-atlas_8
+  - first:
+      213: 7727914330020221757
+    second: Forest-v2-atlas_9
+  - first:
+      213: -3992503459425027615
+    second: Forest-v2-atlas_10
+  - first:
+      213: 5578729852017311769
+    second: Forest-v2-atlas_11
+  - first:
+      213: 4710506118133424956
+    second: Forest-v2-atlas_12
+  - first:
+      213: 3336406241083117596
+    second: Forest-v2-atlas_13
+  - first:
+      213: 3761746558316558569
+    second: Forest-v2-atlas_14
+  - first:
+      213: -943579204683045383
+    second: Forest-v2-atlas_15
+  - first:
+      213: -6975485711036310057
+    second: Forest-v2-atlas_16
+  - first:
+      213: 6805077003063794929
+    second: Forest-v2-atlas_17
+  - first:
+      213: 3804080646166691424
+    second: Forest-v2-atlas_18
+  - first:
+      213: -6128246858410603740
+    second: Forest-v2-atlas_19
+  - first:
+      213: -1905783552085352111
+    second: Forest-v2-atlas_20
+  - first:
+      213: 4355079678121343734
+    second: Forest-v2-atlas_21
+  - first:
+      213: -4756480745508484471
+    second: Forest-v2-atlas_22
+  - first:
+      213: 8866381760352995481
+    second: Forest-v2-atlas_23
+  - first:
+      213: 4871236998128370243
+    second: Forest-v2-atlas_24
+  - first:
+      213: 5934810595411323966
+    second: Forest-v2-atlas_25
+  - first:
+      213: 5989399681407720200
+    second: Forest-v2-atlas_26
+  - first:
+      213: -7644023834546497283
+    second: Forest-v2-atlas_27
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Forest-v2-atlas_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 925
+        width: 326
+        height: 312
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f742e57d6ce076490800000000000000
+      internalID: -7753211986315434881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Forest-v2-atlas_1
+      rect:
+        serializedVersion: 2
+        x: 338
+        y: 929
+        width: 300
+        height: 307
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c06adeec72532cfc0800000000000000
+      internalID: -3476157517284923892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Forest-v2-atlas_2
+      rect:
+        serializedVersion: 2
+        x: 637
+        y: 923
+        width: 291
+        height: 291
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27ae4031d93b65290800000000000000
+      internalID: -7901931008964629902
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Forest-v2-atlas_3
+      rect:
+        serializedVersion: 2
+        x: 914
+        y: 921
+        width: 14
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e13af29014f32e0b0800000000000000
+      internalID: -5700924629738085602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Forest-v2-atlas_4
+      rect:
+        serializedVersion: 2
+        x: 926
+        y: 929
+        width: 285
+        height: 317
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18d13d3ad91504fc0800000000000000
+      internalID: -3512717971848749695
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Forest-v2-atlas_5
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 305
+        width: 335
+        height: 322
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bee28d661b594f030800000000000000
+      internalID: 3527608997305134827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Forest-v2-atlas_6
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 640
+        width: 279
+        height: 263
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f65d96dfd4177530800000000000000
+      internalID: 3852570957849646833
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Forest-v2-atlas_7
+      rect:
+        serializedVersion: 2
+        x: 338
+        y: 638
+        width: 276
+        height: 265
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f969566c32695ec60800000000000000
+      internalID: 7846843006159525535
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Forest-v2-atlas_8
+      rect:
+        serializedVersion: 2
+        x: 638
+        y: 620
+        width: 279
+        height: 284
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de42ee7714952b740800000000000000
+      internalID: 5166289860267222253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Forest-v2-atlas_9
+      rect:
+        serializedVersion: 2
+        x: 930
+        y: 600
+        width: 311
+        height: 304
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d33918f83211f3b60800000000000000
+      internalID: 7727914330020221757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Forest-v2-atlas_10
+      rect:
+        serializedVersion: 2
+        x: 382
+        y: 308
+        width: 256
+        height: 303
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e9f370c147c798c0800000000000000
+      internalID: -3992503459425027615
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Forest-v2-atlas_11
+      rect:
+        serializedVersion: 2
+        x: 659
+        y: 348
+        width: 248
+        height: 252
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9100c573e31ab6d40800000000000000
+      internalID: 5578729852017311769
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Forest-v2-atlas_12
+      rect:
+        serializedVersion: 2
+        x: 878
+        y: 548
+        width: 39
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c33a5ab6b541f5140800000000000000
+      internalID: 4710506118133424956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Forest-v2-atlas_13
+      rect:
+        serializedVersion: 2
+        x: 914
+        y: 592
+        width: 16
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c10d72a9ccb4d4e20800000000000000
+      internalID: 3336406241083117596
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Forest-v2-atlas_14
+      rect:
+        serializedVersion: 2
+        x: 924
+        y: 318
+        width: 289
+        height: 279
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e8b18f6098643430800000000000000
+      internalID: 3761746558316558569
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Forest-v2-atlas_15
+      rect:
+        serializedVersion: 2
+        x: 317
+        y: 0
+        width: 297
+        height: 309
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f5eb6f66bbb7e2f0800000000000000
+      internalID: -943579204683045383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Forest-v2-atlas_16
+      rect:
+        serializedVersion: 2
+        x: 327
+        y: 302
+        width: 8
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7dd1ed914b8123f90800000000000000
+      internalID: -6975485711036310057
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Forest-v2-atlas_17
+      rect:
+        serializedVersion: 2
+        x: 334
+        y: 298
+        width: 9
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1fc1cccba7d707e50800000000000000
+      internalID: 6805077003063794929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Forest-v2-atlas_18
+      rect:
+        serializedVersion: 2
+        x: 354
+        y: 308
+        width: 19
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06e34bb513fcac430800000000000000
+      internalID: 3804080646166691424
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Forest-v2-atlas_19
+      rect:
+        serializedVersion: 2
+        x: 354
+        y: 290
+        width: 15
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42b488c73f714faa0800000000000000
+      internalID: -6128246858410603740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Forest-v2-atlas_20
+      rect:
+        serializedVersion: 2
+        x: 625
+        y: 0
+        width: 290
+        height: 325
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 151ab27e4fb4d85e0800000000000000
+      internalID: -1905783552085352111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Forest-v2-atlas_21
+      rect:
+        serializedVersion: 2
+        x: 932
+        y: 31
+        width: 293
+        height: 284
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6faf1fe94e9507c30800000000000000
+      internalID: 4355079678121343734
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Forest-v2-atlas_22
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 323
+        height: 305
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98a4bfe76f59dfdb0800000000000000
+      internalID: -4756480745508484471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Forest-v2-atlas_23
+      rect:
+        serializedVersion: 2
+        x: 325
+        y: 290
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 998c7d42c37bb0b70800000000000000
+      internalID: 8866381760352995481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Forest-v2-atlas_24
+      rect:
+        serializedVersion: 2
+        x: 329
+        y: 278
+        width: 16
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3428e2aad3c1a9340800000000000000
+      internalID: 4871236998128370243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Forest-v2-atlas_25
+      rect:
+        serializedVersion: 2
+        x: 321
+        y: 128
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3c67b4eaceac5250800000000000000
+      internalID: 5934810595411323966
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Forest-v2-atlas_26
+      rect:
+        serializedVersion: 2
+        x: 133
+        y: 31
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80b152ce64f9e1350800000000000000
+      internalID: 5989399681407720200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Forest-v2-atlas_27
+      rect:
+        serializedVersion: 2
+        x: 1063
+        y: 37
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df89c3f72d8fae590800000000000000
+      internalID: -7644023834546497283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Forest-v2-atlas_0: -7753211986315434881
+      Forest-v2-atlas_1: -3476157517284923892
+      Forest-v2-atlas_10: -3992503459425027615
+      Forest-v2-atlas_11: 5578729852017311769
+      Forest-v2-atlas_12: 4710506118133424956
+      Forest-v2-atlas_13: 3336406241083117596
+      Forest-v2-atlas_14: 3761746558316558569
+      Forest-v2-atlas_15: -943579204683045383
+      Forest-v2-atlas_16: -6975485711036310057
+      Forest-v2-atlas_17: 6805077003063794929
+      Forest-v2-atlas_18: 3804080646166691424
+      Forest-v2-atlas_19: -6128246858410603740
+      Forest-v2-atlas_2: -7901931008964629902
+      Forest-v2-atlas_20: -1905783552085352111
+      Forest-v2-atlas_21: 4355079678121343734
+      Forest-v2-atlas_22: -4756480745508484471
+      Forest-v2-atlas_23: 8866381760352995481
+      Forest-v2-atlas_24: 4871236998128370243
+      Forest-v2-atlas_25: 5934810595411323966
+      Forest-v2-atlas_26: 5989399681407720200
+      Forest-v2-atlas_27: -7644023834546497283
+      Forest-v2-atlas_3: -5700924629738085602
+      Forest-v2-atlas_4: -3512717971848749695
+      Forest-v2-atlas_5: 3527608997305134827
+      Forest-v2-atlas_6: 3852570957849646833
+      Forest-v2-atlas_7: 7846843006159525535
+      Forest-v2-atlas_8: 5166289860267222253
+      Forest-v2-atlas_9: 7727914330020221757
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

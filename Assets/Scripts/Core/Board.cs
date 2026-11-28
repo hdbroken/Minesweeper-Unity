@@ -40,6 +40,11 @@ public class Board
 
     public Board(int columns, int rows, int mineCount, int proximityRange = 1)
     {
+        if (columns < 1 || rows < 1 || (long)columns * rows > int.MaxValue)
+            throw new ArgumentOutOfRangeException(nameof(columns));
+        if (mineCount < 0 || mineCount >= (long)columns * rows)
+            throw new ArgumentOutOfRangeException(nameof(mineCount));
+        if (proximityRange < 1) throw new ArgumentOutOfRangeException(nameof(proximityRange));
         _columns = columns;
         _rows = rows;
         _mineCount = mineCount;
@@ -72,13 +77,6 @@ public class Board
     {
         int placed = 0;
         System.Random rand = new System.Random();
-#if UNITY_EDITOR
-        if (_mineCount == 1)
-        {
-            _grid[1, 0].SetMine(true); // For testing, place a single mine in a known position.
-            placed++;
-        }
-#endif
         while (placed < _mineCount)
             {
                 int column = rand.Next(_columns);
@@ -190,11 +188,11 @@ public class Board
     }
 
     /// <summary>
-    /// Toggles the mark state of a cell (Empty - Flag - Question - Empty).
+    /// Toggles the selected mark directly, without cycling through the other mark.
     /// - Updates flag counter.
     /// - Fires OnFlagToggled event.
     /// </summary>
-    public void ToggleCellMark(int column, int row)
+    public void ToggleCellMark(int column, int row, CellMarkState mark = CellMarkState.Flag)
     {
         Cell cell = GetCell(column, row);
         // 'previousState' stores the cell's state before toggling. 
@@ -204,7 +202,7 @@ public class Board
         // if ToggleFlag is called rapidly
         CellMarkState previousState = cell.MarkState;
 
-        cell.ToggleMark();
+        cell.ToggleMark(mark);
 
         if (cell.MarkState == CellMarkState.Flag && previousState != CellMarkState.Flag)
             _flagsCount++;

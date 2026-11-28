@@ -1,6 +1,7 @@
 ﻿using UnityEngine;
 using TMPro;
 using System;
+using UnityEngine.EventSystems;
 
 /// <summary> 
 /// Visual representation of a single board cell.
@@ -13,6 +14,7 @@ public class CellView : MonoBehaviour
 {
     [SerializeField] private TextMeshPro _txtCellInfo;
     [SerializeField] private SpriteRenderer _cellSpriteRenderer;
+    [SerializeField] private CellPresentation _presentation;
 
     [Header("Sprites")]
     [SerializeField] private Sprite _flagSprite;
@@ -29,6 +31,24 @@ public class CellView : MonoBehaviour
     public int Column => _column;
     public int Row => _row;
     public float CellSize => _cellSpriteRenderer != null ? _cellSpriteRenderer.bounds.size.x : 1f;
+    public bool IsSurfaceExposed => _cell != null && (_presentation ? _presentation.IsSurfaceExposed(_cell) : _cell.IsRevealed);
+
+    public void ConfigureDecoration(bool visible, float size)
+    {
+        if (_presentation) _presentation.ConfigureDecoration(visible, size);
+    }
+
+    public void SetRevealedNeighbors(bool left, bool right, bool top, bool bottom)
+    {
+        if (_presentation) _presentation.SetRevealedNeighbors(left, right, top, bottom);
+    }
+
+    public void Unbind()
+    {
+        _cell = null;
+        _onCellClicked = null;
+        if (_presentation != null) _presentation.ResetVisual();
+    }
 
     /// <summary> 
     /// Initializes the visual cell:
@@ -37,12 +57,13 @@ public class CellView : MonoBehaviour
     /// - Registers the click callback (provided by CellViewController).
     /// - Refreshes initial appearance. 
     /// </summary>
-    public void Init(Cell cell, int column, int row, Action<int, int> onCellClickCallBack)
+    public void Init(Cell cell, int column, int row, Action<int, int> onCellClickCallBack, bool isBottomRow = false)
     {
         _cell = cell ?? throw new System.ArgumentNullException(nameof(cell));
 
         _column = column;
         _row = row;
+        if (_presentation != null) _presentation.ConfigureCoordinates(column, row, isBottomRow);
         _onCellClicked = onCellClickCallBack ?? throw new System.ArgumentNullException(nameof(onCellClickCallBack));
 
         UpdateVisual();
@@ -55,11 +76,36 @@ public class CellView : MonoBehaviour
     /// </summary>
     private void OnMouseDown()
     {
+        if (IsPointerOverUI()) return;
+
         if (_cell == null) return;
 
         if (_cell.IsRevealed) return;
 
         _onCellClicked?.Invoke(_column, _row);
+    }
+
+    /// <summary>
+    /// Detects if the current pointer or touch is over a UI element.
+    /// Works for both PC and Mobile.
+    /// </summary>
+    private bool IsPointerOverUI()
+    {
+        if (EventSystem.current == null) return false;
+
+        // Check for mouse pointer
+        if (EventSystem.current.IsPointerOverGameObject())
+            return true;
+
+        // Check for mobile touches
+        if (Input.touchCount > 0)
+        {
+            Touch touch = Input.GetTouch(0);
+            if (EventSystem.current.IsPointerOverGameObject(touch.fingerId))
+                return true;
+        }
+
+        return false;
     }
 
     /// <summary>
@@ -73,7 +119,11 @@ public class CellView : MonoBehaviour
     {
         if (_cell == null) return;
 
-        if (!_cell.IsInteractable) return;
+        if (_presentation != null)
+        {
+            _presentation.Render(_cell);
+            return;
+        }
 
         if (_txtCellInfo == null) return;
 
@@ -88,7 +138,6 @@ public class CellView : MonoBehaviour
                 _cellSpriteRenderer.color = Color.white; // Change color to indicate revealed state
                 _txtCellInfo.text = _cell.ProximityCount > 0 ? _cell.ProximityCount.ToString() : string.Empty;
             }
-            _cell.Interactable(false); // Once revealed, it should not be interactable anymore
         }
         else
         {

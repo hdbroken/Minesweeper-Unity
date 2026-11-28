@@ -1,0 +1,52 @@
+[
+  {
+    "width": 512,
+    "height": 1024,
+    "safeArea": "(x:0.00, y:37.60, width:512.00, height:934.43)",
+    "variantSprites": 4,
+    "cells": 72,
+    "layout": "PASS",
+    "tmp": "PASS",
+    "dotween": "1.3.045"
+  },
+  {
+    "width": 1080,
+    "height": 1920,
+    "safeArea": "(x:0.00, y:70.50, width:1080.00, height:1752.05)",
+    "variantSprites": 4,
+    "cells": 72,
+    "layout": "PASS",
+    "tmp": "PASS",
+    "dotween": "1.3.045"
+  },
+  {
+    "width": 1080,
+    "height": 2340,
+    "safeArea": "(x:0.00, y:85.92, width:1080.00, height:2135.31)",
+    "variantSprites": 4,
+    "cells": 72,
+    "layout": "PASS",
+    "tmp": "PASS",
+    "dotween": "1.3.045"
+  },
+  {
+    "width": 1536,
+    "height": 2048,
+    "safeArea": "(x:0.00, y:75.20, width:1536.00, height:1868.86)",
+    "variantSprites": 4,
+    "cells": 72,
+    "layout": "PASS",
+    "tmp": "PASS",
+    "dotween": "1.3.045"
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "safeArea": "(x:0.00, y:39.65, width:1920.00, height:985.53)",
+    "variantSprites": 4,
+    "cells": 72,
+    "layout": "PASS",
+    "tmp": "PASS",
+    "dotween": "1.3.045"
+  }
+]
