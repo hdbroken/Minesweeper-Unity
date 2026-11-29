@@ -102,7 +102,10 @@ public class MainMenuView : MonoBehaviour
 
         _lastScreenSize = screenSize;
         _lastSafeArea = safeArea;
-        ApplySafeArea(safeArea, screenSize);
+        Resolution native = Screen.currentResolution;
+        Rect scaledSafeArea = GeneratedThemes.ResponsiveGamePanel.FitSafeArea(
+            screenSize.x, screenSize.y, safeArea, new Vector2(native.width, native.height));
+        ApplySafeArea(scaledSafeArea, screenSize);
     }
 
     private void ApplySafeArea(Rect safeArea, Vector2Int screenSize)

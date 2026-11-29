@@ -10,9 +10,104 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
+using UnityEngine.UI;
 
 public class SessionLifecycleTests
 {
+    [UnityTest]
+    public IEnumerator BuildMenuRoutesPresetAndCustomGamesWithoutStaleState()
+    {
+        yield return new EnterPlayMode();
+        yield return SceneManager.LoadSceneAsync(0);
+        const string menuPath = "Assets/Scenes/MainScene.unity";
+        Assert.That(SceneManager.GetActiveScene().path, Is.EqualTo(menuPath));
+
+        StartFromSetup(MatchDifficulty.Easy, MatchTheme.Beach);
+        yield return WaitForScene("Beach");
+        MonoBehaviour beach = FindComponent("AuthoredGameSession");
+        var initializer = SerializedReference<MonoBehaviour>(beach, "_initializer");
+        object preset = Read(initializer, "GameController");
+        var request = (MatchConfiguration)Read(beach, "ActiveRequest");
+        Assert.That(request.Difficulty, Is.EqualTo(MatchDifficulty.Easy));
+        Assert.That(request.Theme, Is.EqualTo(MatchTheme.Beach));
+        AssertConfiguredMatch(beach, SerializedReference<MonoBehaviour>(beach, "_board"), preset, request);
+        Call(preset, "SetMarkMode", true);
+        Call(preset, "HandleCellClick", 0, 0);
+        Assert.That(Read(preset, "FlagCount"), Is.EqualTo(1));
+        MonoBehaviour beachHud = SerializedReference<MonoBehaviour>(beach, "_hud");
+        ClickButton(beachHud, "_hamburgerButton");
+        ClickButton(SerializedReference<MonoBehaviour>(beachHud, "_hamburgerMenu"), "_mainMenuButton");
+        Assert.That(Read(preset, "IsTimerRunning"), Is.False);
+        yield return WaitForScene("MainScene");
+        Assert.That(FindComponents("AuthoredGameSession"), Is.Empty);
+
+        StartFromSetup(MatchDifficulty.Custom, MatchTheme.Forest, 6, 16, 18);
+        yield return WaitForScene("Forest");
+        MonoBehaviour forest = FindComponent("AuthoredGameSession");
+        request = (MatchConfiguration)Read(forest, "ActiveRequest");
+        Assert.That((request.Difficulty, request.Theme, request.Rows, request.Columns, request.MineCount),
+            Is.EqualTo((MatchDifficulty.Custom, MatchTheme.Forest, 6, 16, 18)));
+        yield return VerifyConfiguredTheme(request, returnsToMainMenu: true);
+        yield return WaitForScene("MainScene");
+
+        StartFromSetup(MatchDifficulty.Hard, MatchTheme.Space);
+        yield return WaitForScene("Space");
+        MonoBehaviour space = FindComponent("AuthoredGameSession");
+        request = (MatchConfiguration)Read(space, "ActiveRequest");
+        Assert.That((request.Difficulty, request.Theme, request.Rows, request.Columns, request.MineCount),
+            Is.EqualTo((MatchDifficulty.Hard, MatchTheme.Space, 16, 16, 55)));
+        AssertConfiguredMatch(space, SerializedReference<MonoBehaviour>(space, "_board"),
+            Read(SerializedReference<MonoBehaviour>(space, "_initializer"), "GameController"), request);
+        yield return new ExitPlayMode();
+    }
+
+    private static void StartFromSetup(
+        MatchDifficulty difficulty, MatchTheme theme, int rows = 0, int columns = 0, int mines = 0)
+    {
+        MonoBehaviour menu = FindComponent("MainMenuView");
+        using var bindings = new SerializedObject(menu);
+        Assert.That(((GameObject)bindings.FindProperty("_mainPage").objectReferenceValue).activeInHierarchy, Is.True);
+        Assert.That(((GameObject)bindings.FindProperty("_setupPage").objectReferenceValue).activeInHierarchy, Is.False);
+        Press((Button)bindings.FindProperty("_playButton").objectReferenceValue);
+        if (difficulty != MatchDifficulty.Easy)
+        {
+            Press((Button)bindings.FindProperty("_difficultyButtons")
+                .GetArrayElementAtIndex((int)difficulty).objectReferenceValue);
+        }
+
+        if (theme != MatchTheme.Beach)
+        {
+            Press((Button)bindings.FindProperty("_themeButtons").GetArrayElementAtIndex((int)theme).objectReferenceValue);
+        }
+
+        if (difficulty == MatchDifficulty.Custom)
+        {
+            ((TMP_InputField)bindings.FindProperty("_rows").objectReferenceValue).text = rows.ToString();
+            ((TMP_InputField)bindings.FindProperty("_columns").objectReferenceValue).text = columns.ToString();
+            ((TMP_InputField)bindings.FindProperty("_mines").objectReferenceValue).text = mines.ToString();
+        }
+
+        Press((Button)bindings.FindProperty("_startButton").objectReferenceValue);
+    }
+
+    private static void Press(Button button)
+    {
+        Assert.That(button.isActiveAndEnabled && button.interactable, Is.True, button.name);
+        button.onClick.Invoke();
+    }
+
+    private static IEnumerator WaitForScene(string expected)
+    {
+        float deadline = Time.realtimeSinceStartup + 10f;
+        while (SceneManager.GetActiveScene().name != expected && Time.realtimeSinceStartup < deadline)
+        {
+            yield return null;
+        }
+
+        Assert.That(SceneManager.GetActiveScene().name, Is.EqualTo(expected));
+        yield return null;
+    }
+
     [UnityTest]
     public IEnumerator MainSceneProcessesRepeatedNavigationAndKeepsTheFinishedBoard()
     {
@@ -263,7 +358,7 @@ public class SessionLifecycleTests
         };
     }
 
-    private static IEnumerator VerifyConfiguredTheme(MatchConfiguration request)
+    private static IEnumerator VerifyConfiguredTheme(MatchConfiguration request, bool returnsToMainMenu = false)
     {
         MonoBehaviour root = FindComponent("AuthoredGameSession");
         var initializer = SerializedReference<MonoBehaviour>(root, "_initializer");
@@ -338,7 +433,10 @@ public class SessionLifecycleTests
             Assert.That(Call(controller, "GetTime"), Is.EqualTo(stoppedTime));
         }
 
-        returnEvent.RemoveEventHandler(root, onExit);
+        if (!returnsToMainMenu)
+        {
+            returnEvent.RemoveEventHandler(root, onExit);
+        }
     }
 
     private static void AssertConfiguredMatch(
