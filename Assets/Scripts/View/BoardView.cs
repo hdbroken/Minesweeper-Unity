@@ -111,7 +111,17 @@ public class BoardView : MonoBehaviour, IBoardView
     }
     public void ClearBoard()
     {
-        foreach (CellView cell in _activeCells) if (cell) cell.Unbind();
+        foreach (CellView cell in _activeCells)
+        {
+            if (cell)
+            {
+                cell.Unbind();
+                cell.gameObject.SetActive(false);
+            }
+        }
+        _activeCells = Array.Empty<CellView>();
+        _columns = 0;
+        _rows = 0;
     }
     public void Release()
     {

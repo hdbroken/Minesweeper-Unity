@@ -1,9 +1,9 @@
+using System;
 using UnityEngine;
 
 public class GameInitializer : MonoBehaviour
 {
     private GameController _gameController;
-    private CameraController _cameraController;
     private BoardViewController _boardViewController;
     private BoardView _boardView;
     private HudView _hudView;
@@ -26,25 +26,56 @@ public class GameInitializer : MonoBehaviour
 
     public void InitializeGame(BoardView boardview, HudView hudview)
     {
-        _boardView = boardview ?? throw new System.ArgumentNullException(nameof(boardview));
-        _hudView = hudview ?? throw new System.ArgumentNullException(nameof(hudview));
+        if (!boardview)
+        {
+            throw new ArgumentNullException(nameof(boardview));
+        }
+        if (!hudview)
+        {
+            throw new ArgumentNullException(nameof(hudview));
+        }
 
         Shutdown();
-        Board board = new Board(_columns, _rows, _mines);
-        GameTimer gameTimer = new GameTimer();
-        _gameController = new GameController(board, gameTimer);
-        _boardViewController = new BoardViewController(_gameController);
-        _timerDriver.Initialize(gameTimer);
-        _cameraController = new CameraController(Camera.main, paddingX, paddingY);
 
-        _boardView.SetDecorationSettings(_decorationSettings);
-        _boardView.Init(_boardViewController, _cameraController);
-        _hudView.Init(_boardViewController);
+        _boardView = boardview;
+        _hudView = hudview;
+        try
+        {
+            Board board = new Board(_columns, _rows, _mines);
+            GameTimer gameTimer = new GameTimer();
+            _gameController = new GameController(board, gameTimer);
+            _boardViewController = new BoardViewController(_gameController);
+            _timerDriver.Initialize(gameTimer);
+            CameraController cameraController = new CameraController(Camera.main, paddingX, paddingY);
+
+            _boardView.SetDecorationSettings(_decorationSettings);
+            _boardView.Init(_boardViewController, cameraController);
+            _hudView.Init(_boardViewController);
+        }
+        catch
+        {
+            Shutdown();
+            throw;
+        }
     }
 
     public void Shutdown()
     {
-        _boardView?.Release();
+        if (_timerDriver)
+        {
+            _timerDriver.Release();
+        }
+        if (_hudView)
+        {
+            _hudView.Release();
+        }
+        if (_boardView)
+        {
+            _boardView.Release();
+        }
+
+        _hudView = null;
+        _boardView = null;
         _boardViewController?.UnsubscribeEvents();
         _boardViewController = null;
         _gameController?.Dispose();

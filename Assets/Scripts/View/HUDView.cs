@@ -46,8 +46,7 @@ public class HudView : MonoBehaviour
         if (_toggleModeButton == null) throw new ArgumentNullException(nameof(_toggleModeButton));
         if (_modeButtonText == null) throw new ArgumentNullException(nameof(_modeButtonText));
 
-        UnsubscribeFromBoard();
-        StopTimerCoroutine();
+        Release();
 
         _boardViewController = controller ?? throw new ArgumentNullException(nameof(controller));
         _boardViewController.OnMineCounterChanged += UpdateMineCounter;
@@ -91,8 +90,7 @@ public class HudView : MonoBehaviour
         {
             _questionModeButton.onClick.RemoveListener(SelectQuestionMode);
         }
-        UnsubscribeFromBoard();
-        StopTimerCoroutine();
+        Release();
 
         if (_toggleModeButton != null)
             _toggleModeButton.onClick.RemoveListener(OnToggleModeClicked);
@@ -108,11 +106,11 @@ public class HudView : MonoBehaviour
         }
     }
 
-    private void OnDestroy()
+    /// <summary>Releases the session binding while preserving the HUD navigation events.</summary>
+    public void Release()
     {
-        // Failsafe for cases where the object is destroyed without a clean disable path.
-        UnsubscribeFromBoard();
         StopTimerCoroutine();
+        UnsubscribeFromBoard();
     }
 
     private void HandleRestartSelected() => OnRestartRequested?.Invoke();
