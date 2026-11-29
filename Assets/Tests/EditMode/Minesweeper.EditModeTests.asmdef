@@ -1,7 +1,9 @@
 {
     "name": "Minesweeper.EditModeTests",
     "references": [
-        "Minesweeper.Core"
+        "Minesweeper.Core",
+        "UnityEngine.UI",
+        "Unity.TextMeshPro"
     ],
     "includePlatforms": [
         "Editor"

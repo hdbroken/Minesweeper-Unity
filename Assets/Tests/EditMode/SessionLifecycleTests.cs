@@ -34,7 +34,7 @@ public class SessionLifecycleTests
 
         for (int cycle = 0; cycle < 3; cycle++)
         {
-            ClickButton(menu, "_startButton");
+            Call(manager, "StartGame");
             object session = Read(initializer, "GameController");
             AssertCleanSession(session, board, result);
             Assert.That(menu.gameObject.activeInHierarchy, Is.False);
