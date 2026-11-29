@@ -125,7 +125,7 @@ public class SessionLifecycleTests
         var hamburger = SerializedReference<MonoBehaviour>(hud, "_hamburgerMenu");
         var result = SerializedReference<Component>(hud, "_resultText");
         var timer = SerializedReference<Component>(hud, "_timerText");
-        Call(initializer, "ConfigureBoard", 2, 1, 1);
+        Call(initializer, "ConfigureBoard", 4, 1, 1);
         Assert.That(hud.gameObject.activeInHierarchy, Is.False);
         Assert.That(FindComponents("CellView"), Is.Empty);
 
@@ -144,14 +144,12 @@ public class SessionLifecycleTests
             {
                 yield return null;
                 bool won = cycle == 0;
-                var firstCell = (Cell)Call(session, "GetCell", 0, 0);
-                int clickedColumn = firstCell.IsMine == won ? 1 : 0;
-                Call(session, "HandleCellClick", clickedColumn, 0);
+                PlayToResult(session, columns: 4, rows: 1, win: won);
 
                 Assert.That(Read(session, "State").ToString(), Is.EqualTo(won ? "Won" : "Lost"));
                 Assert.That(Read(initializer, "GameController"), Is.SameAs(session));
                 Assert.That(board.gameObject.activeInHierarchy, Is.True);
-                Assert.That(FindComponents("CellView"), Has.Length.EqualTo(2));
+                Assert.That(FindComponents("CellView"), Has.Length.EqualTo(4));
                 Assert.That(result.gameObject.activeInHierarchy, Is.True);
                 Assert.That(Read(result, "text"), Is.EqualTo(won ? "Victory!" : "Game Over"));
                 var stoppedTime = (TimeSpan)Call(session, "GetTime");
@@ -164,7 +162,7 @@ public class SessionLifecycleTests
                 Assert.That(Read(result, "isTextOverflowing"), Is.False);
                 Assert.That(Call(session, "GetTime"), Is.EqualTo(stoppedTime));
                 Assert.That(Read(session, "FlagCount"), Is.Zero);
-                for (int column = 0; column < 2; column++)
+                for (int column = 0; column < 4; column++)
                 {
                     Assert.That(((Cell)Call(session, "GetCell", column, 0)).IsRevealed, Is.True);
                 }
@@ -248,17 +246,7 @@ public class SessionLifecycleTests
             if (cycle < 2)
             {
                 bool won = cycle == 0;
-                for (int row = 0; row < rows; row++)
-                {
-                    for (int column = 0; column < columns; column++)
-                    {
-                        var cell = (Cell)Call(session, "GetCell", column, row);
-                        if (cell.IsMine != won && !cell.IsRevealed)
-                        {
-                            Call(session, "HandleCellClick", column, row);
-                        }
-                    }
-                }
+                PlayToResult(session, columns, rows, won);
 
                 Assert.That(Read(session, "State").ToString(), Is.EqualTo(won ? "Won" : "Lost"));
                 Assert.That(Read(status, "text"), Is.EqualTo(won ? "¡Victoria!" : "Fin de partida"));
@@ -383,17 +371,7 @@ public class SessionLifecycleTests
         {
             object controller = Read(initializer, "GameController");
             bool won = cycle == 0;
-            for (int row = 0; row < request.Rows; row++)
-            {
-                for (int column = 0; column < request.Columns; column++)
-                {
-                    var cell = (Cell)Call(controller, "GetCell", column, row);
-                    if (cell.IsMine != won && !cell.IsRevealed)
-                    {
-                        Call(controller, "HandleCellClick", column, row);
-                    }
-                }
-            }
+            PlayToResult(controller, request.Columns, request.Rows, won);
 
             Assert.That(Read(controller, "State").ToString(), Is.EqualTo(won ? "Won" : "Lost"));
             Assert.That(Read(controller, "IsTimerRunning"), Is.False);
@@ -481,15 +459,40 @@ public class SessionLifecycleTests
         return parent.GetComponentsInChildren<TMP_Text>(true).Single(component => component.name == objectName);
     }
 
+    private static void PlayToResult(object controller, int columns, int rows, bool win)
+    {
+        if (!win)
+        {
+            // Protect a safe neighbor from expansion so the opening cannot finish the game.
+            Call(controller, "SetInteractionMode", CellInteractionMode.Question);
+            Call(controller, "HandleCellClick", 1, 0);
+            Call(controller, "SetInteractionMode", CellInteractionMode.Reveal);
+        }
+
+        Call(controller, "HandleCellClick", 0, 0);
+
+        for (int row = 0; row < rows; row++)
+        {
+            for (int column = 0; column < columns; column++)
+            {
+                var cell = (Cell)Call(controller, "GetCell", column, row);
+                if (cell.IsMine != win && !cell.IsRevealed)
+                {
+                    Call(controller, "HandleCellClick", column, row);
+                }
+            }
+        }
+    }
+
     private static void AssertCleanSession(object session, MonoBehaviour board, Component result)
     {
         Assert.That(Read(session, "State").ToString(), Is.EqualTo("Playing"));
         Assert.That(Call(session, "GetTime"), Is.EqualTo(TimeSpan.Zero));
         Assert.That(Read(session, "IsTimerRunning"), Is.True);
         Assert.That(Read(session, "InteractionMode").ToString(), Is.EqualTo("Reveal"));
-        Assert.That(Read(board, "CellCount"), Is.EqualTo(2));
+        Assert.That(Read(board, "CellCount"), Is.EqualTo(4));
         Assert.That(result.gameObject.activeSelf, Is.False);
-        for (int column = 0; column < 2; column++)
+        for (int column = 0; column < 4; column++)
         {
             var cell = (Cell)Call(session, "GetCell", column, 0);
             Assert.That(cell.IsRevealed, Is.False);
@@ -531,16 +534,7 @@ public class SessionLifecycleTests
         Assert.That(status, Is.Not.Null);
         object themedController = Read(initializer, "GameController");
         Assert.That(themedController, Is.Not.Null);
-        for (int row = 0; row < (int)Read(board, "Rows"); row++)
-        {
-            for (int column = 0; column < (int)Read(board, "Columns"); column++)
-            {
-                if (((Cell)Call(themedController, "GetCell", column, row)).IsMine)
-                {
-                    Call(themedController, "HandleCellClick", column, row);
-                }
-            }
-        }
+        PlayToResult(themedController, (int)Read(board, "Columns"), (int)Read(board, "Rows"), win: false);
         yield return null;
         Assert.That(Read(themedController, "State").ToString(), Is.EqualTo("Lost"));
         Assert.That(Read(status, "text"), Is.EqualTo("Fin de partida"));
@@ -602,7 +596,7 @@ public class SessionLifecycleTests
         yield return null;
         Assert.That(Call(currentController, "GetTime"), Is.EqualTo(stoppedTime));
 
-        Call(initializer, "ConfigureBoard", 3, 2, 1);
+        Call(initializer, "ConfigureBoard", 3, 2, 0);
         Call(initializer, "InitializeGame", board, hud);
         MonoBehaviour[] pooledCells = FindComponents("CellView");
         Assert.That(pooledCells, Has.Length.EqualTo(6));

@@ -10,7 +10,7 @@ public class GameControllerTerminalTests
     [TestCase(false, "Lost")]
     public void TerminalResultFreezesBoardAndClock(bool win, string expectedResult)
     {
-        var board = new Board(2, 2, 2);
+        var board = new Board(5, 1, 2, seed: 3);
         var timer = new GameTimer();
         Type controllerType = Type.GetType("GameController, Assembly-CSharp", throwOnError: true);
         using var controller = (IDisposable)Activator.CreateInstance(controllerType, board, timer);
@@ -23,16 +23,18 @@ public class GameControllerTerminalTests
         MethodInfo setMode = controllerType.GetMethod("SetInteractionMode");
         void SelectMode(CellInteractionMode mode) => setMode.Invoke(controller, new object[] { mode });
 
-        var positions = new[] { (0, 0), (0, 1), (1, 0), (1, 1) };
+        var positions = new[] { (0, 0), (1, 0), (2, 0), (3, 0), (4, 0) };
         Cell[] cells = positions.Select(position => getCell(position.Item1, position.Item2)).ToArray();
-        var mines = positions.Where(position => getCell(position.Item1, position.Item2).IsMine).ToArray();
-        var safe = positions.Except(mines).ToArray();
-        var (flagColumn, flagRow) = mines[0];
-        var (targetColumn, targetRow) = win ? safe[1] : mines[1];
+        // Opening at (0, 0) reveals (1, 0) and places mines at (2, 0) and (4, 0).
+        const int FlagColumn = 2;
+        const int FlagRow = 0;
+        var (targetColumn, targetRow) = win ? (3, 0) : (4, 0);
         SelectMode(CellInteractionMode.Flag);
-        click(flagColumn, flagRow);
+        click(FlagColumn, FlagRow);
         SelectMode(CellInteractionMode.Reveal);
-        click(safe[0].Item1, safe[0].Item2);
+        click(0, 0);
+        Assert.That(getCell(1, 0).IsRevealed, Is.True);
+        Assert.That(getCell(FlagColumn, FlagRow).IsMine, Is.True);
         timer.Update(2f);
         TimeSpan finalTime = getTime();
         Assert.That(finalTime, Is.EqualTo(TimeSpan.FromSeconds(2)));
@@ -72,7 +74,7 @@ public class GameControllerTerminalTests
         int revealedCount = board.RevealedCellsCount;
         int finalRevealEvents = reveals;
         Assert.That(board.FlagCount, Is.EqualTo(1));
-        Assert.That(getCell(flagColumn, flagRow).MarkState, Is.EqualTo(CellMarkState.Flag));
+        Assert.That(getCell(FlagColumn, FlagRow).MarkState, Is.EqualTo(CellMarkState.Flag));
 
         foreach (CellInteractionMode mode in Enum.GetValues(typeof(CellInteractionMode)))
         {

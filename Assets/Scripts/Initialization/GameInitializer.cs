@@ -83,8 +83,7 @@ public class GameInitializer : MonoBehaviour
     }
     public void ConfigureBoard(int columns, int rows, int mines)
     {
-        if (columns < 1 || rows < 1 || (long)columns * rows > int.MaxValue || mines < 0 || mines >= (long)columns * rows)
-            throw new System.ArgumentOutOfRangeException(nameof(mines), "Use a positive grid with fewer mines than cells.");
+        Board.ValidateConfiguration(columns, rows, mines);
         _columns = columns;
         _rows = rows;
         _mines = mines;

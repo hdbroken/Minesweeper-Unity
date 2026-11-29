@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Security.Cryptography;
 
 /// <summary>
 /// Represents the game board. 
@@ -13,11 +14,12 @@ using System.Collections.Generic;
 /// </summary>
 public class Board
 {
-    private int _columns;
-    private int _rows;
-    private int _mineCount;
+    private readonly int _columns;
+    private readonly int _rows;
+    private readonly int _mineCount;
 
-    private Cell[,] _grid;
+    private readonly Cell[,] _grid;
+    private bool _isGenerated;
     private int _revealedCellsCount = 0;
     private int _totalCells = 0;
     private int _flagsCount = 0;
@@ -29,6 +31,12 @@ public class Board
     public int FlagCount => _flagsCount;
     public int TotalCells => _totalCells;
 
+    /// <summary>Identifies the candidate order, random sequence, and sampling rules.</summary>
+    public const int GenerationVersion = 1;
+
+    /// <summary>Gets the seed used to generate the layout after the first accepted reveal.</summary>
+    public uint Seed { get; }
+
     /// <summary>
     /// Events:
     /// - OnCellRevealed: notifies coordinates of a revealed cell.
@@ -37,16 +45,17 @@ public class Board
     public event Action<int, int> OnCellRevealed;
     public event Action<int, int> OnFlagToggled;
 
+    /// <summary>Creates an empty grid with an automatically selected seed.</summary>
     public Board(int columns, int rows, int mineCount)
+        : this(columns, rows, mineCount, CreateSeed())
     {
-        if (columns < 1 || rows < 1 || (long)columns * rows > int.MaxValue)
-        {
-            throw new ArgumentOutOfRangeException(nameof(columns));
-        }
-        if (mineCount < 0 || mineCount >= (long)columns * rows)
-        {
-            throw new ArgumentOutOfRangeException(nameof(mineCount));
-        }
+    }
+
+    /// <summary>Creates an empty grid whose layout is reproducible for a given opening and version.</summary>
+    public Board(int columns, int rows, int mineCount, uint seed)
+    {
+        ValidateConfiguration(columns, rows, mineCount);
+        Seed = seed;
         _columns = columns;
         _rows = rows;
         _mineCount = mineCount;
@@ -54,14 +63,6 @@ public class Board
         _revealedCellsCount = 0;
         _totalCells = _columns * _rows;
 
-        GenerateBoard();
-    }
-
-    /// <summary>
-    /// Initializes grid, places mines, and calculates proximity.
-    /// </summary>
-    private void GenerateBoard()
-    {
         for (int row = 0; row < _rows; row++)
         {
             for (int column = 0; column < _columns; column++)
@@ -69,26 +70,77 @@ public class Board
                 _grid[column, row] = new Cell();
             }
         }
-
-        PlaceMines();
-        CalculateProximity();
     }
 
-    private void PlaceMines()
+    /// <summary>Rejects configurations that cannot protect every opening and its neighbors.</summary>
+    public static void ValidateConfiguration(int columns, int rows, int mineCount)
     {
-        int placed = 0;
-        System.Random rand = new System.Random();
-        while (placed < _mineCount)
+        if (columns < 1)
             {
-                int column = rand.Next(_columns);
-                int row = rand.Next(_rows);
+            throw new ArgumentOutOfRangeException(nameof(columns));
+        }
+        if (rows < 1 || (long)columns * rows > int.MaxValue)
+        {
+            throw new ArgumentOutOfRangeException(nameof(rows));
+        }
+        int maximumMines = columns * rows - Math.Min(columns, 3) * Math.Min(rows, 3);
+        if (mineCount < 0 || mineCount > maximumMines)
+        {
+            throw new ArgumentOutOfRangeException(nameof(mineCount), $"Use 0 through {maximumMines} mines for this grid.");
+        }
+    }
 
-                if (!_grid[column, row].IsMine)
+    private static uint CreateSeed()
+    {
+        using RandomNumberGenerator random = RandomNumberGenerator.Create();
+        byte[] bytes = new byte[4];
+        random.GetBytes(bytes);
+        return (uint)bytes[0] | ((uint)bytes[1] << 8) | ((uint)bytes[2] << 16) | ((uint)bytes[3] << 24);
+    }
+
+    private void PlaceMines(int openingColumn, int openingRow)
+    {
+        if (_mineCount == 0)
+        {
+            return;
+        }
+
+        List<int> candidates = new List<int>();
+        for (int row = 0; row < _rows; row++)
+        {
+            for (int column = 0; column < _columns; column++)
                 {
-                    _grid[column, row].SetMine(true);
-                    placed++;
+                if (Math.Abs(column - openingColumn) > 1 || Math.Abs(row - openingRow) > 1)
+                {
+                    candidates.Add(row * _columns + column);
+                }
                 }
             }
+
+        ulong randomState = Seed;
+        // Partial Fisher-Yates uses one draw per mine and never selects a cell twice.
+        for (int index = 0; index < _mineCount; index++)
+        {
+            ulong sample = NextSample(ref randomState);
+            int offset = (int)((sample * (uint)(candidates.Count - index)) >> 32);
+            int selectedIndex = index + offset;
+            int position = candidates[selectedIndex];
+            candidates[selectedIndex] = candidates[index];
+            candidates[index] = position;
+            _grid[position % _columns, position / _columns].SetMine(true);
+        }
+    }
+
+    private static uint NextSample(ref ulong state)
+    {
+        // SplitMix64 uses wrapping arithmetic independent of the runtime and Unity random states.
+        unchecked
+        {
+            state += 0x9E3779B97F4A7C15UL;
+            ulong value = (state ^ (state >> 30)) * 0xBF58476D1CE4E5B9UL;
+            value = (value ^ (value >> 27)) * 0x94D049BB133111EBUL;
+            return (uint)((value ^ (value >> 31)) >> 32);
+        }
     }
 
     private void CalculateProximity()
@@ -139,16 +191,24 @@ public class Board
     }
 
     /// <summary>
-    /// Reveals a cell:
-    /// - Marks the cell as revealed.
-    /// - Increments revealed counter.
-    /// - Fires OnCellRevealed event.
+    /// Reveals an unmarked cell and publishes its updated state. The first accepted
+    /// reveal generates the layout and proximity counts before notifying listeners.
     /// </summary>
     public void RevealCell(int column, int row)
     {
         Cell cell = GetCell(column, row);
 
-        if (cell.IsRevealed || cell.MarkState == CellMarkState.Flag || cell.MarkState == CellMarkState.Question) return;
+        if (cell.IsRevealed || cell.MarkState != CellMarkState.Empty)
+        {
+            return;
+        }
+
+        if (!_isGenerated)
+        {
+            PlaceMines(column, row);
+            CalculateProximity();
+            _isGenerated = true;
+        }
 
         cell.Reveal();
         _revealedCellsCount++;
@@ -160,7 +220,7 @@ public class Board
     /// </summary>
     public void AutoRevealCells(Cell startCell, int column, int row)
     {
-        if (startCell.IsMine || startCell.ProximityCount != 0 || startCell.MarkState != CellMarkState.Empty)
+        if (!_isGenerated || startCell.IsMine || startCell.ProximityCount != 0 || startCell.MarkState != CellMarkState.Empty)
         {
             return;
         }

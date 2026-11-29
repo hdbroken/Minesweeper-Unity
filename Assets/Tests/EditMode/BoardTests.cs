@@ -1,9 +1,92 @@
+using System;
 using System.Collections.Generic;
 using System.Reflection;
 using NUnit.Framework;
 
 public class BoardTests
 {
+    [Test]
+    public void VersionOnePinsSquareAndRectangularLayouts()
+    {
+        Assert.That(Board.GenerationVersion, Is.EqualTo(1));
+        Board square = new Board(5, 5, 5, seed: 0);
+        Board rectangle = new Board(7, 4, 6, seed: uint.MaxValue);
+
+        square.RevealCell(2, 2);
+        rectangle.RevealCell(0, 2);
+
+        Assert.That(MinePositions(square), Is.EqualTo(new[] { (2, 0), (0, 1), (0, 2), (3, 4), (4, 4) }));
+        Assert.That(MinePositions(rectangle), Is.EqualTo(new[] { (4, 0), (3, 1), (4, 1), (6, 2), (5, 3), (6, 3) }));
+    }
+
+    [TestCase(5, 5, 16, 2, 2)]
+    [TestCase(5, 5, 16, 0, 2)]
+    [TestCase(5, 5, 16, 0, 0)]
+    [TestCase(7, 1, 4, 3, 0)]
+    [TestCase(1, 7, 4, 0, 3)]
+    [TestCase(2, 4, 2, 0, 1)]
+    [TestCase(1, 1, 0, 0, 0)]
+    public void ProtectsOpeningAtMaximumMineCount(int columns, int rows, int mines, int column, int row)
+    {
+        Board board = new Board(columns, rows, mines, seed: 9);
+        Assert.That(MinePositions(board), Is.Empty);
+
+        board.RevealCell(column, row);
+
+        Assert.That(board.GetCell(column, row).IsRevealed, Is.True);
+        Assert.That(board.GetCell(column, row).ProximityCount, Is.Zero);
+        var positions = MinePositions(board);
+        Assert.That(positions, Has.Count.EqualTo(mines));
+        foreach ((int mineColumn, int mineRow) in positions)
+        {
+            Assert.That(Math.Abs(mineColumn - column) > 1 || Math.Abs(mineRow - row) > 1, Is.True);
+        }
+    }
+
+    [TestCase(0, 4, 0)]
+    [TestCase(4, 0, 0)]
+    [TestCase(-1, 4, 0)]
+    [TestCase(50000, 50000, 0)]
+    [TestCase(5, 5, -1)]
+    [TestCase(5, 5, 17)]
+    [TestCase(2, 4, 3)]
+    [TestCase(1, 7, 5)]
+    [TestCase(7, 1, 5)]
+    [TestCase(3, 3, 1)]
+    public void RejectsInvalidConfiguration(int columns, int rows, int mines)
+    {
+        Assert.Throws<ArgumentOutOfRangeException>(() => new Board(columns, rows, mines, seed: 0));
+    }
+
+    [Test]
+    public void PendingMarksSurviveAndDoNotChangeAutomaticallySeededLayout()
+    {
+        UnityEngine.Random.State randomState = UnityEngine.Random.state;
+        Board marked = new Board(5, 5, 5);
+        marked.ToggleCellMark(1, 1, CellMarkState.Flag);
+        marked.ToggleCellMark(2, 1, CellMarkState.Question);
+
+        RevealAndExpand(marked, 1, 1);
+        RevealAndExpand(marked, 2, 1);
+        Assert.Throws<IndexOutOfRangeException>(() => marked.RevealCell(-1, 0));
+        Assert.That(marked.RevealedCellsCount, Is.Zero);
+        Assert.That(MinePositions(marked), Is.Empty);
+        marked.AutoRevealCells(marked.GetCell(2, 2), 2, 2);
+        Assert.That(marked.RevealedCellsCount, Is.Zero);
+
+        Board unmarked = new Board(5, 5, 5, marked.Seed);
+        RevealAndExpand(marked, 2, 2);
+        RevealAndExpand(unmarked, 2, 2);
+
+        Assert.That(MinePositions(marked), Is.EqualTo(MinePositions(unmarked)));
+        Assert.That(marked.GetCell(1, 1).MarkState, Is.EqualTo(CellMarkState.Flag));
+        Assert.That(marked.GetCell(2, 1).MarkState, Is.EqualTo(CellMarkState.Question));
+        Assert.That(marked.GetCell(1, 1).IsRevealed, Is.False);
+        Assert.That(marked.GetCell(2, 1).IsRevealed, Is.False);
+        Assert.That(marked.FlagCount, Is.EqualTo(1));
+        Assert.That(UnityEngine.Random.state, Is.EqualTo(randomState));
+    }
+
     [TestCase(2, 2, 8)]
     [TestCase(0, 2, 5)]
     [TestCase(0, 0, 3)]
@@ -104,6 +187,22 @@ public class BoardTests
         RevealAndExpand(board, 0, 0);
         Assert.That(board.RevealedCellsCount, Is.EqualTo(1));
         Assert.That(board.GetCell(1, 0).MarkState, Is.EqualTo(mark));
+    }
+
+    private static List<(int Column, int Row)> MinePositions(Board board)
+    {
+        var positions = new List<(int Column, int Row)>();
+        for (int row = 0; row < board.Rows; row++)
+        {
+            for (int column = 0; column < board.Columns; column++)
+            {
+                if (board.GetCell(column, row).IsMine)
+                {
+                    positions.Add((column, row));
+                }
+            }
+        }
+        return positions;
     }
 
     private static Board CreateBoard(int columns, int rows, params (int Column, int Row)[] mines)
