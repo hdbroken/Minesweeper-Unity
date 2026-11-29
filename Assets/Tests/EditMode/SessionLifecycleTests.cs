@@ -100,6 +100,124 @@ public class SessionLifecycleTests
         yield return new ExitPlayMode();
     }
 
+    [UnityTest]
+    public IEnumerator ThemedSceneKeepsResultsAndRestartsAfterLocalExit(
+        [Values("Beach", "Forest", "Space")] string theme)
+    {
+        yield return new EnterPlayMode();
+        yield return EditorSceneManager.LoadSceneAsyncInPlayMode(
+            $"Assets/GeneratedThemes/Scenes/{theme}.unity", new LoadSceneParameters(LoadSceneMode.Single));
+        yield return null;
+
+        MonoBehaviour root = FindComponent("AuthoredGameSession");
+        var initializer = SerializedReference<MonoBehaviour>(root, "_initializer");
+        var board = SerializedReference<MonoBehaviour>(root, "_board");
+        var hud = SerializedReference<MonoBehaviour>(root, "_hud");
+        var status = SerializedReference<Component>(root, "_status");
+        var clock = SerializedReference<Component>(hud, "_timerText");
+        var hamburger = SerializedReference<MonoBehaviour>(hud, "_hamburgerMenu");
+        MonoBehaviour[] authoredCells = FindComponents("CellView");
+        Assert.That(authoredCells, Has.Length.EqualTo(72));
+        Assert.That(FindComponents("GameInitializer"), Has.Length.EqualTo(1));
+
+        for (int cycle = 0; cycle < 3; cycle++)
+        {
+            object session = Read(initializer, "GameController");
+            Assert.That(Read(session, "State").ToString(), Is.EqualTo("Playing"));
+            Assert.That(Read(session, "IsTimerRunning"), Is.True);
+            Assert.That(Read(session, "InteractionMode").ToString(), Is.EqualTo("Reveal"));
+            Assert.That(Read(session, "FlagCount"), Is.Zero);
+            Assert.That(Read(status, "text"), Is.Empty);
+            Assert.That(Read(clock, "text"), Is.EqualTo("00:00"));
+            Assert.That(Read(board, "CellCount"), Is.EqualTo(72));
+            Assert.That(ListenerCount(hud, "OnRestartRequested"), Is.EqualTo(1));
+            Assert.That(ListenerCount(hud, "OnReturnToMainMenuRequested"), Is.EqualTo(1));
+            Assert.That(ListenerCount(hamburger, "OnRestartSelected"), Is.EqualTo(1));
+            Assert.That(ListenerCount(hamburger, "OnMainMenuSelected"), Is.EqualTo(1));
+            CollectionAssert.AreEquivalent(authoredCells, FindComponents("CellView"));
+
+            int columns = (int)Read(board, "Columns");
+            int rows = (int)Read(board, "Rows");
+            for (int row = 0; row < rows; row++)
+            {
+                for (int column = 0; column < columns; column++)
+                {
+                    var cell = (Cell)Call(session, "GetCell", column, row);
+                    Assert.That(cell.IsRevealed, Is.False);
+                    Assert.That(cell.MarkState, Is.EqualTo(CellMarkState.Empty));
+                }
+            }
+
+            if (cycle < 2)
+            {
+                bool won = cycle == 0;
+                for (int row = 0; row < rows; row++)
+                {
+                    for (int column = 0; column < columns; column++)
+                    {
+                        var cell = (Cell)Call(session, "GetCell", column, row);
+                        if (cell.IsMine != won && !cell.IsRevealed)
+                        {
+                            Call(session, "HandleCellClick", column, row);
+                        }
+                    }
+                }
+
+                Assert.That(Read(session, "State").ToString(), Is.EqualTo(won ? "Won" : "Lost"));
+                Assert.That(Read(status, "text"), Is.EqualTo(won ? "¡Victoria!" : "Fin de partida"));
+                Assert.That(status.gameObject.activeInHierarchy, Is.True);
+                Assert.That(Read(session, "IsTimerRunning"), Is.False);
+                var stoppedTime = (TimeSpan)Call(session, "GetTime");
+                Assert.That(Read(clock, "text"), Is.EqualTo($"{(int)stoppedTime.TotalMinutes:D2}:{stoppedTime.Seconds:D2}"));
+                Call(session, "SetMarkMode", true);
+                Call(session, "HandleCellClick", 0, 0);
+                yield return null;
+                Assert.That(Read(session, "FlagCount"), Is.Zero);
+                Assert.That(Call(session, "GetTime"), Is.EqualTo(stoppedTime));
+                Assert.That(Read(initializer, "GameController"), Is.SameAs(session));
+                CollectionAssert.AreEquivalent(authoredCells, FindComponents("CellView"));
+            }
+
+            ClickButton(hud, "_hamburgerButton");
+            Assert.That(hamburger.gameObject.activeInHierarchy, Is.True);
+            if (cycle == 0)
+            {
+                ClickButton(hamburger, "_settingsButton");
+                Assert.That(hamburger.gameObject.activeSelf, Is.False);
+                Assert.That(Read(initializer, "GameController"), Is.SameAs(session));
+                ClickButton(hud, "_hamburgerButton");
+            }
+
+            if (cycle == 1)
+            {
+                ClickButton(hamburger, "_restartButton");
+            }
+            else
+            {
+                ClickButton(hamburger, "_mainMenuButton");
+                Assert.That(SceneManager.GetActiveScene().name, Is.EqualTo(theme));
+                Assert.That(Read(initializer, "GameController"), Is.Null);
+                Assert.That(Read(board, "CellCount"), Is.Zero);
+                Assert.That(FindComponents("CellView"), Is.Empty);
+                Assert.That(Read(status, "text"), Is.Empty);
+                Assert.That(hamburger.gameObject.activeSelf, Is.False);
+                yield return null;
+
+                ClickButton(hud, "_hamburgerButton");
+                Assert.That(hamburger.gameObject.activeInHierarchy, Is.True);
+                ClickButton(hamburger, "_restartButton");
+            }
+
+            Assert.That(Read(session, "IsTimerRunning"), Is.False);
+            Assert.That(Read(initializer, "GameController"), Is.Not.SameAs(session));
+            Assert.That(hamburger.gameObject.activeSelf, Is.False);
+        }
+
+        Assert.That(Read(board, "CellCount"), Is.EqualTo(72));
+        Assert.That(Read(initializer, "GameController"), Is.Not.Null);
+        yield return new ExitPlayMode();
+    }
+
     private static void AssertCleanSession(object session, MonoBehaviour board, Component result)
     {
         Assert.That(Read(session, "State").ToString(), Is.EqualTo("Playing"));

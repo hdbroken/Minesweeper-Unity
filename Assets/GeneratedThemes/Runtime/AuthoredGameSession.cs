@@ -11,30 +11,63 @@ namespace GeneratedThemes
         [SerializeField] private HudView _hud;
         [SerializeField] private TextMeshProUGUI _status;
         [SerializeField] private GameObject _menu;
+
+        private void OnEnable()
+        {
+            _hud.OnRestartRequested += RestartGame;
+            _hud.OnReturnToMainMenuRequested += AbandonGame;
+            _hud.OnSettingsRequested += CloseMenu;
+        }
+
         private void Start() => RestartGame();
+
         public void RestartGame()
         {
-            Disconnect();
+            DisconnectResult();
             _initializer.InitializeGame(_board, _hud);
             _initializer.GameController.OnGameStateChanged += HandleResult;
-            _hud.OnRestartRequested += RestartGame;
-            _hud.OnReturnToMainMenuRequested += CloseMenu;
-            _hud.OnSettingsRequested += CloseMenu;
             _status.text = string.Empty;
             CloseMenu();
         }
-        public void CloseMenu() => _menu.SetActive(false);
-        private void HandleResult(GameState state) => _status.text = state == GameState.Won ? "¡Victoria!" : "Fin de partida";
-        private void Disconnect()
+
+        private void AbandonGame()
         {
-            if (_initializer.GameController != null) _initializer.GameController.OnGameStateChanged -= HandleResult;
-            _hud.OnRestartRequested -= RestartGame;
-            _hud.OnReturnToMainMenuRequested -= CloseMenu;
-            _hud.OnSettingsRequested -= CloseMenu;
+            DisconnectResult();
+            _initializer.Shutdown();
+            _status.text = string.Empty;
+            CloseMenu();
         }
-        private void OnDestroy()
+
+        public void CloseMenu() => _menu.SetActive(false);
+
+        private void HandleResult(GameState state)
         {
-            if (_initializer) { Disconnect(); _initializer.Shutdown(); }
+            _hud.ShowResult(state);
+            _status.text = state == GameState.Won ? "¡Victoria!" : "Fin de partida";
+        }
+
+        private void DisconnectResult()
+        {
+            if (_initializer && _initializer.GameController != null)
+            {
+                _initializer.GameController.OnGameStateChanged -= HandleResult;
+            }
+        }
+
+        private void OnDisable()
+        {
+            if (_hud)
+            {
+                _hud.OnRestartRequested -= RestartGame;
+                _hud.OnReturnToMainMenuRequested -= AbandonGame;
+                _hud.OnSettingsRequested -= CloseMenu;
+            }
+
+            DisconnectResult();
+            if (_initializer)
+            {
+                _initializer.Shutdown();
+            }
         }
     }
 }
