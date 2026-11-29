@@ -1,3 +1,4 @@
+using System;
 using TMPro;
 using UnityEngine;
 
@@ -12,10 +13,25 @@ namespace GeneratedThemes
         [SerializeField] private TextMeshProUGUI _status;
         [SerializeField] private GameObject _menu;
 
+        public MatchConfiguration ActiveRequest { get; private set; }
+
+        public event Action ReturnToMainMenuRequested;
+
+        /// <summary>Supplies the configuration before the themed scene starts its first match.</summary>
+        public void ConfigureMatch(MatchConfiguration request)
+        {
+            if (_initializer.GameController != null)
+            {
+                throw new InvalidOperationException("End the current match before configuring another one.");
+            }
+
+            ActiveRequest = request ?? throw new ArgumentNullException(nameof(request));
+        }
+
         private void OnEnable()
         {
             _hud.OnRestartRequested += RestartGame;
-            _hud.OnReturnToMainMenuRequested += AbandonGame;
+            _hud.OnReturnToMainMenuRequested += ReturnToMainMenu;
             _hud.OnSettingsRequested += CloseMenu;
         }
 
@@ -24,26 +40,51 @@ namespace GeneratedThemes
         public void RestartGame()
         {
             DisconnectResult();
+            if (ActiveRequest != null)
+            {
+                _initializer.ConfigureBoard(ActiveRequest.Columns, ActiveRequest.Rows, ActiveRequest.MineCount);
+            }
+
             _initializer.InitializeGame(_board, _hud);
             _initializer.GameController.OnGameStateChanged += HandleResult;
             _status.text = string.Empty;
             CloseMenu();
         }
 
-        private void AbandonGame()
+        /// <summary>Releases the match before notifying the owner of scene navigation.</summary>
+        public void ReturnToMainMenu()
+        {
+            Shutdown();
+            ReturnToMainMenuRequested?.Invoke();
+        }
+
+        /// <summary>Releases the current match and leaves the scene ready for another one.</summary>
+        public void Shutdown()
         {
             DisconnectResult();
-            _initializer.Shutdown();
-            _status.text = string.Empty;
-            CloseMenu();
+            if (_initializer)
+            {
+                _initializer.Shutdown();
+            }
+
+            if (_status)
+            {
+                _status.text = string.Empty;
+            }
+
+            if (_menu)
+            {
+                CloseMenu();
+            }
         }
 
         public void CloseMenu() => _menu.SetActive(false);
 
         private void HandleResult(GameState state)
         {
-            _hud.ShowResult(state);
             _status.text = state == GameState.Won ? "¡Victoria!" : "Fin de partida";
+            _hud.ShowResult(state);
+            _hud.ShowResultActions(_status.text);
         }
 
         private void DisconnectResult()
@@ -59,15 +100,11 @@ namespace GeneratedThemes
             if (_hud)
             {
                 _hud.OnRestartRequested -= RestartGame;
-                _hud.OnReturnToMainMenuRequested -= AbandonGame;
+                _hud.OnReturnToMainMenuRequested -= ReturnToMainMenu;
                 _hud.OnSettingsRequested -= CloseMenu;
             }
 
-            DisconnectResult();
-            if (_initializer)
-            {
-                _initializer.Shutdown();
-            }
+            Shutdown();
         }
     }
 }

@@ -3,9 +3,11 @@ using System.Collections;
 using System.Linq;
 using System.Reflection;
 using NUnit.Framework;
+using TMPro;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
 
@@ -178,11 +180,15 @@ public class SessionLifecycleTests
                 CollectionAssert.AreEquivalent(authoredCells, FindComponents("CellView"));
             }
 
-            ClickButton(hud, "_hamburgerButton");
+            if (cycle >= 2)
+            {
+                ClickButton(hud, "_hamburgerButton");
+            }
+
             Assert.That(hamburger.gameObject.activeInHierarchy, Is.True);
             if (cycle == 0)
             {
-                ClickButton(hamburger, "_settingsButton");
+                ClickButton(hud, "_hamburgerButton");
                 Assert.That(hamburger.gameObject.activeSelf, Is.False);
                 Assert.That(Read(initializer, "GameController"), Is.SameAs(session));
                 ClickButton(hud, "_hamburgerButton");
@@ -218,6 +224,165 @@ public class SessionLifecycleTests
         yield return new ExitPlayMode();
     }
 
+    [UnityTest]
+    public IEnumerator ConfiguredThemeReplaysTheExactRequestAndReleasesItOnExit(
+        [Values("Beach", "Forest", "Space")] string themeName)
+    {
+        yield return new EnterPlayMode();
+        var theme = Enum.Parse<MatchTheme>(themeName);
+        MatchConfiguration request = theme == MatchTheme.Forest
+            ? new MatchConfiguration(MatchDifficulty.Custom, theme, 6, 11, 9)
+            : MatchConfiguration.ForPreset(MatchDifficulty.Easy, theme);
+        string scenePath = $"Assets/GeneratedThemes/Scenes/{request.Theme}.unity";
+        UnityAction<Scene, LoadSceneMode> configureScene = CreateSceneConfiguration(scenePath, request);
+        SceneManager.sceneLoaded += configureScene;
+        try
+        {
+            yield return EditorSceneManager.LoadSceneAsyncInPlayMode(
+                scenePath, new LoadSceneParameters(LoadSceneMode.Single));
+            yield return null;
+        }
+        finally
+        {
+            SceneManager.sceneLoaded -= configureScene;
+        }
+
+        yield return VerifyConfiguredTheme(request);
+        yield return new ExitPlayMode();
+    }
+
+    // Create the closure after EnterPlayMode has reloaded the test domain.
+    private static UnityAction<Scene, LoadSceneMode> CreateSceneConfiguration(string scenePath, MatchConfiguration request)
+    {
+        return (scene, _) =>
+        {
+            if (scene.path == scenePath)
+            {
+                Call(FindComponent("AuthoredGameSession"), "ConfigureMatch", request);
+            }
+        };
+    }
+
+    private static IEnumerator VerifyConfiguredTheme(MatchConfiguration request)
+    {
+        MonoBehaviour root = FindComponent("AuthoredGameSession");
+        var initializer = SerializedReference<MonoBehaviour>(root, "_initializer");
+        var board = SerializedReference<MonoBehaviour>(root, "_board");
+        var hud = SerializedReference<MonoBehaviour>(root, "_hud");
+        var hamburger = SerializedReference<MonoBehaviour>(hud, "_hamburgerMenu");
+        MonoBehaviour[] pooledCells = FindComponents("CellView");
+        AssertConfiguredMatch(root, board, Read(initializer, "GameController"), request);
+
+        // Record what navigation sees from inside the callback.
+        int exits = 0;
+        Action onExit = () =>
+        {
+            Assert.That(Read(initializer, "GameController"), Is.Null);
+            Assert.That(Read(board, "CellCount"), Is.Zero);
+            exits++;
+        };
+        EventInfo returnEvent = root.GetType().GetEvent("ReturnToMainMenuRequested");
+        returnEvent.AddEventHandler(root, onExit);
+
+        for (int cycle = 0; cycle < 2; cycle++)
+        {
+            object controller = Read(initializer, "GameController");
+            bool won = cycle == 0;
+            for (int row = 0; row < request.Rows; row++)
+            {
+                for (int column = 0; column < request.Columns; column++)
+                {
+                    var cell = (Cell)Call(controller, "GetCell", column, row);
+                    if (cell.IsMine != won && !cell.IsRevealed)
+                    {
+                        Call(controller, "HandleCellClick", column, row);
+                    }
+                }
+            }
+
+            Assert.That(Read(controller, "State").ToString(), Is.EqualTo(won ? "Won" : "Lost"));
+            Assert.That(Read(controller, "IsTimerRunning"), Is.False);
+            Assert.That(hamburger.gameObject.activeInHierarchy, Is.True);
+            AssertResultText(FindText(hamburger, "Title"), won ? "¡Victoria!" : "Fin de partida");
+            AssertResultButton(hamburger, "_restartButton", "Jugar de nuevo");
+            AssertResultButton(hamburger, "_mainMenuButton", "Menú principal");
+            Assert.That(SerializedReference<Component>(hamburger, "_settingsButton").gameObject.activeSelf, Is.False);
+
+            if (won)
+            {
+                ClickButton(hamburger, "_restartButton");
+                object replay = Read(initializer, "GameController");
+                Assert.That(replay, Is.Not.SameAs(controller));
+                AssertConfiguredMatch(root, board, replay, request);
+                CollectionAssert.AreEquivalent(pooledCells, FindComponents("CellView"));
+                Assert.That(pooledCells.All(cell => !(bool)Read(cell, "IsSurfaceExposed")), Is.True);
+                Assert.That(hamburger.gameObject.activeSelf, Is.False);
+                Assert.That(SerializedReference<Component>(hamburger, "_settingsButton").gameObject.activeSelf, Is.True);
+            }
+            else
+            {
+                ClickButton(hamburger, "_mainMenuButton");
+                Assert.That(exits, Is.EqualTo(1));
+                Call(root, "Shutdown");
+                Call(root, "Shutdown");
+                Assert.That(pooledCells.All(cell => !cell.gameObject.activeSelf), Is.True);
+                Assert.That(FindComponents("CellView"), Is.Empty);
+                Assert.That(Read(initializer, "GameController"), Is.Null);
+                Assert.That(exits, Is.EqualTo(1));
+            }
+
+            Assert.That(ListenerCount(controller, "OnGameStateChanged"), Is.Zero);
+            Assert.That(ListenerCount(controller, "OnInteractionModeChanged"), Is.Zero);
+            TimeSpan stoppedTime = (TimeSpan)Call(controller, "GetTime");
+            yield return null;
+            Assert.That(Call(controller, "GetTime"), Is.EqualTo(stoppedTime));
+        }
+
+        returnEvent.RemoveEventHandler(root, onExit);
+    }
+
+    private static void AssertConfiguredMatch(
+        MonoBehaviour root, MonoBehaviour board, object controller, MatchConfiguration request)
+    {
+        Assert.That(Read(root, "ActiveRequest"), Is.SameAs(request));
+        Assert.That(Read(board, "Rows"), Is.EqualTo(request.Rows));
+        Assert.That(Read(board, "Columns"), Is.EqualTo(request.Columns));
+        Assert.That(Read(board, "CellCount"), Is.EqualTo(request.Rows * request.Columns));
+        Assert.That(Read(controller, "MineCount"), Is.EqualTo(request.MineCount));
+        Assert.That(Read(controller, "IsTimerRunning"), Is.True);
+        Assert.That(Read(controller, "FlagCount"), Is.Zero);
+        Assert.That(Read(controller, "InteractionMode").ToString(), Is.EqualTo("Reveal"));
+        for (int row = 0; row < request.Rows; row++)
+        {
+            for (int column = 0; column < request.Columns; column++)
+            {
+                var cell = (Cell)Call(controller, "GetCell", column, row);
+                Assert.That(cell.IsRevealed, Is.False);
+                Assert.That(cell.MarkState, Is.EqualTo(CellMarkState.Empty));
+            }
+        }
+    }
+
+    private static void AssertResultButton(MonoBehaviour menu, string field, string label)
+    {
+        var button = SerializedReference<Component>(menu, field);
+        Assert.That(button.gameObject.activeInHierarchy, Is.True);
+        Assert.That(Read(button, "interactable"), Is.True);
+        AssertResultText(FindText(button, "Label"), label);
+    }
+
+    private static void AssertResultText(TMP_Text text, string expected)
+    {
+        text.ForceMeshUpdate();
+        Assert.That(text.text, Is.EqualTo(expected));
+        Assert.That(text.isTextOverflowing, Is.False);
+    }
+
+    private static TMP_Text FindText(Component parent, string objectName)
+    {
+        return parent.GetComponentsInChildren<TMP_Text>(true).Single(component => component.name == objectName);
+    }
+
     private static void AssertCleanSession(object session, MonoBehaviour board, Component result)
     {
         Assert.That(Read(session, "State").ToString(), Is.EqualTo("Playing"));
@@ -234,7 +399,7 @@ public class SessionLifecycleTests
         }
     }
 
-    private static int ListenerCount(MonoBehaviour component, string eventName)
+    private static int ListenerCount(object component, string eventName)
     {
         FieldInfo eventField = component.GetType().GetField(eventName, BindingFlags.Instance | BindingFlags.NonPublic);
         return ((Delegate)eventField.GetValue(component))?.GetInvocationList().Length ?? 0;

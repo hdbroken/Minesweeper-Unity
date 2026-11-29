@@ -112,6 +112,11 @@ public class HudView : MonoBehaviour
     {
         StopTimerCoroutine();
         UnsubscribeFromBoard();
+        if (_hamburgerMenu != null)
+        {
+            _hamburgerMenu.ClearResult();
+        }
+
         if (_resultText != null)
         {
             _resultText.gameObject.SetActive(false);
@@ -128,6 +133,11 @@ public class HudView : MonoBehaviour
             _resultText.text = result == GameState.Won ? "Victory!" : "Game Over";
             _resultText.gameObject.SetActive(true);
         }
+    }
+
+    public void ShowResultActions(string outcome)
+    {
+        _hamburgerMenu.ShowResult(outcome);
     }
 
     private void HandleRestartSelected()

@@ -1,4 +1,5 @@
 using System;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -12,6 +13,47 @@ public class HamburgerMenuView : MonoBehaviour
     [SerializeField] private Button _restartButton;
     [SerializeField] private Button _mainMenuButton;
     [SerializeField] private Button _settingsButton;
+
+    private string _optionsTitle;
+    private string _restartLabel;
+    private string _mainMenuLabel;
+    private bool _showingResult;
+
+    /// <summary>Uses the authored options panel to present the result and its two actions.</summary>
+    public void ShowResult(string outcome)
+    {
+        TMP_Text title = _panel.GetComponentInChildren<TMP_Text>(true);
+        TMP_Text restart = _restartButton.GetComponentInChildren<TMP_Text>(true);
+        TMP_Text mainMenu = _mainMenuButton.GetComponentInChildren<TMP_Text>(true);
+        if (!_showingResult)
+        {
+            _optionsTitle = title.text;
+            _restartLabel = restart.text;
+            _mainMenuLabel = mainMenu.text;
+            _showingResult = true;
+        }
+
+        title.text = outcome;
+        restart.text = "Jugar de nuevo";
+        mainMenu.text = "Menú principal";
+        _settingsButton.gameObject.SetActive(false);
+        Show();
+    }
+
+    public void ClearResult()
+    {
+        if (!_showingResult)
+        {
+            return;
+        }
+
+        _panel.GetComponentInChildren<TMP_Text>(true).text = _optionsTitle;
+        _restartButton.GetComponentInChildren<TMP_Text>(true).text = _restartLabel;
+        _mainMenuButton.GetComponentInChildren<TMP_Text>(true).text = _mainMenuLabel;
+        _settingsButton.gameObject.SetActive(true);
+        _showingResult = false;
+        Hide();
+    }
 
     private void OnEnable()
     {
