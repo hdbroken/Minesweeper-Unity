@@ -41,6 +41,19 @@ public class SessionLifecycleTests
         yield return WaitForScene("MainScene");
         Assert.That(FindComponents("AuthoredGameSession"), Is.Empty);
 
+        StartFromSetup(MatchDifficulty.Medium, MatchTheme.Beach);
+        yield return WaitForScene("Beach");
+        beach = FindComponent("AuthoredGameSession");
+        initializer = SerializedReference<MonoBehaviour>(beach, "_initializer");
+        object medium = Read(initializer, "GameController");
+        Assert.That(Read(medium, "MatchId"), Is.Not.EqualTo(Read(preset, "MatchId")));
+        AssertConfiguredMatch(beach, SerializedReference<MonoBehaviour>(beach, "_board"), medium,
+            MatchConfiguration.ForPreset(MatchDifficulty.Medium, MatchTheme.Beach));
+        beachHud = SerializedReference<MonoBehaviour>(beach, "_hud");
+        ClickButton(beachHud, "_hamburgerButton");
+        ClickButton(SerializedReference<MonoBehaviour>(beachHud, "_hamburgerMenu"), "_mainMenuButton");
+        yield return WaitForScene("MainScene");
+
         StartFromSetup(MatchDifficulty.Custom, MatchTheme.Forest, 6, 16, 18);
         yield return WaitForScene("Forest");
         MonoBehaviour forest = FindComponent("AuthoredGameSession");
@@ -134,6 +147,7 @@ public class SessionLifecycleTests
             Call(manager, "StartGame");
             object session = Read(initializer, "GameController");
             AssertCleanSession(session, board, result);
+            Assert.That(Read(timer, "text"), Is.EqualTo("00:00.000"));
             Assert.That(menu.gameObject.activeInHierarchy, Is.False);
             Assert.That(ListenerCount(hud, "OnRestartRequested"), Is.EqualTo(1));
             Assert.That(ListenerCount(hud, "OnReturnToMainMenuRequested"), Is.EqualTo(1));
@@ -172,7 +186,7 @@ public class SessionLifecycleTests
             {
                 InvokeButton(hamburger, "_restartButton");
                 object replacement = Read(initializer, "GameController");
-                Assert.That(replacement, Is.Not.SameAs(session));
+                AssertFreshMatch(session, replacement);
                 Assert.That(Read(session, "IsTimerRunning"), Is.False);
                 AssertCleanSession(replacement, board, result);
                 Assert.That(hamburger.gameObject.activeSelf, Is.False);
@@ -219,7 +233,7 @@ public class SessionLifecycleTests
         {
             object session = Read(initializer, "GameController");
             Assert.That(Read(session, "State").ToString(), Is.EqualTo("Playing"));
-            Assert.That(Read(session, "IsTimerRunning"), Is.True);
+            Assert.That(Read(session, "IsTimerRunning"), Is.False);
             Assert.That(Read(session, "InteractionMode").ToString(), Is.EqualTo("Reveal"));
             Assert.That(Read(session, "FlagCount"), Is.Zero);
             Assert.That(Read(status, "text"), Is.Empty);
@@ -298,7 +312,7 @@ public class SessionLifecycleTests
             }
 
             Assert.That(Read(session, "IsTimerRunning"), Is.False);
-            Assert.That(Read(initializer, "GameController"), Is.Not.SameAs(session));
+            AssertFreshMatch(session, Read(initializer, "GameController"));
             Assert.That(hamburger.gameObject.activeSelf, Is.False);
         }
 
@@ -385,8 +399,10 @@ public class SessionLifecycleTests
             {
                 ClickButton(hamburger, "_restartButton");
                 object replay = Read(initializer, "GameController");
-                Assert.That(replay, Is.Not.SameAs(controller));
+                AssertFreshMatch(controller, replay);
                 AssertConfiguredMatch(root, board, replay, request);
+                Assert.That(Read(SerializedReference<Component>(root, "_status"), "text"), Is.Empty);
+                Assert.That(Read(SerializedReference<Component>(hud, "_timerText"), "text"), Is.EqualTo("00:00"));
                 CollectionAssert.AreEquivalent(pooledCells, FindComponents("CellView"));
                 Assert.That(pooledCells.All(cell => !(bool)Read(cell, "IsSurfaceExposed")), Is.True);
                 Assert.That(hamburger.gameObject.activeSelf, Is.False);
@@ -420,12 +436,16 @@ public class SessionLifecycleTests
     private static void AssertConfiguredMatch(
         MonoBehaviour root, MonoBehaviour board, object controller, MatchConfiguration request)
     {
-        Assert.That(Read(root, "ActiveRequest"), Is.SameAs(request));
+        var activeRequest = (MatchConfiguration)Read(root, "ActiveRequest");
+        Assert.That((activeRequest.Difficulty, activeRequest.Theme, activeRequest.Rows,
+            activeRequest.Columns, activeRequest.MineCount),
+            Is.EqualTo((request.Difficulty, request.Theme, request.Rows, request.Columns, request.MineCount)));
         Assert.That(Read(board, "Rows"), Is.EqualTo(request.Rows));
         Assert.That(Read(board, "Columns"), Is.EqualTo(request.Columns));
         Assert.That(Read(board, "CellCount"), Is.EqualTo(request.Rows * request.Columns));
         Assert.That(Read(controller, "MineCount"), Is.EqualTo(request.MineCount));
-        Assert.That(Read(controller, "IsTimerRunning"), Is.True);
+        Assert.That(Read(controller, "IsTimerRunning"), Is.False);
+        Assert.That(Call(controller, "GetTime"), Is.EqualTo(TimeSpan.Zero));
         Assert.That(Read(controller, "FlagCount"), Is.Zero);
         Assert.That(Read(controller, "InteractionMode").ToString(), Is.EqualTo("Reveal"));
         for (int row = 0; row < request.Rows; row++)
@@ -437,6 +457,14 @@ public class SessionLifecycleTests
                 Assert.That(cell.MarkState, Is.EqualTo(CellMarkState.Empty));
             }
         }
+    }
+
+    private static void AssertFreshMatch(object previous, object current)
+    {
+        Assert.That(current, Is.Not.SameAs(previous));
+        Assert.That(Read(current, "MatchId"), Is.Not.EqualTo(Guid.Empty));
+        Assert.That(Read(current, "MatchId"), Is.Not.EqualTo(Read(previous, "MatchId")));
+        Assert.That(Read(current, "Seed"), Is.Not.EqualTo(Read(previous, "Seed")));
     }
 
     private static void AssertResultButton(MonoBehaviour menu, string field, string label)
@@ -488,7 +516,7 @@ public class SessionLifecycleTests
     {
         Assert.That(Read(session, "State").ToString(), Is.EqualTo("Playing"));
         Assert.That(Call(session, "GetTime"), Is.EqualTo(TimeSpan.Zero));
-        Assert.That(Read(session, "IsTimerRunning"), Is.True);
+        Assert.That(Read(session, "IsTimerRunning"), Is.False);
         Assert.That(Read(session, "InteractionMode").ToString(), Is.EqualTo("Reveal"));
         Assert.That(Read(board, "CellCount"), Is.EqualTo(4));
         Assert.That(result.gameObject.activeSelf, Is.False);
@@ -559,14 +587,29 @@ public class SessionLifecycleTests
         Call(oldController, "HandleCellClick", 1, 0);
         Assert.That(Read(counter, "text"), Is.EqualTo((mines - 1).ToString()));
         Assert.That(Read(modeLabel, "text"), Is.EqualTo("Question"));
-        Assert.That((TimeSpan)Call(oldController, "GetTime"), Is.GreaterThan(TimeSpan.Zero));
+        Call(hud, "SelectRevealMode");
+        Call(oldController, "HandleCellClick", 0, 0);
+        Call(oldController, "HandleCellClick", 1, 0);
+        yield return null;
+        Assert.That(Call(oldController, "GetTime"), Is.EqualTo(TimeSpan.Zero));
+        Assert.That(Read(timerLabel, "text"), Is.EqualTo("00:00"));
+        Call(oldController, "HandleCellClick", 2, 0);
+        Assert.That(Read(oldController, "IsTimerRunning"), Is.True);
+        float clockDeadline = Time.realtimeSinceStartup + 10f;
+        while ((string)Read(timerLabel, "text") == "00:00" && Time.realtimeSinceStartup < clockDeadline)
+        {
+            yield return null;
+        }
+
+        Assert.That((TimeSpan)Call(oldController, "GetTime"), Is.GreaterThanOrEqualTo(TimeSpan.FromSeconds(1)));
+        Assert.That(Read(timerLabel, "text"), Is.Not.EqualTo("00:00"));
 
         Call(initializer, "InitializeGame", board, hud);
         object currentController = Read(initializer, "GameController");
         Assert.That(currentController, Is.Not.SameAs(oldController));
         Assert.That(Read(oldController, "IsTimerRunning"), Is.False);
         Assert.That(Read(currentController, "FlagCount"), Is.Zero);
-        Assert.That(Read(currentController, "IsTimerRunning"), Is.True);
+        Assert.That(Read(currentController, "IsTimerRunning"), Is.False);
         Assert.That(Call(currentController, "GetTime"), Is.EqualTo(TimeSpan.Zero));
         Assert.That(Read(counter, "text"), Is.EqualTo(mines.ToString()));
         Assert.That(Read(modeLabel, "text"), Is.EqualTo("Reveal"));
@@ -614,6 +657,44 @@ public class SessionLifecycleTests
 
         Call(initializer, "Shutdown");
         yield return new ExitPlayMode();
+    }
+
+    [UnityTest]
+    public IEnumerator ExplicitSeedRepeatsTheLayoutWithASeparateMatchId()
+    {
+        yield return new EnterPlayMode();
+        yield return EditorSceneManager.LoadSceneAsyncInPlayMode(
+            "Assets/GeneratedThemes/Scenes/Beach.unity", new LoadSceneParameters(LoadSceneMode.Single));
+        yield return null;
+
+        MonoBehaviour initializer = FindComponent("GameInitializer");
+        MonoBehaviour board = FindComponent("BoardView");
+        MonoBehaviour hud = FindComponent("HudView");
+        const uint Seed = 42;
+        const int Columns = 8;
+        const int Rows = 9;
+        Call(initializer, "ConfigureBoard", Columns, Rows, 10);
+        Call(initializer, "InitializeSeededGame", board, hud, Seed);
+        object first = Read(initializer, "GameController");
+        Call(first, "HandleCellClick", 0, 0);
+        bool[] layout = ReadMineLayout(first, Columns, Rows);
+        Assert.That(layout.Count(isMine => isMine), Is.EqualTo(10));
+
+        Call(initializer, "InitializeSeededGame", board, hud, Seed);
+        object second = Read(initializer, "GameController");
+        Assert.That(Read(second, "MatchId"), Is.Not.EqualTo(Read(first, "MatchId")));
+        Assert.That(Read(first, "Seed"), Is.EqualTo(Seed));
+        Assert.That(Read(second, "Seed"), Is.EqualTo(Seed));
+        Call(second, "HandleCellClick", 0, 0);
+        Assert.That(ReadMineLayout(second, Columns, Rows), Is.EqualTo(layout));
+        yield return new ExitPlayMode();
+    }
+
+    private static bool[] ReadMineLayout(object controller, int columns, int rows)
+    {
+        return Enumerable.Range(0, columns * rows)
+            .Select(index => ((Cell)Call(controller, "GetCell", index % columns, index / columns)).IsMine)
+            .ToArray();
     }
 
     // The test assembly can reference the model directly. Unity's predefined

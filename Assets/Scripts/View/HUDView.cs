@@ -190,13 +190,13 @@ public class HudView : MonoBehaviour
 
     private IEnumerator UpdateTimer()
     {
-        while (_boardViewController.IsTimerRunning)
+        WaitForSeconds refreshInterval = new WaitForSeconds(.1f);
+        // Stay bound through the opening wait. The result and release paths stop this coroutine.
+        while (_boardViewController != null)
         {
             _timerText.text = FormatTime(_boardViewController.GetTime);
-            yield return new WaitForSeconds(.1f);
+            yield return refreshInterval;
         }
-        // Force a final refresh to display the precise stop time (not the last 0.1s update)
-        _timerText.text = FormatTime(_boardViewController.GetTime);
     }
 
     private string FormatTime(TimeSpan time)

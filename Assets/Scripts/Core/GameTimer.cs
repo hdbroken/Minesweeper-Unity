@@ -19,6 +19,13 @@ public class GameTimer
         _isRunning = false;
     }
 
+    /// <summary>Clears elapsed time and leaves the clock stopped.</summary>
+    public void Reset()
+    {
+        _elapsed = TimeSpan.Zero;
+        _isRunning = false;
+    }
+
     public void Update(float deltaTime)
     {
         if (_isRunning)

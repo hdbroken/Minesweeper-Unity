@@ -6,6 +6,33 @@ using NUnit.Framework;
 
 public class GameControllerTerminalTests
 {
+    [TestCase(false, "Won")]
+    [TestCase(true, "Lost")]
+    public void TerminalFirstAcceptedRevealLeavesClockAtZero(bool hitMine, string expectedResult)
+    {
+        var board = hitMine ? new Board(5, 1, 2, seed: 3) : new Board(1, 1, 0, seed: 3);
+        if (hitMine)
+        {
+            // Pre-generate the layout. A fresh board always protects its opening.
+            board.RevealCell(0, 0);
+        }
+
+        var timer = new GameTimer();
+        timer.Start();
+        timer.Update(2f);
+        Type controllerType = Type.GetType("GameController, Assembly-CSharp", throwOnError: true);
+        using var controller = (IDisposable)Activator.CreateInstance(controllerType, board, timer);
+        Assert.That(timer.Elapsed, Is.EqualTo(TimeSpan.Zero));
+        Assert.That(timer.IsRunning, Is.False);
+        board.OnCellRevealed += (_, _) => Assert.That(timer.IsRunning, Is.False);
+
+        controllerType.GetMethod("HandleCellClick").Invoke(controller, new object[] { hitMine ? 2 : 0, 0 });
+        timer.Update(3f);
+        Assert.That(controllerType.GetProperty("State").GetValue(controller).ToString(), Is.EqualTo(expectedResult));
+        Assert.That(timer.IsRunning, Is.False);
+        Assert.That(timer.Elapsed, Is.EqualTo(TimeSpan.Zero));
+    }
+
     [TestCase(true, "Won")]
     [TestCase(false, "Lost")]
     public void TerminalResultFreezesBoardAndClock(bool win, string expectedResult)
@@ -31,11 +58,23 @@ public class GameControllerTerminalTests
         var (targetColumn, targetRow) = win ? (3, 0) : (4, 0);
         SelectMode(CellInteractionMode.Flag);
         click(FlagColumn, FlagRow);
+        SelectMode(CellInteractionMode.Question);
+        click(3, 0);
+        SelectMode(CellInteractionMode.Reveal);
+        click(FlagColumn, FlagRow);
+        click(3, 0);
+        timer.Update(10f);
+        Assert.That(timer.IsRunning, Is.False);
+        Assert.That(getTime(), Is.EqualTo(TimeSpan.Zero));
+        SelectMode(CellInteractionMode.Question);
+        click(3, 0);
         SelectMode(CellInteractionMode.Reveal);
         click(0, 0);
+        Assert.That(timer.IsRunning, Is.True);
         Assert.That(getCell(1, 0).IsRevealed, Is.True);
         Assert.That(getCell(FlagColumn, FlagRow).IsMine, Is.True);
         timer.Update(2f);
+        click(0, 0);
         TimeSpan finalTime = getTime();
         Assert.That(finalTime, Is.EqualTo(TimeSpan.FromSeconds(2)));
 

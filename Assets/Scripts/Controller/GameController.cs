@@ -18,13 +18,19 @@ public enum GameState
 /// </summary>
 public class GameController : IDisposable
 {
-    private Board _board;
+    private readonly Board _board;
     private GameState _gameState;
     private CellInteractionMode _interactionMode = CellInteractionMode.Reveal;
     private bool _mineRevealed = false;
     private bool _isDisposed;
     private bool _isRevealing;
-    private GameTimer _timer;
+    private readonly GameTimer _timer;
+
+    /// <summary>Identifies this match independently of its reproducible board layout.</summary>
+    public Guid MatchId { get; } = Guid.NewGuid();
+
+    /// <summary>Gets the seed used to generate this match's board.</summary>
+    public uint Seed => _board.Seed;
 
     public event Action<GameState> OnGameStateChanged;
     public GameState State => _gameState;
@@ -39,13 +45,13 @@ public class GameController : IDisposable
     public int FlagCount => _board.FlagCount;
 
     /// <summary>
-    /// Constructor: receives Board and Timer and starts the game.
+    /// Creates a match with a stopped clock until an accepted reveal.
     /// </summary>
     public GameController(Board board, GameTimer timer)
     {
-        if (board == null) throw new ArgumentNullException(nameof(board));
-        if (timer == null) throw new ArgumentNullException(nameof(timer));
-        StartGame(board, timer);
+        _board = board ?? throw new ArgumentNullException(nameof(board));
+        _timer = timer ?? throw new ArgumentNullException(nameof(timer));
+        _timer.Reset();
     }
 
     /// <summary>
@@ -67,32 +73,12 @@ public class GameController : IDisposable
     }
 
     /// <summary>
-    /// - Initializes game state.
-    /// - Starts the timer.
-    /// </summary>
-    private void StartGame(Board board, GameTimer timer)
-    {
-        _board = board;
-        _timer = timer;
-        _gameState = GameState.Playing;
-        _mineRevealed = false;
-        _interactionMode = CellInteractionMode.Reveal;
-
-        StartTimer();
-    }
-
-    /// <summary>
     /// Ends the session and prevents further cell input.
     /// </summary>
     private void EndGame()
     {
         _isDisposed = true;
         StopTimer();
-    }
-
-    private void StartTimer()
-    {
-        _timer.Start();
     }
 
     private void StopTimer()
@@ -184,13 +170,23 @@ public class GameController : IDisposable
         {
             ToggleCellMark(column, row, CellMarkState.Question);
         }
-        else if (GetCell(column, row).MarkState == CellMarkState.Empty)
+        else
         {
+            Cell cell = GetCell(column, row);
+            if (cell.IsRevealed || cell.MarkState != CellMarkState.Empty)
+            {
+                return;
+            }
+
             // Board notifications are synchronous. Finish this reveal before accepting another click.
             _isRevealing = true;
             try
             {
                 RevealCell(column, row);
+                if (!_isDisposed && _gameState == GameState.Playing && !_timer.IsRunning)
+                {
+                    _timer.Start();
+                }
             }
             finally
             {
