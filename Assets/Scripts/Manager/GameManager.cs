@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class GameManager : MonoBehaviour
@@ -7,51 +8,72 @@ public class GameManager : MonoBehaviour
     [SerializeField] private BoardView _boardView;
     [SerializeField] private HudView _hudView;
 
+    private void Awake()
+    {
+        if (_mainMenu == null) throw new ArgumentNullException(nameof(_mainMenu));
+        if (_gameInitializer == null) throw new ArgumentNullException(nameof(_gameInitializer));
+        if (_boardView == null) throw new ArgumentNullException(nameof(_boardView));
+        if (_hudView == null) throw new ArgumentNullException(nameof(_hudView));
+    }
+
     private void OnEnable()
     {
-        if (_mainMenu == null) throw new System.ArgumentNullException(nameof(_mainMenu));
-        if (_gameInitializer == null) throw new System.ArgumentNullException(nameof(_gameInitializer));
-        if (_boardView == null) throw new System.ArgumentNullException(nameof(_boardView));
-        if (_hudView == null) throw new System.ArgumentNullException(nameof(_hudView));
+        _hudView.OnRestartRequested += OnHudRestartRequested;
+        _hudView.OnReturnToMainMenuRequested += OnHudReturnToMainMenuRequested;
+    }
+
+    private void OnDisable()
+    {
+        if (_hudView)
+        {
+            _hudView.OnRestartRequested -= OnHudRestartRequested;
+            _hudView.OnReturnToMainMenuRequested -= OnHudReturnToMainMenuRequested;
+        }
+        DisconnectResult();
     }
 
     public void StartGame()
     {
-        _boardView.gameObject.SetActive(true);
-        _gameInitializer.InitializeGame(_boardView, _hudView);
-        _hudView.OnRestartRequested += OnHudRestartRequested;
-        _hudView.OnReturnToMainMenuRequested += OnHudReturnToMainMenuRequested;
-        _hudView.OnSettingsRequested += OnHudSettingsRequested;
+        if (!isActiveAndEnabled || _gameInitializer.GameController != null)
+        {
+            return;
+        }
 
+        _boardView.gameObject.SetActive(true);
+        _hudView.gameObject.SetActive(true);
+        BeginSession();
         _mainMenu.gameObject.SetActive(false);
     }
 
     private void OnHudRestartRequested()
     {
-        CleanupAfterGame();
-        StartGame();
+        if (_gameInitializer.GameController != null)
+        {
+            DisconnectResult();
+            BeginSession();
+        }
     }
 
     private void OnHudReturnToMainMenuRequested()
     {
-        CleanupAfterGame();
+        DisconnectResult();
         _gameInitializer.Shutdown();
+        _hudView.gameObject.SetActive(false);
         _boardView.gameObject.SetActive(false);
         _mainMenu.gameObject.SetActive(true);
     }
 
-    private void OnHudSettingsRequested()
+    private void BeginSession()
     {
-        // abrir panel de settings o delegar a UIManager
+        _gameInitializer.InitializeGame(_boardView, _hudView);
+        _gameInitializer.GameController.OnGameStateChanged += _hudView.ShowResult;
     }
 
-    private void CleanupAfterGame()
+    private void DisconnectResult()
     {
-        if (_hudView != null)
+        if (_gameInitializer && _gameInitializer.GameController != null)
         {
-            _hudView.OnRestartRequested -= OnHudRestartRequested;
-            _hudView.OnReturnToMainMenuRequested -= OnHudReturnToMainMenuRequested;
-            _hudView.OnSettingsRequested -= OnHudSettingsRequested;
+            _gameInitializer.GameController.OnGameStateChanged -= _hudView.ShowResult;
         }
     }
 }

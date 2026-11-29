@@ -12,7 +12,7 @@ using UnityEngine.TestTools;
 public class SessionLifecycleTests
 {
     [UnityTest]
-    public IEnumerator MainSceneKeepsFinishedBoardUntilRestartOrReturnToMenu()
+    public IEnumerator MainSceneProcessesRepeatedNavigationAndKeepsTheFinishedBoard()
     {
         yield return new EnterPlayMode();
         yield return EditorSceneManager.LoadSceneAsyncInPlayMode(
@@ -25,35 +25,111 @@ public class SessionLifecycleTests
         var hud = SerializedReference<MonoBehaviour>(manager, "_hudView");
         var menu = SerializedReference<MonoBehaviour>(manager, "_mainMenu");
 
+        var hamburger = SerializedReference<MonoBehaviour>(hud, "_hamburgerMenu");
+        var result = SerializedReference<Component>(hud, "_resultText");
+        var timer = SerializedReference<Component>(hud, "_timerText");
         Call(initializer, "ConfigureBoard", 2, 1, 1);
-        Call(manager, "StartGame");
-        object finished = Read(initializer, "GameController");
-        var firstCell = (Cell)Call(finished, "GetCell", 0, 0);
-        Call(finished, "HandleCellClick", firstCell.IsMine ? 1 : 0, 0);
-        yield return null;
+        Assert.That(hud.gameObject.activeInHierarchy, Is.False);
+        Assert.That(FindComponents("CellView"), Is.Empty);
 
-        Assert.That(Read(finished, "State").ToString(), Is.EqualTo("Won"));
-        Assert.That(Read(initializer, "GameController"), Is.SameAs(finished));
-        Assert.That(board.gameObject.activeInHierarchy, Is.True);
-        Assert.That(Read(board, "CellCount"), Is.EqualTo(2));
-        Assert.That(menu.gameObject.activeSelf, Is.False);
+        for (int cycle = 0; cycle < 3; cycle++)
+        {
+            ClickButton(menu, "_startButton");
+            object session = Read(initializer, "GameController");
+            AssertCleanSession(session, board, result);
+            Assert.That(menu.gameObject.activeInHierarchy, Is.False);
+            Assert.That(ListenerCount(hud, "OnRestartRequested"), Is.EqualTo(1));
+            Assert.That(ListenerCount(hud, "OnReturnToMainMenuRequested"), Is.EqualTo(1));
+            Assert.That(ListenerCount(hamburger, "OnRestartSelected"), Is.EqualTo(1));
+            Assert.That(ListenerCount(hamburger, "OnMainMenuSelected"), Is.EqualTo(1));
 
-        var hamburgerMenu = SerializedReference<MonoBehaviour>(hud, "_hamburgerMenu");
-        InvokeButton(hamburgerMenu, "_restartButton");
-        object restarted = Read(initializer, "GameController");
-        Assert.That(restarted, Is.Not.SameAs(finished));
-        Assert.That(Read(restarted, "State").ToString(), Is.EqualTo("Playing"));
+            if (cycle < 2)
+            {
+                yield return null;
+                bool won = cycle == 0;
+                var firstCell = (Cell)Call(session, "GetCell", 0, 0);
+                int clickedColumn = firstCell.IsMine == won ? 1 : 0;
+                Call(session, "HandleCellClick", clickedColumn, 0);
 
-        InvokeButton(hamburgerMenu, "_mainMenuButton");
-        Assert.That(Read(initializer, "GameController"), Is.Null);
-        Assert.That(board.gameObject.activeSelf, Is.False);
-        Assert.That(menu.gameObject.activeInHierarchy, Is.True);
+                Assert.That(Read(session, "State").ToString(), Is.EqualTo(won ? "Won" : "Lost"));
+                Assert.That(Read(initializer, "GameController"), Is.SameAs(session));
+                Assert.That(board.gameObject.activeInHierarchy, Is.True);
+                Assert.That(FindComponents("CellView"), Has.Length.EqualTo(2));
+                Assert.That(result.gameObject.activeInHierarchy, Is.True);
+                Assert.That(Read(result, "text"), Is.EqualTo(won ? "Victory!" : "Game Over"));
+                var stoppedTime = (TimeSpan)Call(session, "GetTime");
+                Assert.That(Read(session, "IsTimerRunning"), Is.False);
+                Assert.That(Read(timer, "text"), Is.EqualTo(stoppedTime.ToString(@"mm\:ss\.fff")));
+                Call(session, "SetMarkMode", true);
+                Call(session, "HandleCellClick", 0, 0);
+                yield return null;
+
+                Assert.That(Read(result, "isTextOverflowing"), Is.False);
+                Assert.That(Call(session, "GetTime"), Is.EqualTo(stoppedTime));
+                Assert.That(Read(session, "FlagCount"), Is.Zero);
+                for (int column = 0; column < 2; column++)
+                {
+                    Assert.That(((Cell)Call(session, "GetCell", column, 0)).IsRevealed, Is.True);
+                }
+            }
+
+            if (cycle != 1)
+            {
+                InvokeButton(hamburger, "_restartButton");
+                object replacement = Read(initializer, "GameController");
+                Assert.That(replacement, Is.Not.SameAs(session));
+                Assert.That(Read(session, "IsTimerRunning"), Is.False);
+                AssertCleanSession(replacement, board, result);
+                Assert.That(hamburger.gameObject.activeSelf, Is.False);
+                session = replacement;
+            }
+
+            MonoBehaviour[] cells = FindComponents("CellView");
+            InvokeButton(hamburger, "_mainMenuButton");
+            Assert.That(Read(initializer, "GameController"), Is.Null);
+            Assert.That(Read(session, "IsTimerRunning"), Is.False);
+            Assert.That(Read(board, "CellCount"), Is.Zero);
+            Assert.That(cells.All(cell => !cell.gameObject.activeSelf), Is.True);
+            Assert.That(FindComponents("CellView"), Is.Empty);
+            Assert.That(hud.gameObject.activeInHierarchy, Is.False);
+            Assert.That(hamburger.gameObject.activeSelf, Is.False);
+            Assert.That(menu.gameObject.activeInHierarchy, Is.True);
+            yield return null;
+        }
+
         yield return new ExitPlayMode();
+    }
+
+    private static void AssertCleanSession(object session, MonoBehaviour board, Component result)
+    {
+        Assert.That(Read(session, "State").ToString(), Is.EqualTo("Playing"));
+        Assert.That(Call(session, "GetTime"), Is.EqualTo(TimeSpan.Zero));
+        Assert.That(Read(session, "IsTimerRunning"), Is.True);
+        Assert.That(Read(session, "InteractionMode").ToString(), Is.EqualTo("Reveal"));
+        Assert.That(Read(board, "CellCount"), Is.EqualTo(2));
+        Assert.That(result.gameObject.activeSelf, Is.False);
+        for (int column = 0; column < 2; column++)
+        {
+            var cell = (Cell)Call(session, "GetCell", column, 0);
+            Assert.That(cell.IsRevealed, Is.False);
+            Assert.That(cell.MarkState, Is.EqualTo(CellMarkState.Empty));
+        }
+    }
+
+    private static int ListenerCount(MonoBehaviour component, string eventName)
+    {
+        FieldInfo eventField = component.GetType().GetField(eventName, BindingFlags.Instance | BindingFlags.NonPublic);
+        return ((Delegate)eventField.GetValue(component))?.GetInvocationList().Length ?? 0;
     }
 
     private static void InvokeButton(MonoBehaviour menu, string field)
     {
         Call(menu, "Show");
+        ClickButton(menu, field);
+    }
+
+    private static void ClickButton(MonoBehaviour menu, string field)
+    {
         object clickEvent = Read(SerializedReference<Component>(menu, field), "onClick");
         Call(clickEvent, "Invoke");
     }

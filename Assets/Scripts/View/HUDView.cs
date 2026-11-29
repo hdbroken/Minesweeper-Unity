@@ -17,6 +17,7 @@ public class HudView : MonoBehaviour
     [SerializeField] private Button _hamburgerButton;
     [SerializeField] private HamburgerMenuView _hamburgerMenu;
     [SerializeField] private TextMeshProUGUI _timerText;
+    [SerializeField] private TextMeshProUGUI _resultText;
     [SerializeField] private TextMeshProUGUI _mineCounterText;
     [SerializeField] private Button _toggleModeButton;
     [SerializeField] private TextMeshProUGUI _modeButtonText;
@@ -111,10 +112,35 @@ public class HudView : MonoBehaviour
     {
         StopTimerCoroutine();
         UnsubscribeFromBoard();
+        if (_resultText != null)
+        {
+            _resultText.gameObject.SetActive(false);
+        }
     }
 
-    private void HandleRestartSelected() => OnRestartRequested?.Invoke();
-    private void HandleMainMenuSelected() => OnReturnToMainMenuRequested?.Invoke();
+    /// <summary>Displays the result and immediately refreshes the stopped clock.</summary>
+    public void ShowResult(GameState result)
+    {
+        StopTimerCoroutine();
+        _timerText.text = FormatTime(_boardViewController.GetTime);
+        if (_resultText != null)
+        {
+            _resultText.text = result == GameState.Won ? "Victory!" : "Game Over";
+            _resultText.gameObject.SetActive(true);
+        }
+    }
+
+    private void HandleRestartSelected()
+    {
+        _hamburgerMenu.Hide();
+        OnRestartRequested?.Invoke();
+    }
+
+    private void HandleMainMenuSelected()
+    {
+        _hamburgerMenu.Hide();
+        OnReturnToMainMenuRequested?.Invoke();
+    }
     private void HandleSettingsSelected() => OnSettingsRequested?.Invoke();
 
     private void ToggleHamburgerMenu()
