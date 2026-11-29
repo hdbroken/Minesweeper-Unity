@@ -7,8 +7,6 @@ public class GameManager : MonoBehaviour
     [SerializeField] private BoardView _boardView;
     [SerializeField] private HudView _hudView;
 
-    private GameController _gameController;
-
     private void OnEnable()
     {
         if (_mainMenu == null) throw new System.ArgumentNullException(nameof(_mainMenu));
@@ -19,25 +17,13 @@ public class GameManager : MonoBehaviour
 
     public void StartGame()
     {
+        _boardView.gameObject.SetActive(true);
         _gameInitializer.InitializeGame(_boardView, _hudView);
-        _gameController = _gameInitializer.GameController;
-        _gameController.OnGameStateChanged += HandleGameStateChanged;
         _hudView.OnRestartRequested += OnHudRestartRequested;
         _hudView.OnReturnToMainMenuRequested += OnHudReturnToMainMenuRequested;
         _hudView.OnSettingsRequested += OnHudSettingsRequested;
 
         _mainMenu.gameObject.SetActive(false);
-        _boardView.gameObject.SetActive(true);
-    }
-
-    private void HandleGameStateChanged(GameState state)
-    {
-        if (state == GameState.Won || state == GameState.Lost)
-        {
-            _gameController.OnGameStateChanged -= HandleGameStateChanged;
-            _boardView.gameObject.SetActive(false);
-            _mainMenu.gameObject.SetActive(true);
-        }
     }
 
     private void OnHudRestartRequested()
@@ -49,6 +35,9 @@ public class GameManager : MonoBehaviour
     private void OnHudReturnToMainMenuRequested()
     {
         CleanupAfterGame();
+        _gameInitializer.Shutdown();
+        _boardView.gameObject.SetActive(false);
+        _mainMenu.gameObject.SetActive(true);
     }
 
     private void OnHudSettingsRequested()
@@ -58,9 +47,6 @@ public class GameManager : MonoBehaviour
 
     private void CleanupAfterGame()
     {
-        if (_gameController != null)
-            _gameController.OnGameStateChanged -= HandleGameStateChanged;
-
         if (_hudView != null)
         {
             _hudView.OnRestartRequested -= OnHudRestartRequested;

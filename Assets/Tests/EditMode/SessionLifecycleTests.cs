@@ -12,6 +12,53 @@ using UnityEngine.TestTools;
 public class SessionLifecycleTests
 {
     [UnityTest]
+    public IEnumerator MainSceneKeepsFinishedBoardUntilRestartOrReturnToMenu()
+    {
+        yield return new EnterPlayMode();
+        yield return EditorSceneManager.LoadSceneAsyncInPlayMode(
+            "Assets/Scenes/MainScene.unity", new LoadSceneParameters(LoadSceneMode.Single));
+        yield return null;
+
+        MonoBehaviour manager = FindComponent("GameManager");
+        MonoBehaviour initializer = FindComponent("GameInitializer");
+        var board = SerializedReference<MonoBehaviour>(manager, "_boardView");
+        var hud = SerializedReference<MonoBehaviour>(manager, "_hudView");
+        var menu = SerializedReference<MonoBehaviour>(manager, "_mainMenu");
+
+        Call(initializer, "ConfigureBoard", 2, 1, 1);
+        Call(manager, "StartGame");
+        object finished = Read(initializer, "GameController");
+        var firstCell = (Cell)Call(finished, "GetCell", 0, 0);
+        Call(finished, "HandleCellClick", firstCell.IsMine ? 1 : 0, 0);
+        yield return null;
+
+        Assert.That(Read(finished, "State").ToString(), Is.EqualTo("Won"));
+        Assert.That(Read(initializer, "GameController"), Is.SameAs(finished));
+        Assert.That(board.gameObject.activeInHierarchy, Is.True);
+        Assert.That(Read(board, "CellCount"), Is.EqualTo(2));
+        Assert.That(menu.gameObject.activeSelf, Is.False);
+
+        var hamburgerMenu = SerializedReference<MonoBehaviour>(hud, "_hamburgerMenu");
+        InvokeButton(hamburgerMenu, "_restartButton");
+        object restarted = Read(initializer, "GameController");
+        Assert.That(restarted, Is.Not.SameAs(finished));
+        Assert.That(Read(restarted, "State").ToString(), Is.EqualTo("Playing"));
+
+        InvokeButton(hamburgerMenu, "_mainMenuButton");
+        Assert.That(Read(initializer, "GameController"), Is.Null);
+        Assert.That(board.gameObject.activeSelf, Is.False);
+        Assert.That(menu.gameObject.activeInHierarchy, Is.True);
+        yield return new ExitPlayMode();
+    }
+
+    private static void InvokeButton(MonoBehaviour menu, string field)
+    {
+        Call(menu, "Show");
+        object clickEvent = Read(SerializedReference<Component>(menu, field), "onClick");
+        Call(clickEvent, "Invoke");
+    }
+
+    [UnityTest]
     public IEnumerator ReinitializationAndShutdownReleaseAuthoredAndPooledCells()
     {
         yield return new EnterPlayMode();
@@ -22,6 +69,31 @@ public class SessionLifecycleTests
         MonoBehaviour initializer = FindComponent("GameInitializer");
         MonoBehaviour board = FindComponent("BoardView");
         MonoBehaviour hud = FindComponent("HudView");
+        MonoBehaviour session = FindComponent("AuthoredGameSession");
+        var status = SerializedReference<Component>(session, "_status");
+        Assert.That(status, Is.Not.Null);
+        object themedController = Read(initializer, "GameController");
+        Assert.That(themedController, Is.Not.Null);
+        for (int row = 0; row < (int)Read(board, "Rows"); row++)
+        {
+            for (int column = 0; column < (int)Read(board, "Columns"); column++)
+            {
+                if (((Cell)Call(themedController, "GetCell", column, row)).IsMine)
+                {
+                    Call(themedController, "HandleCellClick", column, row);
+                }
+            }
+        }
+        yield return null;
+        Assert.That(Read(themedController, "State").ToString(), Is.EqualTo("Lost"));
+        Assert.That(Read(status, "text"), Is.EqualTo("Fin de partida"));
+        Assert.That(Read(initializer, "GameController"), Is.SameAs(themedController));
+        Assert.That(Read(board, "CellCount"), Is.EqualTo(72));
+        Call(session, "RestartGame");
+        Assert.That(Read(status, "text"), Is.Empty);
+        Assert.That(Read(initializer, "GameController"), Is.Not.SameAs(themedController));
+        yield return null;
+
         MonoBehaviour authoredCell = FindComponent("CellView");
         authoredCell.transform.SetParent(null, true);
 
@@ -88,6 +160,7 @@ public class SessionLifecycleTests
         Assert.That(Read(board, "CellCount"), Is.EqualTo(72));
         Assert.That(authoredCell.gameObject.activeInHierarchy, Is.True);
         Assert.That(pooledCells.All(cell => !cell.gameObject.activeSelf), Is.True);
+
         Call(initializer, "Shutdown");
         yield return new ExitPlayMode();
     }

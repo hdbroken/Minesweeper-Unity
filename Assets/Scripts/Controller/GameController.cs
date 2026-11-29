@@ -22,9 +22,12 @@ public class GameController : IDisposable
     private GameState _gameState;
     private CellInteractionMode _interactionMode = CellInteractionMode.Reveal;
     private bool _mineRevealed = false;
+    private bool _isDisposed;
+    private bool _isRevealing;
     private GameTimer _timer;
 
-    public Action<GameState> OnGameStateChanged;
+    public event Action<GameState> OnGameStateChanged;
+    public GameState State => _gameState;
 
     // Properties exposed to view/controllers
     public bool IsMarkMode => _interactionMode == CellInteractionMode.Flag;
@@ -65,7 +68,6 @@ public class GameController : IDisposable
 
     /// <summary>
     /// - Initializes game state.
-    /// - Subscribes HandleCellRevealed to board event.
     /// - Starts the timer.
     /// </summary>
     private void StartGame(Board board, GameTimer timer)
@@ -76,18 +78,16 @@ public class GameController : IDisposable
         _mineRevealed = false;
         _interactionMode = CellInteractionMode.Reveal;
 
-        _board.OnCellRevealed += HandleCellRevealed;
-
         StartTimer();
     }
 
     /// <summary>
-    /// Ends the game: stops timer and unsubscribes events.
+    /// Ends the session and prevents further cell input.
     /// </summary>
     private void EndGame()
     {
+        _isDisposed = true;
         StopTimer();
-        _board.OnCellRevealed -= HandleCellRevealed;
     }
 
     private void StartTimer()
@@ -113,8 +113,6 @@ public class GameController : IDisposable
     /// </summary>
     private void RevealCell(int column, int row)
     {
-        if (_gameState != GameState.Playing) return;
-
         _board.RevealCell(column, row);
 
         Cell cell = _board.GetCell(column, row);
@@ -132,8 +130,6 @@ public class GameController : IDisposable
 
     private void ToggleCellMark(int column, int row, CellMarkState mark)
     {
-        if (_gameState != GameState.Playing) return;
-
         _board.ToggleCellMark(column, row, mark);
     }
 
@@ -145,8 +141,10 @@ public class GameController : IDisposable
     /// </summary>
     private void CheckVictory()
     {
-        if (_gameState != GameState.Playing)
+        if (_isDisposed || _gameState != GameState.Playing)
+        {
             return;
+        }
 
         if (_mineRevealed)
         {
@@ -165,37 +163,19 @@ public class GameController : IDisposable
     private void FinishGame(GameState result, string logMessage)
     {
         _gameState = result;
-
+        StopTimer();
         _board.RevealAllCells();
-
-        EndGame();
-
         Debug.Log(logMessage);
-
-        switch (result)
-        {
-            case GameState.Won:
-                // TODO: trigger victory screen
-                break;
-            case GameState.Lost:
-                // TODO: trigger lost screen
-                break;
-        }
-
         OnGameStateChanged?.Invoke(result);
-    }
-
-    // Called whenever a cell is revealed.
-    private void HandleCellRevealed(int column, int row)
-    {
-        /*  if (_gameState == GameState.Playing) 
-          {
-              CheckVictory();
-          }*/
     }
 
     public void HandleCellClick(int column, int row)
     {
+        if (_isDisposed || _isRevealing || _gameState != GameState.Playing)
+        {
+            return;
+        }
+
         if (_interactionMode == CellInteractionMode.Flag)
         {
             ToggleCellMark(column, row, CellMarkState.Flag);
@@ -204,8 +184,19 @@ public class GameController : IDisposable
         {
             ToggleCellMark(column, row, CellMarkState.Question);
         }
-        else if (GetCell(column, row).MarkState == CellMarkState.Empty)// Ignore flagged or questioned cells
-            RevealCell(column, row);
+        else if (GetCell(column, row).MarkState == CellMarkState.Empty)
+        {
+            // Board notifications are synchronous. Finish this reveal before accepting another click.
+            _isRevealing = true;
+            try
+            {
+                RevealCell(column, row);
+            }
+            finally
+            {
+                _isRevealing = false;
+            }
+        }
     }
 
     public void SetMarkMode(bool mark)
