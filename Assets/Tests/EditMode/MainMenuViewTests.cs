@@ -80,7 +80,7 @@ public class MainMenuViewTests : ProfilePlayModeTests
         }
         else
         {
-            File.WriteAllText(primary, "{\"schemaVersion\":2}");
+            File.WriteAllText(primary, "{\"schemaVersion\":3}");
         }
 
         yield return new EnterPlayMode();

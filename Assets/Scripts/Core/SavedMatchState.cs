@@ -104,6 +104,37 @@ public sealed class SavedMatchState
         QuestionIndices = CopyIndices(questionIndices);
     }
 
+    internal static bool CanAdvance(SavedMatchState previous, SavedMatchState next)
+    {
+        MatchConfiguration before = previous.Configuration;
+        MatchConfiguration after = next.Configuration;
+        return previous.MatchId == next.MatchId && previous.Seed == next.Seed
+            && before.Difficulty == after.Difficulty && before.Theme == after.Theme
+            && before.Rows == after.Rows && before.Columns == after.Columns && before.MineCount == after.MineCount
+            && (!previous.HasStarted || (previous.Opening == next.Opening
+                && previous.StatisticsStarted == next.StatisticsStarted))
+            && previous.Elapsed <= next.Elapsed && RetainsReveals(previous, next);
+    }
+
+    private static bool RetainsReveals(SavedMatchState previous, SavedMatchState next)
+    {
+        int retained = 0;
+        foreach (int index in next.RevealedIndices)
+        {
+            if (retained == previous.RevealedIndices.Count)
+            {
+                break;
+            }
+
+            if (index == previous.RevealedIndices[retained])
+            {
+                retained++;
+            }
+        }
+
+        return retained == previous.RevealedIndices.Count;
+    }
+
     private static void ValidateCount(IReadOnlyList<int> indices, int maximum, string parameterName)
     {
         if (indices == null)

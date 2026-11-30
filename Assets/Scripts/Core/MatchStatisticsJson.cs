@@ -22,7 +22,8 @@ namespace Minesweeper.Persistence
 
             return new JObject
             {
-                [CheckpointVersion] = new JValue(snapshot.ActiveMatch == null ? (int?)null : 1),
+                [CheckpointVersion] = new JValue(snapshot.ActiveMatch == null ? (int?)null
+                    : snapshot.PendingMatch == null ? 1 : 2),
                 [ResolvedMatchIds] = resolvedMatches,
                 ["overall"] = WriteTotals(snapshot.Overall),
                 ["easy"] = WriteTotals(snapshot.GetStatistics(MatchDifficulty.Easy)),
@@ -59,7 +60,8 @@ namespace Minesweeper.Persistence
             JToken versionToken = breakdown[CheckpointVersion];
             if (versionToken != null && versionToken.Type != JTokenType.Null)
             {
-                if (!TryCount(breakdown, CheckpointVersion, out long version) || version != 1
+                int expectedVersion = legacy.PendingMatch == null ? 1 : 2;
+                if (!TryCount(breakdown, CheckpointVersion, out long version) || version != expectedVersion
                     || checkpoint?["matchId"]?.Type != JTokenType.String
                     || !Guid.TryParseExact((string)checkpoint["matchId"], "D", out Guid id) || id == Guid.Empty
                     || !TryCount(checkpoint, "difficulty", out long difficulty) || difficulty > (long)MatchDifficulty.Custom
@@ -89,7 +91,8 @@ namespace Minesweeper.Persistence
             }
 
             GuestSnapshot snapshot = new GuestSnapshot(legacy.GuestId, legacy.CreatedUtc, overall, byDifficulty,
-                activeMatch, legacy.ActiveMatchCheckpointJson, resolvedMatches: resolvedMatches);
+                activeMatch, legacy.ActiveMatchCheckpointJson, resolvedMatches: resolvedMatches,
+                pendingMatch: legacy.PendingMatch, retainedLegacyCheckpointJson: legacy.RetainedLegacyCheckpointJson);
             return IsValid(snapshot) ? snapshot : null;
         }
 
@@ -97,6 +100,15 @@ namespace Minesweeper.Persistence
         internal static bool IsValid(GuestSnapshot snapshot)
         {
             RecordedMatch active = snapshot.ActiveMatch;
+            SavedMatchState pending = snapshot.PendingMatch;
+            if (pending != null && (snapshot.WasResolved(pending.MatchId)
+                || pending.StatisticsStarted != (active != null)
+                || (active != null && (pending.MatchId != active.Id
+                    || pending.Configuration.Difficulty != active.Difficulty || pending.Elapsed != active.Elapsed))))
+            {
+                return false;
+            }
+
             MatchStatistics overall = snapshot.Overall;
             if (!AreTotalsValid(overall, active != null, tracksBestTime: false)
                 || snapshot.ResolvedMatchCount > GuestSnapshot.ResolvedMatchCapacity

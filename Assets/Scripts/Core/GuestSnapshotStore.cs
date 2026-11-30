@@ -83,7 +83,11 @@ namespace Minesweeper.Persistence
         private static bool CanBePredecessor(GuestSnapshot backup, GuestSnapshot primary)
         {
             if (backup.GuestId != primary.GuestId || backup.CreatedUtc != primary.CreatedUtc
-                || !Precedes(backup.Overall, primary.Overall))
+                || !Precedes(backup.Overall, primary.Overall)
+                || (backup.RetainedLegacyCheckpointJson != null
+                    && backup.RetainedLegacyCheckpointJson != primary.RetainedLegacyCheckpointJson)
+                || (backup.PendingMatch != null && primary.PendingMatch?.MatchId == backup.PendingMatch.MatchId
+                    && !SavedMatchState.CanAdvance(backup.PendingMatch, primary.PendingMatch)))
             {
                 return false;
             }
@@ -259,8 +263,14 @@ namespace Minesweeper.Persistence
                 },
                 ["activeMatchCheckpoint"] = snapshot.ActiveMatchCheckpointJson == null
                     ? (JToken)JValue.CreateNull()
-                    : ParseObject(snapshot.ActiveMatchCheckpointJson)
+                    : ParseObject(snapshot.ActiveMatchCheckpointJson),
+                ["pendingMatch"] = SavedMatchJson.Write(snapshot.PendingMatch)
             };
+
+            if (snapshot.RetainedLegacyCheckpointJson != null)
+            {
+                document["legacyCheckpoint"] = ParseObject(snapshot.RetainedLegacyCheckpointJson);
+            }
 
             return Utf8.GetBytes(document.ToString(Formatting.None));
         }
@@ -289,12 +299,27 @@ namespace Minesweeper.Persistence
                     return (GuestFileStatus.Invalid, null, null);
                 }
 
-                if (version != GuestSnapshot.SchemaVersion)
+                if (version != 1 && version != GuestSnapshot.SchemaVersion)
                 {
                     return (GuestFileStatus.IncompatibleVersion, null, null);
                 }
 
-                GuestSnapshot snapshot = ReadSnapshot(document);
+                JToken pending = document["pendingMatch"];
+                JToken retainedLegacy = document["legacyCheckpoint"];
+                if ((version == 1 && (pending != null || retainedLegacy != null))
+                    || (version == GuestSnapshot.SchemaVersion && pending == null)
+                    || (retainedLegacy != null && !(retainedLegacy is JObject)))
+                {
+                    return (GuestFileStatus.Invalid, null, null);
+                }
+
+                GuestFileStatus pendingStatus = SavedMatchJson.Read(pending, out SavedMatchState savedMatch);
+                if (pendingStatus != GuestFileStatus.Valid)
+                {
+                    return (pendingStatus, null, null);
+                }
+
+                GuestSnapshot snapshot = ReadSnapshot(document, savedMatch);
                 return snapshot == null
                     ? (GuestFileStatus.Invalid, null, null)
                     : (GuestFileStatus.Valid, snapshot, content);
@@ -339,7 +364,7 @@ namespace Minesweeper.Persistence
             }
         }
 
-        private static GuestSnapshot ReadSnapshot(JObject document)
+        private static GuestSnapshot ReadSnapshot(JObject document, SavedMatchState pending)
         {
             if (document["guestId"]?.Type != JTokenType.String
                 || !Guid.TryParseExact((string)document["guestId"], "D", out Guid guestId) || guestId == Guid.Empty
@@ -362,8 +387,15 @@ namespace Minesweeper.Persistence
                 return null;
             }
 
+            if (pending != null && ((checkpoint is JObject) != pending.StatisticsStarted
+                || !(statistics["matchRecording"] is JObject)))
+            {
+                return null;
+            }
+
             GuestSnapshot legacy = new GuestSnapshot(guestId, createdUtc, completedMatches, wins, losses,
-                (checkpoint as JObject)?.ToString(Formatting.None));
+                (checkpoint as JObject)?.ToString(Formatting.None), pending,
+                (document["legacyCheckpoint"] as JObject)?.ToString(Formatting.None));
             return MatchStatisticsJson.Read(statistics, legacy, checkpoint as JObject);
         }
 

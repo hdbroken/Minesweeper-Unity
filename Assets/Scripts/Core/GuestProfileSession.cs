@@ -25,6 +25,7 @@ namespace Minesweeper.Persistence
         private string _committedContent;
         private GuestSnapshot _uncommittedMatchStatistics;
         private bool _hasPersistedSnapshot;
+        private bool _hasUsedPendingMatch;
 
 #if UNITY_EDITOR
         /// <summary>Identifies a test root that survives the Editor's Play Mode domain reload.</summary>
@@ -38,6 +39,8 @@ namespace Minesweeper.Persistence
         public bool HasTemporaryProgress => _uncommittedMatchStatistics != null;
         /// <summary>Gets the live statistics, including in-memory changes during read-only recovery.</summary>
         public GuestSnapshot MatchStatisticsSnapshot => _uncommittedMatchStatistics ?? Snapshot;
+        /// <summary>Gets the board available to restore, including temporary progress in this process.</summary>
+        public SavedMatchState PendingMatch => MatchStatisticsSnapshot.PendingMatch;
         public GuestProfileStatus Status { get; private set; }
         public GuestFileStatus PrimaryStatus { get; private set; }
         public GuestFileStatus BackupStatus { get; private set; }
@@ -79,6 +82,7 @@ namespace Minesweeper.Persistence
                 Status = state.Status
             };
             session.UpdateFileStatuses(state);
+            session._hasUsedPendingMatch = session.Snapshot.PendingMatch != null;
 
             if (session.IsEmptyStore())
             {
@@ -104,6 +108,7 @@ namespace Minesweeper.Persistence
                     _committedContent = state.Primary.Content;
                     _uncommittedMatchStatistics = null;
                     _hasPersistedSnapshot = true;
+                    _hasUsedPendingMatch |= Snapshot.PendingMatch != null;
                 }
 
                 if (Status == GuestProfileStatus.Temporary && IsEmptyStore())
@@ -138,7 +143,7 @@ namespace Minesweeper.Persistence
         private void ReconcileActiveMatch()
         {
             RecordedMatch match = Snapshot.ActiveMatch;
-            if (match != null)
+            if (match != null && Snapshot.PendingMatch == null)
             {
                 ResolveMatch(match.Id, MatchOutcome.Abandoned, match.Elapsed);
             }
@@ -155,7 +160,7 @@ namespace Minesweeper.Persistence
 
             ApplyMatchStatistics(snapshot =>
             {
-                if (snapshot.ActiveMatch != null || snapshot.WasResolved(matchId))
+                if (snapshot.PendingMatch != null || snapshot.ActiveMatch != null || snapshot.WasResolved(matchId))
                 {
                     return snapshot;
                 }
@@ -178,7 +183,7 @@ namespace Minesweeper.Persistence
             ApplyMatchStatistics(snapshot =>
             {
                 RecordedMatch match = snapshot.ActiveMatch;
-                if (match?.Id != matchId || elapsed <= match.Elapsed)
+                if (snapshot.PendingMatch != null || match?.Id != matchId || elapsed <= match.Elapsed)
                 {
                     return snapshot;
                 }
@@ -200,22 +205,105 @@ namespace Minesweeper.Persistence
             ApplyMatchStatistics(snapshot =>
             {
                 RecordedMatch match = snapshot.ActiveMatch;
-                if (match?.Id != matchId)
+                if (snapshot.PendingMatch != null || match?.Id != matchId)
                 {
                     return snapshot;
                 }
 
-                TimeSpan activeTime = elapsed > match.Elapsed ? elapsed : match.Elapsed;
-                MatchDifficulty difficulty = match.Difficulty;
-                MatchStatistics totals = snapshot.GetStatistics(difficulty);
-                return snapshot.Update(snapshot.Overall.Resolve(outcome, activeTime, tracksBestTime: false), null,
-                    difficulty: difficulty,
-                    totals: totals.Resolve(outcome, activeTime, difficulty != MatchDifficulty.Custom),
-                    resolvedMatchId: matchId);
+                return Resolve(snapshot, match, outcome, elapsed);
             });
         }
 
-        private void ApplyMatchStatistics(Func<GuestSnapshot, GuestSnapshot> update)
+        /// <summary>Creates the pending slot before the first reveal. Returns true on confirmed publication.</summary>
+        public bool TryCreatePendingMatch(SavedMatchState match)
+        {
+            return ApplyMatchStatistics(snapshot =>
+                match != null && !match.HasStarted && snapshot.PendingMatch == null && snapshot.ActiveMatch == null
+                    && !snapshot.WasResolved(match.MatchId)
+                    && (snapshot.ActiveMatchCheckpointJson == null || snapshot.RetainedLegacyCheckpointJson == null)
+                ? snapshot.Update(snapshot.Overall, null, pendingMatch: match, retainOpaqueCheckpoint: true)
+                : snapshot);
+        }
+
+        /// <summary>Publishes the completed board mutation and its elapsed checkpoint, recording a first start if requested.</summary>
+        public bool TrySavePendingMatch(SavedMatchState match)
+        {
+            return ApplyMatchStatistics(snapshot =>
+            {
+                SavedMatchState previous = snapshot.PendingMatch;
+                if (match == null || previous == null || !SavedMatchState.CanAdvance(previous, match))
+                {
+                    return snapshot;
+                }
+
+                if (!match.StatisticsStarted)
+                {
+                    return snapshot.Update(snapshot.Overall, null, pendingMatch: match);
+                }
+
+                MatchDifficulty difficulty = match.Configuration.Difficulty;
+                RecordedMatch checkpoint = new RecordedMatch(match.MatchId, difficulty, match.Elapsed);
+                bool recordStart = !previous.StatisticsStarted;
+                MatchStatistics totals = snapshot.GetStatistics(difficulty);
+                return snapshot.Update(recordStart ? snapshot.Overall.Start() : snapshot.Overall,
+                    checkpoint, MatchStatisticsJson.WriteCheckpoint(checkpoint), difficulty,
+                    recordStart ? totals.Start() : totals, pendingMatch: match);
+            });
+        }
+
+        /// <summary>Discards the matching board and counts abandonment only if play had started.</summary>
+        public bool TryDiscardPendingMatch(Guid matchId, TimeSpan elapsed = default)
+        {
+            return elapsed >= TimeSpan.Zero && ChangePendingOutcome(matchId, MatchOutcome.Abandoned, elapsed);
+        }
+
+        /// <summary>Clears the matching board and commits a terminal result once, including a win on the opening.</summary>
+        public bool TryResolvePendingMatch(Guid matchId, MatchOutcome outcome, TimeSpan elapsed)
+        {
+            return (outcome == MatchOutcome.Win || outcome == MatchOutcome.Loss) && elapsed >= TimeSpan.Zero
+                && ChangePendingOutcome(matchId, outcome, elapsed);
+        }
+
+        private bool ChangePendingOutcome(Guid matchId, MatchOutcome outcome, TimeSpan elapsed)
+        {
+            return ApplyMatchStatistics(snapshot =>
+            {
+                SavedMatchState pending = snapshot.PendingMatch;
+                if (pending?.MatchId != matchId)
+                {
+                    return snapshot;
+                }
+
+                RecordedMatch recorded = snapshot.ActiveMatch;
+                if (recorded != null)
+                {
+                    return Resolve(snapshot, recorded, outcome, elapsed);
+                }
+
+                if (!pending.HasStarted && outcome == MatchOutcome.Abandoned)
+                {
+                    return snapshot.Update(snapshot.Overall, null);
+                }
+
+                MatchDifficulty difficulty = pending.Configuration.Difficulty;
+                recorded = new RecordedMatch(matchId, difficulty, pending.Elapsed);
+                GuestSnapshot started = snapshot.Update(snapshot.Overall.Start(), recorded, difficulty: difficulty,
+                    totals: snapshot.GetStatistics(difficulty).Start());
+                return Resolve(started, recorded, outcome, elapsed);
+            });
+        }
+
+        private static GuestSnapshot Resolve(GuestSnapshot snapshot, RecordedMatch match, MatchOutcome outcome, TimeSpan elapsed)
+        {
+            TimeSpan activeTime = elapsed > match.Elapsed ? elapsed : match.Elapsed;
+            MatchDifficulty difficulty = match.Difficulty;
+            MatchStatistics totals = snapshot.GetStatistics(difficulty);
+            return snapshot.Update(snapshot.Overall.Resolve(outcome, activeTime, tracksBestTime: false), null,
+                difficulty: difficulty, totals: totals.Resolve(outcome, activeTime, difficulty != MatchDifficulty.Custom),
+                resolvedMatchId: match.Id);
+        }
+
+        private bool ApplyMatchStatistics(Func<GuestSnapshot, GuestSnapshot> update)
         {
             lock (_sync)
             {
@@ -228,21 +316,22 @@ namespace Minesweeper.Persistence
                 catch (OverflowException)
                 {
                     Debug.LogWarning(InvalidStatisticsWarning);
-                    return;
+                    return false;
                 }
 
                 if (ReferenceEquals(current, next))
                 {
-                    return;
+                    return false;
                 }
 
                 if (!MatchStatisticsJson.IsValid(next))
                 {
                     Debug.LogWarning(InvalidStatisticsWarning);
-                    return;
+                    return false;
                 }
 
                 bool couldSave = CanSave;
+                _hasUsedPendingMatch |= next.PendingMatch != null;
                 if (!Commit(next))
                 {
                     _uncommittedMatchStatistics = next;
@@ -250,7 +339,11 @@ namespace Minesweeper.Persistence
                     {
                         Debug.LogWarning("Match statistics remain in memory because the guest snapshot could not be saved.");
                     }
+
+                    return false;
                 }
+
+                return true;
             }
         }
 
@@ -260,7 +353,8 @@ namespace Minesweeper.Persistence
             lock (_sync)
             {
                 if (!CanSave || snapshot == null || snapshot.GuestId != Snapshot.GuestId
-                    || snapshot.CreatedUtc != Snapshot.CreatedUtc || snapshot.Origin != Snapshot.Origin)
+                    || snapshot.CreatedUtc != Snapshot.CreatedUtc || snapshot.Origin != Snapshot.Origin
+                    || (_hasUsedPendingMatch && !ReferenceEquals(snapshot, MatchStatisticsSnapshot)))
                 {
                     return false;
                 }

@@ -5,7 +5,7 @@ namespace Minesweeper.Persistence
     /// <summary>Contains the guest identity and all locally committed match data.</summary>
     public sealed class GuestSnapshot
     {
-        public const int SchemaVersion = 1;
+        public const int SchemaVersion = 2;
         internal const int ResolvedMatchCapacity = 128;
         private readonly MatchStatistics[] _byDifficulty;
         private readonly Guid[] _resolvedMatches;
@@ -17,27 +17,33 @@ namespace Minesweeper.Persistence
         public long Losses => Overall.Losses;
         public MatchStatistics Overall { get; }
         public string ActiveMatchCheckpointJson { get; }
+        public SavedMatchState PendingMatch { get; }
+        internal string RetainedLegacyCheckpointJson { get; }
         internal RecordedMatch ActiveMatch { get; }
         internal object Origin { get; }
         internal int ResolvedMatchCount => _resolvedMatches.Length;
 
         internal GuestSnapshot(Guid guestId, DateTime createdUtc, long completedMatches, long wins, long losses,
-            string activeMatchCheckpointJson)
+            string activeMatchCheckpointJson, SavedMatchState pendingMatch = null, string retainedLegacyCheckpointJson = null)
             : this(guestId, createdUtc,
                 new MatchStatistics(completedMatches, wins, losses, 0, TimeSpan.Zero, 0, 0, null),
-                new MatchStatistics[4], null, activeMatchCheckpointJson)
+                new MatchStatistics[4], null, activeMatchCheckpointJson, pendingMatch: pendingMatch,
+                retainedLegacyCheckpointJson: retainedLegacyCheckpointJson)
         {
         }
 
         internal GuestSnapshot(Guid guestId, DateTime createdUtc, MatchStatistics overall,
             MatchStatistics[] byDifficulty, RecordedMatch activeMatch, string activeMatchCheckpointJson,
-            object origin = null, Guid[] resolvedMatches = null)
+            object origin = null, Guid[] resolvedMatches = null, SavedMatchState pendingMatch = null,
+            string retainedLegacyCheckpointJson = null)
         {
             GuestId = guestId;
             CreatedUtc = createdUtc;
             Overall = overall;
             _byDifficulty = byDifficulty;
             ActiveMatch = activeMatch;
+            PendingMatch = pendingMatch;
+            RetainedLegacyCheckpointJson = retainedLegacyCheckpointJson;
             Origin = origin ?? new object();
             _resolvedMatches = resolvedMatches ?? Array.Empty<Guid>();
             ActiveMatchCheckpointJson = activeMatchCheckpointJson;
@@ -60,7 +66,7 @@ namespace Minesweeper.Persistence
 
         internal GuestSnapshot Update(MatchStatistics overall, RecordedMatch activeMatch,
             string checkpointJson = null, MatchDifficulty? difficulty = null, MatchStatistics totals = default,
-            Guid? resolvedMatchId = null)
+            Guid? resolvedMatchId = null, SavedMatchState pendingMatch = null, bool retainOpaqueCheckpoint = false)
         {
             MatchStatistics[] byDifficulty = _byDifficulty;
             if (difficulty.HasValue)
@@ -70,8 +76,11 @@ namespace Minesweeper.Persistence
             }
 
             Guid[] resolvedMatches = resolvedMatchId.HasValue ? AppendResolvedMatch(resolvedMatchId.Value) : _resolvedMatches;
+            string retainedCheckpoint = retainOpaqueCheckpoint
+                ? ActiveMatchCheckpointJson ?? RetainedLegacyCheckpointJson
+                : RetainedLegacyCheckpointJson;
             return new GuestSnapshot(GuestId, CreatedUtc, overall, byDifficulty, activeMatch, checkpointJson,
-                Origin, resolvedMatches);
+                Origin, resolvedMatches, pendingMatch, retainedCheckpoint);
         }
 
         /// <summary>Keeps the most recent resolved identities in resolution order.</summary>
@@ -95,7 +104,7 @@ namespace Minesweeper.Persistence
 
         public static GuestSnapshot RecordCompletedMatch(GuestSnapshot snapshot, bool won)
         {
-            if (snapshot.ActiveMatch != null)
+            if (snapshot.ActiveMatch != null || snapshot.PendingMatch != null)
             {
                 throw new InvalidOperationException("A recorded match must be resolved by its identity.");
             }
@@ -107,7 +116,7 @@ namespace Minesweeper.Persistence
         /// <summary>Replaces the pending match with its JSON object, or clears it with null.</summary>
         public static GuestSnapshot WithCheckpoint(GuestSnapshot snapshot, string checkpointJson)
         {
-            if (snapshot.ActiveMatch != null)
+            if (snapshot.ActiveMatch != null || snapshot.PendingMatch != null)
             {
                 throw new InvalidOperationException("A recorded match must be checkpointed by its identity.");
             }
