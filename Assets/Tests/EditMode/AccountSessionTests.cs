@@ -177,7 +177,7 @@ public sealed class AccountSessionTests
         GuestProfileSession profile = GuestProfileSession.Open(_directory);
         _guestId = profile.Snapshot.GuestId;
         Guid matchId = Guid.NewGuid();
-        MatchConfiguration configuration = new MatchConfiguration(MatchDifficulty.Custom, MatchTheme.Space, 6, 7, 12);
+        MatchConfiguration configuration = new MatchConfiguration(MatchDifficulty.Custom, LegacyThemeIds.Space, 6, 7, 12);
         SavedMatchState match = new SavedMatchState(SavedMatchState.CurrentSchemaVersion, matchId, configuration, 0,
             Board.GenerationVersion, null, 0, CellInteractionMode.Question, false,
             Array.Empty<int>(), new[] { 41 }, new[] { 40 });

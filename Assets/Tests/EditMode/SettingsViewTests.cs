@@ -62,7 +62,7 @@ public sealed class SettingsViewTests : ProfilePlayModeTests
         Reference<Button>(view, "_confirm").onClick.Invoke();
         Assert.That(dialog.activeInHierarchy, Is.False);
         Assert.That(music.value, Is.EqualTo(1f));
-        Assert.That(PlayerPreferencesSession.Open(PreferencesRoot).Current.DefaultTheme, Is.EqualTo(MatchTheme.Beach));
+        Assert.That(PlayerPreferencesSession.Open(PreferencesRoot).Current.DefaultTheme, Is.EqualTo(LegacyThemeIds.Beach));
         Assert.That(File.ReadAllBytes(guest), Is.EqualTo(progress));
     }
 

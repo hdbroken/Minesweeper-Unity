@@ -24,7 +24,7 @@ public class SessionLifecycleTests : ProfilePlayModeTests
         yield return SceneManager.LoadSceneAsync(0);
         MonoBehaviour menu = FindComponent("MainMenuView");
         Assert.That(SerializedReference<Button>(menu, "_continueButton").interactable, Is.False);
-        StartFromSetup(MatchDifficulty.Easy, MatchTheme.Forest);
+        StartFromSetup(MatchDifficulty.Easy, LegacyThemeIds.Forest);
         yield return WaitForScene("Forest");
 
         GuestProfileSession profile = GuestProfileSession.Current;
@@ -42,7 +42,7 @@ public class SessionLifecycleTests : ProfilePlayModeTests
         SavedMatchState saved = profile.PendingMatch;
         menu = FindComponent("MainMenuView");
         Assert.That(SerializedReference<TMP_Text>(menu, "_pendingDetails").text, Does.Contain("Easy / Forest"));
-        StartFromSetup(MatchDifficulty.Medium, MatchTheme.Space);
+        StartFromSetup(MatchDifficulty.Medium, LegacyThemeIds.Space);
         Assert.That(SerializedReference<GameObject>(menu, "_replacePage").activeInHierarchy, Is.True);
         ClickButton(menu, "_cancelReplacementButton");
         Assert.That(SerializedReference<GameObject>(menu, "_setupPage").activeInHierarchy, Is.True);
@@ -61,15 +61,13 @@ public class SessionLifecycleTests : ProfilePlayModeTests
         Assert.That(File.ReadAllText(interrupted), Is.EqualTo("{"));
 
         ClickButton(menu, "_recoverButton");
-        ClickButton(menu, "_playButton");
-        ClickButton(menu, "_startButton");
+        StartFromSetup(MatchDifficulty.Medium, LegacyThemeIds.Space);
         ClickButton(menu, "_confirmReplacementButton");
-        SerializedReference<Button>(menu, "_confirmReplacementButton").onClick.Invoke();
         yield return WaitForScene("Space");
         GuestSnapshot replacement = GuestProfileSession.Open(ProfileRoot).Snapshot;
         Assert.That(replacement.PendingMatch.MatchId, Is.Not.EqualTo(saved.MatchId));
         Assert.That(replacement.PendingMatch.Configuration.Difficulty, Is.EqualTo(MatchDifficulty.Medium));
-        Assert.That(replacement.PendingMatch.Configuration.Theme, Is.EqualTo(MatchTheme.Space));
+        Assert.That(replacement.PendingMatch.Configuration.Theme, Is.EqualTo(LegacyThemeIds.Space));
         Assert.That(replacement.Overall.Abandonments, Is.EqualTo(1));
         Assert.That(replacement.Overall.Starts, Is.EqualTo(1));
         yield return new ExitPlayMode();
@@ -84,7 +82,7 @@ public class SessionLifecycleTests : ProfilePlayModeTests
         Assert.That(profile.Status, Is.EqualTo(GuestProfileStatus.Created));
         Assert.That(GuestProfileSession.Open(ProfileRoot).Snapshot.GuestId, Is.EqualTo(profile.Snapshot.GuestId));
         yield return SceneManager.LoadSceneAsync(0);
-        StartFromSetup(MatchDifficulty.Easy, MatchTheme.Beach);
+        StartFromSetup(MatchDifficulty.Easy, LegacyThemeIds.Beach);
         yield return WaitForScene("Beach");
 
         MonoBehaviour session = FindComponent("AuthoredGameSession");
@@ -190,7 +188,7 @@ public class SessionLifecycleTests : ProfilePlayModeTests
         PrepareProfileRoot();
         yield return new EnterPlayMode();
         yield return SceneManager.LoadSceneAsync(0);
-        StartFromSetup(MatchDifficulty.Easy, MatchTheme.Forest);
+        StartFromSetup(MatchDifficulty.Easy, LegacyThemeIds.Forest);
         yield return WaitForScene("Forest");
 
         GuestProfileSession profile = GuestProfileSession.Current;
@@ -242,7 +240,7 @@ public class SessionLifecycleTests : ProfilePlayModeTests
         PrepareProfileRoot();
         yield return new EnterPlayMode();
         yield return SceneManager.LoadSceneAsync(0);
-        StartFromSetup(MatchDifficulty.Easy, MatchTheme.Space);
+        StartFromSetup(MatchDifficulty.Easy, LegacyThemeIds.Space);
         yield return WaitForScene("Space");
 
         MonoBehaviour session = FindComponent("AuthoredGameSession");
@@ -323,14 +321,14 @@ public class SessionLifecycleTests : ProfilePlayModeTests
         const string menuPath = "Assets/Scenes/MainScene.unity";
         Assert.That(SceneManager.GetActiveScene().path, Is.EqualTo(menuPath));
 
-        StartFromSetup(MatchDifficulty.Easy, MatchTheme.Beach);
+        StartFromSetup(MatchDifficulty.Easy, LegacyThemeIds.Beach);
         yield return WaitForScene("Beach");
         MonoBehaviour beach = FindComponent("AuthoredGameSession");
         var initializer = SerializedReference<MonoBehaviour>(beach, "_initializer");
         object preset = Read(initializer, "GameController");
         var request = (MatchConfiguration)Read(beach, "ActiveRequest");
         Assert.That(request.Difficulty, Is.EqualTo(MatchDifficulty.Easy));
-        Assert.That(request.Theme, Is.EqualTo(MatchTheme.Beach));
+        Assert.That(request.Theme, Is.EqualTo(LegacyThemeIds.Beach));
         AssertConfiguredMatch(beach, SerializedReference<MonoBehaviour>(beach, "_board"), preset, request);
         Call(preset, "SetMarkMode", true);
         Call(preset, "HandleCellClick", 0, 0);
@@ -345,14 +343,14 @@ public class SessionLifecycleTests : ProfilePlayModeTests
         // Clear the slot explicitly to exercise the independent setup selections.
         Assert.That(GuestProfileSession.Current.TryDiscardPendingMatch(
             GuestProfileSession.Current.PendingMatch.MatchId), Is.True);
-        StartFromSetup(MatchDifficulty.Medium, MatchTheme.Beach);
+        StartFromSetup(MatchDifficulty.Medium, LegacyThemeIds.Beach);
         yield return WaitForScene("Beach");
         beach = FindComponent("AuthoredGameSession");
         initializer = SerializedReference<MonoBehaviour>(beach, "_initializer");
         object medium = Read(initializer, "GameController");
         Assert.That(Read(medium, "MatchId"), Is.Not.EqualTo(Read(preset, "MatchId")));
         AssertConfiguredMatch(beach, SerializedReference<MonoBehaviour>(beach, "_board"), medium,
-            MatchConfiguration.ForPreset(MatchDifficulty.Medium, MatchTheme.Beach));
+            MatchConfiguration.ForPreset(MatchDifficulty.Medium, LegacyThemeIds.Beach));
         beachHud = SerializedReference<MonoBehaviour>(beach, "_hud");
         ClickButton(beachHud, "_hamburgerButton");
         ClickButton(SerializedReference<MonoBehaviour>(beachHud, "_hamburgerMenu"), "_mainMenuButton");
@@ -361,29 +359,29 @@ public class SessionLifecycleTests : ProfilePlayModeTests
         // Clear the slot explicitly to exercise the independent setup selections.
         Assert.That(GuestProfileSession.Current.TryDiscardPendingMatch(
             GuestProfileSession.Current.PendingMatch.MatchId), Is.True);
-        StartFromSetup(MatchDifficulty.Custom, MatchTheme.Forest, 6, 16, 18);
+        StartFromSetup(MatchDifficulty.Custom, LegacyThemeIds.Forest, 6, 16, 18);
         yield return WaitForScene("Forest");
         MonoBehaviour forest = FindComponent("AuthoredGameSession");
         request = (MatchConfiguration)Read(forest, "ActiveRequest");
         Assert.That((request.Difficulty, request.Theme, request.Rows, request.Columns, request.MineCount),
-            Is.EqualTo((MatchDifficulty.Custom, MatchTheme.Forest, 6, 16, 18)));
+            Is.EqualTo((MatchDifficulty.Custom, LegacyThemeIds.Forest, 6, 16, 18)));
         yield return VerifyConfiguredTheme(request, returnsToMainMenu: true);
         yield return WaitForScene("MainScene");
 
         Assert.That(GuestProfileSession.Current.PendingMatch, Is.Null);
-        StartFromSetup(MatchDifficulty.Hard, MatchTheme.Space);
+        StartFromSetup(MatchDifficulty.Hard, LegacyThemeIds.Space);
         yield return WaitForScene("Space");
         MonoBehaviour space = FindComponent("AuthoredGameSession");
         request = (MatchConfiguration)Read(space, "ActiveRequest");
         Assert.That((request.Difficulty, request.Theme, request.Rows, request.Columns, request.MineCount),
-            Is.EqualTo((MatchDifficulty.Hard, MatchTheme.Space, 16, 16, 55)));
+            Is.EqualTo((MatchDifficulty.Hard, LegacyThemeIds.Space, 16, 16, 55)));
         AssertConfiguredMatch(space, SerializedReference<MonoBehaviour>(space, "_board"),
             Read(SerializedReference<MonoBehaviour>(space, "_initializer"), "GameController"), request);
         yield return new ExitPlayMode();
     }
 
     private static void StartFromSetup(
-        MatchDifficulty difficulty, MatchTheme theme, int rows = 0, int columns = 0, int mines = 0)
+        MatchDifficulty difficulty, int theme, int rows = 0, int columns = 0, int mines = 0)
     {
         MonoBehaviour menu = FindComponent("MainMenuView");
         using var bindings = new SerializedObject(menu);
@@ -396,7 +394,7 @@ public class SessionLifecycleTests : ProfilePlayModeTests
                 .GetArrayElementAtIndex((int)difficulty).objectReferenceValue);
         }
 
-        if (theme != MatchTheme.Beach)
+        if (theme != LegacyThemeIds.Beach)
         {
             Press((Button)bindings.FindProperty("_themeButtons").GetArrayElementAtIndex((int)theme).objectReferenceValue);
         }
@@ -647,11 +645,16 @@ public class SessionLifecycleTests : ProfilePlayModeTests
     {
         PrepareProfileRoot();
         yield return new EnterPlayMode();
-        var theme = Enum.Parse<MatchTheme>(themeName);
-        MatchConfiguration request = theme == MatchTheme.Forest
+        var theme = themeName switch
+        {
+            "Beach" => LegacyThemeIds.Beach,
+            "Forest" => LegacyThemeIds.Forest,
+            _ => LegacyThemeIds.Space
+        };
+        MatchConfiguration request = theme == LegacyThemeIds.Forest
             ? new MatchConfiguration(MatchDifficulty.Custom, theme, 6, 11, 9)
             : MatchConfiguration.ForPreset(MatchDifficulty.Easy, theme);
-        string scenePath = $"Assets/GeneratedThemes/Scenes/{request.Theme}.unity";
+        string scenePath = $"Assets/GeneratedThemes/Scenes/{themeName}.unity";
         UnityAction<Scene, LoadSceneMode> configureScene = CreateSceneConfiguration(scenePath, request);
         SceneManager.sceneLoaded += configureScene;
         try

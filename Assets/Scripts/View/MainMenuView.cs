@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Globalization;
 using Minesweeper.Persistence;
 using TMPro;
@@ -32,7 +33,12 @@ public class MainMenuView : MonoBehaviour
     [SerializeField] private Button[] _backButtons;
     [SerializeField] private Button[] _difficultyButtons;
     [SerializeField] private TMP_Text[] _presetLabels;
+    [SerializeField] private ThemeCatalog _themeCatalog;
     [SerializeField] private Button[] _themeButtons;
+    [SerializeField] private TMP_Text[] _themeLabels;
+    [SerializeField] private TMP_Text _themeHeading;
+    [SerializeField] private Button _previousThemePage;
+    [SerializeField] private Button _nextThemePage;
     [SerializeField] private GameObject _customFields;
     [SerializeField] private TMP_Text _dimensionHint;
     [SerializeField] private TMP_InputField _rows;
@@ -44,14 +50,17 @@ public class MainMenuView : MonoBehaviour
     [SerializeField] private Button _startButton;
 
     private MatchDifficulty _difficulty;
-    private MatchTheme _theme;
+    private int? _theme;
+    private int _themePage;
+    private List<ThemeCatalog.Entry> _availableThemes;
     private MatchConfiguration _selection;
     private Button _selectedDifficulty;
-    private Button _selectedTheme;
     private Rect _lastSafeArea;
     private Vector2Int _lastScreenSize;
     private ProfileStatisticsCoordinator _profileStatistics;
     private SavedMatchState _replacementTarget;
+
+    internal ThemeCatalog ThemeCatalog => _themeCatalog;
 
     public event Action<MatchConfiguration> MatchRequested;
     public event Action<SavedMatchState> ResumeRequested;
@@ -84,16 +93,18 @@ public class MainMenuView : MonoBehaviour
         for (int index = 0; index < _presetLabels.Length; index++)
         {
             MatchDifficulty difficulty = (MatchDifficulty)index;
-            MatchConfiguration preset = MatchConfiguration.ForPreset(difficulty, MatchTheme.Beach);
+            MatchConfiguration preset = MatchConfiguration.ForPreset(difficulty, LegacyThemeIds.Beach);
             _presetLabels[index].text = $"{difficulty}\n{preset.Rows} × {preset.Columns} · {preset.MineCount} mines";
         }
 
         for (int index = 0; index < _themeButtons.Length; index++)
         {
-            MatchTheme theme = (MatchTheme)index;
-            Button button = _themeButtons[index];
-            button.onClick.AddListener(() => SelectTheme(theme, button));
+            int slot = index;
+            _themeButtons[slot].onClick.AddListener(() => SelectThemeSlot(slot));
         }
+
+        _previousThemePage.onClick.AddListener(() => ChangeThemePage(-1));
+        _nextThemePage.onClick.AddListener(() => ChangeThemePage(1));
 
         _rows.onValueChanged.AddListener(OnInputChanged);
         _columns.onValueChanged.AddListener(OnInputChanged);
@@ -101,7 +112,6 @@ public class MainMenuView : MonoBehaviour
         _startButton.onClick.AddListener(Submit);
 
         _dimensionHint.text = $"Rows and columns: {MatchConfiguration.MinimumCustomDimension}–{MatchConfiguration.MaximumCustomDimension}";
-        SelectTheme(MatchTheme.Beach, _themeButtons[0]);
         SelectDifficulty(MatchDifficulty.Easy, _difficultyButtons[0]);
     }
 
@@ -156,7 +166,7 @@ public class MainMenuView : MonoBehaviour
         _rows.SetTextWithoutNotify(defaults.LastCustom.Rows.ToString(CultureInfo.InvariantCulture));
         _columns.SetTextWithoutNotify(defaults.LastCustom.Columns.ToString(CultureInfo.InvariantCulture));
         _mines.SetTextWithoutNotify(defaults.LastCustom.MineCount.ToString(CultureInfo.InvariantCulture));
-        SelectTheme(defaults.DefaultTheme, _themeButtons[(int)defaults.DefaultTheme]);
+        OpenThemeSelection(defaults.DefaultTheme);
         SelectDifficulty(defaults.DefaultDifficulty, _difficultyButtons[(int)defaults.DefaultDifficulty]);
         ShowPage(_setupPage);
     }
@@ -181,7 +191,9 @@ public class MainMenuView : MonoBehaviour
     private void RefreshPendingMatch()
     {
         SavedMatchState snapshot = GuestProfileSession.Current?.PendingMatch;
-        _continueButton.interactable = snapshot != null;
+        ThemeCatalog.Entry pendingTheme = snapshot == null ? null :
+            _themeCatalog?.GetAvailable().Find(entry => entry.Id == snapshot.Configuration.Theme);
+        _continueButton.interactable = pendingTheme != null;
         if (snapshot == null)
         {
             _pendingDetails.text = "No unfinished match";
@@ -191,8 +203,9 @@ public class MainMenuView : MonoBehaviour
             MatchConfiguration configuration = snapshot.Configuration;
             TimeSpan elapsed = snapshot.Elapsed;
             long hours = elapsed.Ticks / TimeSpan.TicksPerHour;
+            string themeLabel = pendingTheme?.Label ?? $"Unavailable theme ({configuration.Theme})";
             _pendingDetails.text = FormattableString.Invariant(
-                $"{configuration.Difficulty} / {configuration.Theme}\n{configuration.Rows} x {configuration.Columns} / {hours:00}:{elapsed.Minutes:00}:{elapsed.Seconds:00}");
+                $"{configuration.Difficulty} / {themeLabel}\n{configuration.Rows} x {configuration.Columns} / {hours:00}:{elapsed.Minutes:00}:{elapsed.Seconds:00}");
         }
 
         ProfileStatisticsPresentation presentation = _profileStatistics.GetPresentation();
@@ -214,7 +227,7 @@ public class MainMenuView : MonoBehaviour
             return;
         }
 
-        string failure = MatchNavigation.ReplaceMatch(_replacementTarget, _selection);
+        string failure = MatchNavigation.ReplaceMatch(_themeCatalog, _replacementTarget, _selection);
         if (failure == null)
         {
             RememberCustom(_selection);
@@ -279,11 +292,56 @@ public class MainMenuView : MonoBehaviour
         RefreshSelection();
     }
 
-    private void SelectTheme(MatchTheme theme, Button button)
+    private void OpenThemeSelection(int preferredId)
     {
-        _theme = theme;
-        SetSelectedButton(ref _selectedTheme, button);
-        RefreshSelection();
+        _availableThemes = _themeCatalog?.GetAvailable() ?? new List<ThemeCatalog.Entry>();
+        int preferredIndex = _availableThemes.FindIndex(entry => entry.Id == preferredId);
+        int selectedIndex = Math.Max(0, preferredIndex);
+        _theme = _availableThemes.Count == 0 ? null : _availableThemes[selectedIndex].Id;
+        _themePage = selectedIndex / _themeButtons.Length;
+        RenderThemePage();
+    }
+
+    private void ChangeThemePage(int direction)
+    {
+        int page = _themePage + direction;
+        if (page >= 0 && page * _themeButtons.Length < _availableThemes.Count)
+        {
+            _themePage = page;
+            RenderThemePage();
+        }
+    }
+
+    private void RenderThemePage()
+    {
+        _themeHeading.text = _availableThemes.Count == 0 ? "No themes are available." : "Theme";
+        int start = _themePage * _themeButtons.Length;
+        for (int slot = 0; slot < _themeButtons.Length; slot++)
+        {
+            int index = start + slot;
+            bool occupied = index < _availableThemes.Count;
+            _themeButtons[slot].gameObject.SetActive(occupied);
+            if (occupied)
+            {
+                ThemeCatalog.Entry entry = _availableThemes[index];
+                _themeLabels[slot].text = entry.Label;
+                _themeButtons[slot].interactable = entry.Id != _theme;
+            }
+        }
+
+        _previousThemePage.gameObject.SetActive(_themePage > 0);
+        _nextThemePage.gameObject.SetActive(start + _themeButtons.Length < _availableThemes.Count);
+    }
+
+    private void SelectThemeSlot(int slot)
+    {
+        int index = _themePage * _themeButtons.Length + slot;
+        if (index < _availableThemes.Count)
+        {
+            _theme = _availableThemes[index].Id;
+            RenderThemePage();
+            RefreshSelection();
+        }
     }
 
     private static void SetSelectedButton(ref Button selected, Button button)
@@ -304,9 +362,22 @@ public class MainMenuView : MonoBehaviour
 
     private void RefreshSelection()
     {
+        if (!_theme.HasValue)
+        {
+            _feedback.text = string.Empty;
+            _selection = null;
+            _startButton.interactable = false;
+            return;
+        }
+
         _selection = _difficulty == MatchDifficulty.Custom
             ? ReadCustomSelection()
-            : MatchConfiguration.ForPreset(_difficulty, _theme);
+            : MatchConfiguration.ForPreset(_difficulty, _theme.Value);
+        if (_difficulty != MatchDifficulty.Custom)
+        {
+            _feedback.text = string.Empty;
+        }
+
         _startButton.interactable = _selection != null;
     }
 
@@ -333,7 +404,7 @@ public class MainMenuView : MonoBehaviour
 
         try
         {
-            var selection = new MatchConfiguration(_difficulty, _theme, rows, columns, mines);
+            var selection = new MatchConfiguration(_difficulty, _theme.Value, rows, columns, mines);
             _feedback.text = string.Empty;
             return selection;
         }

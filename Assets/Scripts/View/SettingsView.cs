@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Minesweeper.Persistence;
 using TMPro;
 using UnityEngine;
@@ -14,6 +15,7 @@ public sealed class SettingsView : MonoBehaviour
     [SerializeField] private Slider _sfxVolume;
     [SerializeField] private TMP_Text _sfxPercent;
     [SerializeField] private Toggle _vibration;
+    [SerializeField] private ThemeCatalog _themeCatalog;
     [SerializeField] private Button _theme;
     [SerializeField] private TMP_Text _themeLabel;
     [SerializeField] private Button _difficulty;
@@ -26,7 +28,8 @@ public sealed class SettingsView : MonoBehaviour
     [SerializeField] private Button _back;
     [SerializeField] private TMP_Text _status;
 
-    private MatchTheme _selectedTheme;
+    private int _selectedTheme;
+    private List<ThemeCatalog.Entry> _availableThemes;
     private MatchDifficulty _selectedDifficulty;
 
     public event Action Edited;
@@ -75,7 +78,10 @@ public sealed class SettingsView : MonoBehaviour
         _selectedDifficulty = preferences.DefaultDifficulty;
         _musicPercent.text = $"{Mathf.RoundToInt(preferences.MusicVolume * 100)}%";
         _sfxPercent.text = $"{Mathf.RoundToInt(preferences.SfxVolume * 100)}%";
-        _themeLabel.text = preferences.DefaultTheme.ToString();
+        _availableThemes = _themeCatalog?.GetAvailable() ?? new List<ThemeCatalog.Entry>();
+        ThemeCatalog.Entry theme = _availableThemes.Find(entry => entry.Id == _selectedTheme);
+        _themeLabel.text = theme?.Label ?? "Unavailable";
+        _theme.interactable = _availableThemes.Count > (theme == null ? 0 : 1);
         _difficultyLabel.text = preferences.DefaultDifficulty.ToString();
     }
 
@@ -100,12 +106,13 @@ public sealed class SettingsView : MonoBehaviour
 
     private void NextTheme()
     {
-        _selectedTheme = _selectedTheme switch
+        if (_availableThemes == null || _availableThemes.Count == 0)
         {
-            MatchTheme.Beach => MatchTheme.Forest,
-            MatchTheme.Forest => MatchTheme.Space,
-            _ => MatchTheme.Beach
-        };
+            return;
+        }
+
+        int current = _availableThemes.FindIndex(entry => entry.Id == _selectedTheme);
+        _selectedTheme = _availableThemes[(current + 1) % _availableThemes.Count].Id;
         Edited?.Invoke();
     }
 

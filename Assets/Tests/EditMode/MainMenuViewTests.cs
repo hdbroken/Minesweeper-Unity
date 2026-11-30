@@ -190,36 +190,11 @@ public class MainMenuViewTests : ProfilePlayModeTests
         string output = Environment.GetEnvironmentVariable("MINESWEEPER_STATS_CAPTURE");
         if (!string.IsNullOrEmpty(output))
         {
-            RenderStatistics(Path.Combine(output, state + ".png"), 390, 844);
+            RenderScene(Path.Combine(output, state + ".png"), 390, 844);
             if (state == "saved" || state == "conflict")
             {
-                RenderStatistics(Path.Combine(output, state + "-landscape.png"), 960, 600);
+                RenderScene(Path.Combine(output, state + "-landscape.png"), 960, 600);
             }
-        }
-    }
-
-    private static void RenderStatistics(string output, int width, int height)
-    {
-        Camera camera = Camera.main;
-        RenderTexture target = RenderTexture.GetTemporary(width, height, 24);
-        RenderTexture previousTarget = camera.targetTexture;
-        RenderTexture previousActive = RenderTexture.active;
-        Texture2D image = new Texture2D(width, height, TextureFormat.RGB24, false);
-        try
-        {
-            camera.targetTexture = target;
-            Canvas.ForceUpdateCanvases();
-            camera.Render();
-            RenderTexture.active = target;
-            image.ReadPixels(new Rect(0, 0, width, height), 0, 0);
-            File.WriteAllBytes(output, image.EncodeToPNG());
-        }
-        finally
-        {
-            camera.targetTexture = previousTarget;
-            RenderTexture.active = previousActive;
-            RenderTexture.ReleaseTemporary(target);
-            UnityEngine.Object.DestroyImmediate(image);
         }
     }
 
@@ -265,12 +240,12 @@ public class MainMenuViewTests : ProfilePlayModeTests
         TMP_Text[] presets = References<TMP_Text>(bindings, "_presetLabels");
         for (int i = 0; i < presets.Length; i++)
         {
-            MatchConfiguration preset = MatchConfiguration.ForPreset((MatchDifficulty)i, MatchTheme.Beach);
+            MatchConfiguration preset = MatchConfiguration.ForPreset((MatchDifficulty)i, LegacyThemeIds.Beach);
             Assert.That(presets[i].text, Does.Contain($"{preset.Rows} × {preset.Columns} · {preset.MineCount} mines"));
         }
 
         Click(difficulties[(int)MatchDifficulty.Custom]);
-        Click(themes[(int)MatchTheme.Space]);
+        Click(themes[LegacyThemeIds.Space]);
         var rows = Reference<TMP_InputField>(bindings, "_rows");
         var columns = Reference<TMP_InputField>(bindings, "_columns");
         var mines = Reference<TMP_InputField>(bindings, "_mines");
@@ -299,7 +274,7 @@ public class MainMenuViewTests : ProfilePlayModeTests
         Assert.That(received, Has.Count.EqualTo(1));
         MatchConfiguration selection = received[0];
         Assert.That(selection.Difficulty, Is.EqualTo(MatchDifficulty.Custom));
-        Assert.That(selection.Theme, Is.EqualTo(MatchTheme.Space));
+        Assert.That(selection.Theme, Is.EqualTo(LegacyThemeIds.Space));
         Assert.That(selection.Rows, Is.EqualTo(6));
         Assert.That(selection.Columns, Is.EqualTo(10));
         Assert.That(selection.MineCount, Is.EqualTo(18));

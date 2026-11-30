@@ -21,7 +21,7 @@ namespace Minesweeper.Persistence
                 ["schemaVersion"] = match.SchemaVersion,
                 ["matchId"] = match.MatchId.ToString("D"),
                 ["difficulty"] = (int)config.Difficulty,
-                ["theme"] = (int)config.Theme,
+                ["theme"] = config.Theme,
                 ["rows"] = config.Rows,
                 ["columns"] = config.Columns,
                 ["mines"] = config.MineCount,
@@ -83,7 +83,7 @@ namespace Minesweeper.Persistence
 
                 MatchConfiguration config = new MatchConfiguration(
                     (MatchDifficulty)checked((int)ReadInteger(document["difficulty"])),
-                    (MatchTheme)checked((int)ReadInteger(document["theme"])),
+                    checked((int)ReadInteger(document["theme"])),
                     checked((int)ReadInteger(document["rows"])),
                     checked((int)ReadInteger(document["columns"])),
                     checked((int)ReadInteger(document["mines"])));

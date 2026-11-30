@@ -52,7 +52,7 @@ public sealed class SceneFeedbackTests : ProfilePlayModeTests
         PrepareProfileRoot();
         var settings = PlayerPreferencesSession.Open(PreferencesRoot);
         settings.Apply(new PlayerPreferences(false, 0.2f, true, 0.75f, false,
-            MatchTheme.Beach, MatchDifficulty.Easy, 9, 9, 10));
+            LegacyThemeIds.Beach, MatchDifficulty.Easy, 9, 9, 10));
         Assert.That(settings.TryCommit(), Is.True);
         yield return new EnterPlayMode();
         foreach (int buildIndex in new[] { 0, 1, 2, 3, 0 })
@@ -85,7 +85,7 @@ public sealed class SceneFeedbackTests : ProfilePlayModeTests
 
             var live = (PlayerPreferencesSession)feedback.GetType().GetProperty("Preferences").GetValue(feedback);
             live.Apply(new PlayerPreferences(true, 0.4f, false, 0.6f, true,
-                MatchTheme.Beach, MatchDifficulty.Easy, 9, 9, 10));
+                LegacyThemeIds.Beach, MatchDifficulty.Easy, 9, 9, 10));
             Assert.That(music.mute, Is.False);
             Assert.That(music.volume, Is.EqualTo(0.4f));
             Assert.That(effects.mute, Is.True);

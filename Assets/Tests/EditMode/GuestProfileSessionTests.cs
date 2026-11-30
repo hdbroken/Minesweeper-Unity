@@ -10,7 +10,7 @@ public sealed class GuestProfileSessionTests
     private string Backup => Primary + ".bak";
     private string Stage => Primary + ".pending";
     private static readonly MatchConfiguration SavedConfiguration =
-        new MatchConfiguration(MatchDifficulty.Custom, MatchTheme.Space, 6, 7, 12);
+        new MatchConfiguration(MatchDifficulty.Custom, LegacyThemeIds.Space, 6, 7, 12);
 
     [Test]
     public void PendingBoardAndStatisticsPublishTogetherAndResolveOnce()

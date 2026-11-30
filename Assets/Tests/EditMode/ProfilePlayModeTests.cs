@@ -44,4 +44,29 @@ public abstract class ProfilePlayModeTests
             Directory.Delete(root, recursive: true);
         }
     }
+
+    protected static void RenderScene(string output, int width, int height)
+    {
+        Camera camera = Camera.main;
+        RenderTexture target = RenderTexture.GetTemporary(width, height, 24);
+        RenderTexture previousTarget = camera.targetTexture;
+        RenderTexture previousActive = RenderTexture.active;
+        Texture2D image = new Texture2D(width, height, TextureFormat.RGB24, false);
+        try
+        {
+            camera.targetTexture = target;
+            Canvas.ForceUpdateCanvases();
+            camera.Render();
+            RenderTexture.active = target;
+            image.ReadPixels(new Rect(0, 0, width, height), 0, 0);
+            File.WriteAllBytes(output, image.EncodeToPNG());
+        }
+        finally
+        {
+            camera.targetTexture = previousTarget;
+            RenderTexture.active = previousActive;
+            RenderTexture.ReleaseTemporary(target);
+            UnityEngine.Object.DestroyImmediate(image);
+        }
+    }
 }

@@ -7,7 +7,7 @@ public class SavedMatchStateTests
 {
     private static readonly Type ControllerType = Type.GetType("GameController, Assembly-CSharp", throwOnError: true);
     private static readonly MatchConfiguration Configuration = new MatchConfiguration(
-        MatchDifficulty.Custom, MatchTheme.Space, 6, 7, 12);
+        MatchDifficulty.Custom, LegacyThemeIds.Space, 6, 7, 12);
 
     [Test]
     public void DeferredMatchPreservesMarksAndGeneratesOnlyAfterItsFirstAcceptedReveal()
@@ -100,7 +100,7 @@ public class SavedMatchStateTests
         SavedMatchState roundTrip = Capture(restored, statisticsStarted);
         Assert.That(roundTrip.MatchId, Is.EqualTo(snapshot.MatchId));
         Assert.That(roundTrip.Configuration.Difficulty, Is.EqualTo(MatchDifficulty.Custom));
-        Assert.That(roundTrip.Configuration.Theme, Is.EqualTo(MatchTheme.Space));
+        Assert.That(roundTrip.Configuration.Theme, Is.EqualTo(LegacyThemeIds.Space));
         Assert.That(roundTrip.Configuration.Rows, Is.EqualTo(6));
         Assert.That(roundTrip.Configuration.Columns, Is.EqualTo(7));
         Assert.That(roundTrip.Configuration.MineCount, Is.EqualTo(12));
@@ -142,7 +142,7 @@ public class SavedMatchStateTests
     public void SupportsMaximumCustomGridAndCappedElapsedWithoutBorrowingInputArrays()
     {
         const int size = MatchConfiguration.MaximumCustomDimension;
-        var configuration = new MatchConfiguration(MatchDifficulty.Custom, MatchTheme.Forest, size, size,
+        var configuration = new MatchConfiguration(MatchDifficulty.Custom, LegacyThemeIds.Forest, size, size,
             MatchConfiguration.GetCustomMineCap(size, size));
         int[] flags = { size * size - 1 };
         var snapshot = new SavedMatchState(1, Guid.NewGuid(), configuration, uint.MaxValue, 1, (0, 0),

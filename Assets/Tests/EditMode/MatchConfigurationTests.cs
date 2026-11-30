@@ -3,10 +3,10 @@ using NUnit.Framework;
 
 public class MatchConfigurationTests
 {
-    [TestCase(MatchDifficulty.Easy, MatchTheme.Beach, 9, 10)]
-    [TestCase(MatchDifficulty.Medium, MatchTheme.Forest, 12, 25)]
-    [TestCase(MatchDifficulty.Hard, MatchTheme.Space, 16, 55)]
-    public void PresetCreatesAnExactMatchRequest(MatchDifficulty difficulty, MatchTheme theme, int size, int mines)
+    [TestCase(MatchDifficulty.Easy, LegacyThemeIds.Beach, 9, 10)]
+    [TestCase(MatchDifficulty.Medium, LegacyThemeIds.Forest, 12, 25)]
+    [TestCase(MatchDifficulty.Hard, LegacyThemeIds.Space, 16, 55)]
+    public void PresetCreatesAnExactMatchRequest(MatchDifficulty difficulty, int theme, int size, int mines)
     {
         MatchConfiguration request = MatchConfiguration.ForPreset(difficulty, theme);
 
@@ -24,10 +24,10 @@ public class MatchConfigurationTests
     [TestCase(16, 16, 76, 76)]
     public void CustomAcceptsIndependentDimensionsAndInclusiveMineBounds(int rows, int columns, int mines, int cap)
     {
-        MatchConfiguration request = new MatchConfiguration(MatchDifficulty.Custom, MatchTheme.Space, rows, columns, mines);
+        MatchConfiguration request = new MatchConfiguration(MatchDifficulty.Custom, LegacyThemeIds.Space, rows, columns, mines);
 
         Assert.That(request.Difficulty, Is.EqualTo(MatchDifficulty.Custom));
-        Assert.That(request.Theme, Is.EqualTo(MatchTheme.Space));
+        Assert.That(request.Theme, Is.EqualTo(LegacyThemeIds.Space));
         Assert.That(request.Rows, Is.EqualTo(rows));
         Assert.That(request.Columns, Is.EqualTo(columns));
         Assert.That(request.MineCount, Is.EqualTo(mines));
@@ -42,7 +42,7 @@ public class MatchConfigurationTests
     public void CustomRejectsOutOfRangeDimensions(int rows, int columns, string parameterName)
     {
         Assert.That(Assert.Throws<ArgumentOutOfRangeException>(() =>
-            new MatchConfiguration(MatchDifficulty.Custom, MatchTheme.Beach, rows, columns, 1)).ParamName,
+            new MatchConfiguration(MatchDifficulty.Custom, LegacyThemeIds.Beach, rows, columns, 1)).ParamName,
             Is.EqualTo(parameterName));
     }
 
@@ -51,7 +51,7 @@ public class MatchConfigurationTests
     public void CustomRejectsMineCountsOutsideTheCurrentCap(int mines)
     {
         Assert.That(Assert.Throws<ArgumentOutOfRangeException>(() =>
-            new MatchConfiguration(MatchDifficulty.Custom, MatchTheme.Beach, 6, 16, mines)).ParamName,
+            new MatchConfiguration(MatchDifficulty.Custom, LegacyThemeIds.Beach, 6, 16, mines)).ParamName,
             Is.EqualTo("mineCount"));
     }
 
@@ -61,22 +61,22 @@ public class MatchConfigurationTests
     public void PresetRejectsInconsistentData(int rows, int columns, int mines)
     {
         Assert.Throws<ArgumentException>(() =>
-            new MatchConfiguration(MatchDifficulty.Easy, MatchTheme.Beach, rows, columns, mines));
+            new MatchConfiguration(MatchDifficulty.Easy, LegacyThemeIds.Beach, rows, columns, mines));
     }
 
     [Test]
     public void RejectsUndefinedThemeAndDifficulty()
     {
         Assert.That(Assert.Throws<ArgumentOutOfRangeException>(() =>
-            MatchConfiguration.ForPreset(MatchDifficulty.Easy, (MatchTheme)99)).ParamName, Is.EqualTo("theme"));
+            MatchConfiguration.ForPreset(MatchDifficulty.Easy, -1)).ParamName, Is.EqualTo("theme"));
         Assert.That(Assert.Throws<ArgumentOutOfRangeException>(() =>
-            new MatchConfiguration((MatchDifficulty)99, MatchTheme.Beach, 9, 9, 10)).ParamName, Is.EqualTo("difficulty"));
+            new MatchConfiguration((MatchDifficulty)99, LegacyThemeIds.Beach, 9, 9, 10)).ParamName, Is.EqualTo("difficulty"));
     }
 
     [Test]
     public void CustomRequiresExplicitDimensionsAndMineCount()
     {
         Assert.Throws<ArgumentOutOfRangeException>(() =>
-            MatchConfiguration.ForPreset(MatchDifficulty.Custom, MatchTheme.Beach));
+            MatchConfiguration.ForPreset(MatchDifficulty.Custom, LegacyThemeIds.Beach));
     }
 }

@@ -8,11 +8,12 @@ public enum MatchDifficulty
     Custom
 }
 
-public enum MatchTheme
+/// <summary>Reserves the numeric IDs written by versions before the theme catalog.</summary>
+public static class LegacyThemeIds
 {
-    Beach,
-    Forest,
-    Space
+    public const int Beach = 0;
+    public const int Forest = 1;
+    public const int Space = 2;
 }
 
 /// <summary>Contains a complete, validated request for a new match.</summary>
@@ -24,7 +25,7 @@ public sealed class MatchConfiguration
     public const int MaximumCustomMinePercent = 30;
 
     public MatchDifficulty Difficulty { get; }
-    public MatchTheme Theme { get; }
+    public int Theme { get; }
     public int Rows { get; }
     public int Columns { get; }
     public int MineCount { get; }
@@ -32,9 +33,9 @@ public sealed class MatchConfiguration
     /// <summary>Gets the fraction of cells occupied by mines.</summary>
     public double MineDensity => (double)MineCount / (Rows * Columns);
 
-    public MatchConfiguration(MatchDifficulty difficulty, MatchTheme theme, int rows, int columns, int mineCount)
+    public MatchConfiguration(MatchDifficulty difficulty, int theme, int rows, int columns, int mineCount)
     {
-        if (!Enum.IsDefined(typeof(MatchTheme), theme))
+        if (theme < 0)
         {
             throw new ArgumentOutOfRangeException(nameof(theme));
         }
@@ -63,7 +64,7 @@ public sealed class MatchConfiguration
         MineCount = mineCount;
     }
 
-    public static MatchConfiguration ForPreset(MatchDifficulty difficulty, MatchTheme theme)
+    public static MatchConfiguration ForPreset(MatchDifficulty difficulty, int theme)
     {
         (int size, int mineCount) = GetPreset(difficulty);
         return new MatchConfiguration(difficulty, theme, size, size, mineCount);

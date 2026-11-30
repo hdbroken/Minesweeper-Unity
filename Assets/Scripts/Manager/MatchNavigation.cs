@@ -8,8 +8,7 @@ using UnityEngine.SceneManagement;
 internal static class MatchNavigation
 {
     private const string MenuScene = "Assets/Scenes/MainScene.unity";
-    private static MatchConfiguration _pendingRequest;
-    private static SavedMatchState _resumeRequest;
+    private static (int BuildIndex, MatchConfiguration Configuration, SavedMatchState Snapshot) _pending;
     private static bool _isLoading;
 
     internal static bool IsLoading => _isLoading;
@@ -17,8 +16,7 @@ internal static class MatchNavigation
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     private static void Initialize()
     {
-        _pendingRequest = null;
-        _resumeRequest = null;
+        _pending = default;
         _isLoading = false;
         SceneManager.sceneLoaded -= ConnectScene;
         SceneManager.sceneLoaded += ConnectScene;
@@ -35,15 +33,9 @@ internal static class MatchNavigation
         }
     }
 
-    private static string SceneForTheme(MatchTheme theme)
+    private static int BuildIndexForTheme(ThemeCatalog catalog, int theme)
     {
-        return theme switch
-        {
-            MatchTheme.Beach => "Assets/GeneratedThemes/Scenes/Beach.unity",
-            MatchTheme.Forest => "Assets/GeneratedThemes/Scenes/Forest.unity",
-            MatchTheme.Space => "Assets/GeneratedThemes/Scenes/Space.unity",
-            _ => throw new ArgumentOutOfRangeException(nameof(theme))
-        };
+        return catalog?.GetAvailable().Find(entry => entry.Id == theme)?.BuildIndex ?? -1;
     }
 
     private static void ConnectScene(Scene scene, LoadSceneMode mode)
@@ -53,19 +45,24 @@ internal static class MatchNavigation
             return;
         }
 
-        MatchConfiguration request = _pendingRequest;
-        SavedMatchState snapshot = _resumeRequest;
-        _pendingRequest = null;
-        _resumeRequest = null;
+        var (buildIndex, request, snapshot) = _pending;
+        _pending = default;
         _isLoading = false;
         if (scene.path == MenuScene)
         {
             ConnectMenu(UnityEngine.Object.FindFirstObjectByType<MainMenuView>());
         }
-        else if (request != null && scene.path == SceneForTheme(request.Theme))
+        else if (request != null && scene.buildIndex == buildIndex)
         {
             // Unity fires sceneLoaded before Start, so the default board never starts first.
             AuthoredGameSession session = UnityEngine.Object.FindFirstObjectByType<AuthoredGameSession>();
+            if (session == null)
+            {
+                Debug.LogError("The selected theme scene has no authored game session.");
+                ReturnToMenu();
+                return;
+            }
+
             if (snapshot == null)
             {
                 session.ConfigureMatch(request);
@@ -81,15 +78,20 @@ internal static class MatchNavigation
 
     private static void ConnectMenu(MainMenuView menu)
     {
+        if (menu == null)
+        {
+            return;
+        }
+
         menu.MatchRequested -= StartMatch;
         menu.MatchRequested += StartMatch;
         menu.ResumeRequested -= ResumeMatch;
         menu.ResumeRequested += ResumeMatch;
     }
 
-    internal static string ReplaceMatch(SavedMatchState expected, MatchConfiguration configuration)
+    internal static string ReplaceMatch(ThemeCatalog catalog, SavedMatchState expected, MatchConfiguration configuration)
     {
-        int buildIndex = SceneUtility.GetBuildIndexByScenePath(SceneForTheme(configuration.Theme));
+        int buildIndex = BuildIndexForTheme(catalog, configuration.Theme);
         if (buildIndex < 0)
         {
             return "The selected theme is unavailable.";
@@ -122,13 +124,14 @@ internal static class MatchNavigation
             return false;
         }
 
-        int buildIndex = SceneUtility.GetBuildIndexByScenePath(SceneForTheme(request.Theme));
+        MainMenuView menu = UnityEngine.Object.FindFirstObjectByType<MainMenuView>();
+        int buildIndex = BuildIndexForTheme(menu?.ThemeCatalog, request.Theme);
         if (TryLoadScene(buildIndex, request, snapshot))
         {
             return true;
         }
 
-        UnityEngine.Object.FindFirstObjectByType<MainMenuView>()?.ReportNavigationFailure(
+        menu?.ReportNavigationFailure(
             "The selected theme could not be opened.");
         return false;
     }
@@ -148,8 +151,7 @@ internal static class MatchNavigation
             return false;
         }
 
-        _pendingRequest = request;
-        _resumeRequest = snapshot;
+        _pending = (buildIndex, request, snapshot);
         _isLoading = true;
         try
         {
@@ -163,8 +165,7 @@ internal static class MatchNavigation
             Debug.LogWarning(exception.Message);
         }
 
-        _pendingRequest = null;
-        _resumeRequest = null;
+        _pending = default;
         _isLoading = false;
         return false;
     }

@@ -18,14 +18,14 @@ public sealed class NewMatchDefaultsTests : ProfilePlayModeTests
         PrepareProfileRoot();
         var preferences = PlayerPreferencesSession.Open(PreferencesRoot);
         preferences.Apply(new PlayerPreferences(false, 0.3f, true, 0.7f, false,
-            MatchTheme.Space, MatchDifficulty.Custom, 6, 7, 12));
+            LegacyThemeIds.Space, MatchDifficulty.Custom, 6, 7, 12));
         Assert.That(preferences.TryCommit(), Is.True);
         yield return new EnterPlayMode();
         yield return SceneManager.LoadSceneAsync(0);
         var menu = Find("MainMenuView");
         Click(menu, "_playButton");
         Assert.That(ButtonAt(menu, "_difficultyButtons", (int)MatchDifficulty.Custom).interactable, Is.False);
-        Assert.That(ButtonAt(menu, "_themeButtons", (int)MatchTheme.Space).interactable, Is.False);
+        Assert.That(ButtonAt(menu, "_themeButtons", LegacyThemeIds.Space).interactable, Is.False);
         Assert.That(Reference<TMP_InputField>(menu, "_rows").text, Is.EqualTo("6"));
         Assert.That(Reference<TMP_InputField>(menu, "_columns").text, Is.EqualTo("7"));
         Assert.That(Reference<TMP_InputField>(menu, "_mines").text, Is.EqualTo("12"));
@@ -37,13 +37,13 @@ public sealed class NewMatchDefaultsTests : ProfilePlayModeTests
         }
 
         ButtonAt(menu, "_difficultyButtons", (int)MatchDifficulty.Custom).onClick.Invoke();
-        ButtonAt(menu, "_themeButtons", (int)MatchTheme.Forest).onClick.Invoke();
+        ButtonAt(menu, "_themeButtons", LegacyThemeIds.Forest).onClick.Invoke();
         Reference<TMP_InputField>(menu, "_columns").text = "8";
         Click(menu, "_startButton");
         yield return WaitForScene("Forest");
         Assert.That(PlayerPreferencesSession.Open(PreferencesRoot).Current.LastCustom.Columns, Is.EqualTo(8));
-        Assert.That(PlayerPreferencesSession.Open(PreferencesRoot).Current.DefaultTheme, Is.EqualTo(MatchTheme.Space));
-        AssertRequest(Find("AuthoredGameSession"), MatchTheme.Forest, 6, 8, 12);
+        Assert.That(PlayerPreferencesSession.Open(PreferencesRoot).Current.DefaultTheme, Is.EqualTo(LegacyThemeIds.Space));
+        AssertRequest(Find("AuthoredGameSession"), LegacyThemeIds.Forest, 6, 8, 12);
         var session = Find("AuthoredGameSession");
         var hud = Reference<MonoBehaviour>(session, "_hud");
         Click(hud, "_hamburgerButton");
@@ -56,16 +56,16 @@ public sealed class NewMatchDefaultsTests : ProfilePlayModeTests
         Click(settings, "_theme");
         Click(settings, "_difficulty");
         Click(settings, "_back");
-        Assert.That(PlayerPreferencesSession.Open(PreferencesRoot).Current.DefaultTheme, Is.EqualTo(MatchTheme.Beach));
+        Assert.That(PlayerPreferencesSession.Open(PreferencesRoot).Current.DefaultTheme, Is.EqualTo(LegacyThemeIds.Beach));
         Assert.That(PlayerPreferencesSession.Open(PreferencesRoot).Current.DefaultDifficulty, Is.EqualTo(MatchDifficulty.Easy));
 
         Click(menu, "_continueButton");
         yield return WaitForScene("Forest");
         session = Find("AuthoredGameSession");
-        AssertRequest(session, MatchTheme.Forest, 6, 8, 12);
+        AssertRequest(session, LegacyThemeIds.Forest, 6, 8, 12);
         Assert.That(Reference<AudioSource>(Find("SceneFeedback"), "_effects").isPlaying, Is.False);
         session.GetType().GetMethod("RestartGame").Invoke(session, null);
-        AssertRequest(session, MatchTheme.Forest, 6, 8, 12);
+        AssertRequest(session, LegacyThemeIds.Forest, 6, 8, 12);
     }
 
     private static IEnumerator WaitForScene(string expected)
@@ -80,7 +80,7 @@ public sealed class NewMatchDefaultsTests : ProfilePlayModeTests
         yield return null;
     }
 
-    private static void AssertRequest(MonoBehaviour session, MatchTheme theme, int rows, int columns, int mines)
+    private static void AssertRequest(MonoBehaviour session, int theme, int rows, int columns, int mines)
     {
         var request = (MatchConfiguration)session.GetType().GetProperty("ActiveRequest").GetValue(session);
         Assert.That((request.Theme, request.Difficulty, request.Rows, request.Columns, request.MineCount),

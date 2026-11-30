@@ -52,7 +52,7 @@ public sealed class PlayerPreferencesTests
         Assert.That(restored.SfxEnabled, Is.False);
         Assert.That(restored.SfxVolume, Is.EqualTo(0.8f));
         Assert.That(restored.VibrationEnabled, Is.False);
-        Assert.That(restored.DefaultTheme, Is.EqualTo(MatchTheme.Space));
+        Assert.That(restored.DefaultTheme, Is.EqualTo(LegacyThemeIds.Space));
         Assert.That(restored.DefaultDifficulty, Is.EqualTo(MatchDifficulty.Custom));
         Assert.That(restored.LastCustom.Rows, Is.EqualTo(6));
         Assert.That(restored.LastCustom.Columns, Is.EqualTo(7));
@@ -78,7 +78,7 @@ public sealed class PlayerPreferencesTests
             "{" or "{}" => change,
             "future" => valid.Replace("\"version\":1", "\"version\":2"),
             "musicVolume" => valid.Replace("\"musicVolume\":0.25", "\"musicVolume\":1.01"),
-            "defaultTheme" => valid.Replace("\"defaultTheme\":2", "\"defaultTheme\":99"),
+            "defaultTheme" => valid.Replace("\"defaultTheme\":2", "\"defaultTheme\":-1"),
             "defaultDifficulty" => valid.Replace("\"defaultDifficulty\":3", "\"defaultDifficulty\":-1"),
             "customMines" => valid.Replace("\"customMines\":12", "\"customMines\":13"),
             _ => valid.Replace("\"customRows\":6", "\"customRows\":5")
@@ -114,7 +114,7 @@ public sealed class PlayerPreferencesTests
         GuestProfileSession profile = GuestProfileSession.Open(ProfileRoot);
         Guid matchId = Guid.NewGuid();
         var pending = new SavedMatchState(SavedMatchState.CurrentSchemaVersion, matchId,
-            MatchConfiguration.ForPreset(MatchDifficulty.Easy, MatchTheme.Beach), 0,
+            MatchConfiguration.ForPreset(MatchDifficulty.Easy, LegacyThemeIds.Beach), 0,
             Board.GenerationVersion, (0, 0), 20, CellInteractionMode.Question, true,
             new[] { 0 }, Array.Empty<int>(), Array.Empty<int>());
         var unopened = new SavedMatchState(SavedMatchState.CurrentSchemaVersion, matchId,
@@ -178,7 +178,7 @@ public sealed class PlayerPreferencesTests
     private static PlayerPreferences Edited(float volume)
     {
         return new PlayerPreferences(false, volume, false, 0.8f, false,
-            MatchTheme.Space, MatchDifficulty.Custom, 6, 7, 12);
+            LegacyThemeIds.Space, MatchDifficulty.Custom, 6, 7, 12);
     }
 
     private static void AssertDefaults(PlayerPreferences preferences)
@@ -188,7 +188,7 @@ public sealed class PlayerPreferencesTests
         Assert.That(preferences.SfxEnabled, Is.True);
         Assert.That(preferences.SfxVolume, Is.EqualTo(1f));
         Assert.That(preferences.VibrationEnabled, Is.True);
-        Assert.That(preferences.DefaultTheme, Is.EqualTo(MatchTheme.Beach));
+        Assert.That(preferences.DefaultTheme, Is.EqualTo(LegacyThemeIds.Beach));
         Assert.That(preferences.DefaultDifficulty, Is.EqualTo(MatchDifficulty.Easy));
         Assert.That(preferences.LastCustom.Rows, Is.EqualTo(9));
         Assert.That(preferences.LastCustom.Columns, Is.EqualTo(9));

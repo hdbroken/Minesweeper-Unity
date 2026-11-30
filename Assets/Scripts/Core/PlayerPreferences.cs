@@ -6,19 +6,19 @@ namespace Minesweeper.Persistence
     public sealed class PlayerPreferences
     {
         public static PlayerPreferences Defaults { get; } =
-            new PlayerPreferences(true, 1f, true, 1f, true, MatchTheme.Beach, MatchDifficulty.Easy, 9, 9, 10);
+            new PlayerPreferences(true, 1f, true, 1f, true, LegacyThemeIds.Beach, MatchDifficulty.Easy, 9, 9, 10);
 
         public bool MusicEnabled { get; }
         public float MusicVolume { get; }
         public bool SfxEnabled { get; }
         public float SfxVolume { get; }
         public bool VibrationEnabled { get; }
-        public MatchTheme DefaultTheme { get; }
+        public int DefaultTheme { get; }
         public MatchDifficulty DefaultDifficulty { get; }
         public MatchConfiguration LastCustom { get; }
 
         public PlayerPreferences(bool musicEnabled, float musicVolume, bool sfxEnabled, float sfxVolume,
-            bool vibrationEnabled, MatchTheme defaultTheme, MatchDifficulty defaultDifficulty,
+            bool vibrationEnabled, int defaultTheme, MatchDifficulty defaultDifficulty,
             int customRows, int customColumns, int customMines)
         {
             ValidateVolume(musicVolume, nameof(musicVolume));
