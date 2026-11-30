@@ -2,6 +2,14 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
+public enum AcceptedCellAction
+{
+    Reveal,
+    Flag,
+    Question,
+    ClearMark
+}
+
 public enum GameState
 {
     Playing,
@@ -44,6 +52,8 @@ public class GameController : IDisposable
     public event Action FirstRevealAccepted;
     /// <summary>Fires after a cell action, its expansion, and any result have been processed.</summary>
     public event Action BoardMutationCompleted;
+    /// <summary>Reports one accepted input after its cells and result have been updated.</summary>
+    public event Action<AcceptedCellAction> CellActionAccepted;
     public GameState State => _gameState;
     public bool HasAcceptedReveal => _hasAcceptedReveal;
 
@@ -285,6 +295,7 @@ public class GameController : IDisposable
         // Cell notifications are synchronous. Complete the action before allowing capture or another click.
         _isMutatingBoard = true;
         bool changed;
+        AcceptedCellAction action;
         try
         {
             if (_interactionMode == CellInteractionMode.Reveal)
@@ -307,6 +318,7 @@ public class GameController : IDisposable
                 }
 
                 changed = true;
+                action = AcceptedCellAction.Reveal;
             }
             else
             {
@@ -316,6 +328,12 @@ public class GameController : IDisposable
                     : CellMarkState.Question;
                 _board.ToggleCellMark(column, row, mark);
                 changed = previousMark != cell.MarkState;
+                action = cell.MarkState switch
+                {
+                    CellMarkState.Flag => AcceptedCellAction.Flag,
+                    CellMarkState.Question => AcceptedCellAction.Question,
+                    _ => AcceptedCellAction.ClearMark
+                };
             }
         }
         finally
@@ -326,6 +344,10 @@ public class GameController : IDisposable
         if (changed && !_isDisposed)
         {
             BoardMutationCompleted?.Invoke();
+            if (!_isDisposed)
+            {
+                CellActionAccepted?.Invoke(action);
+            }
         }
     }
 

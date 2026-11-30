@@ -541,6 +541,255 @@ SpriteRenderer:
   m_CorrespondingSourceObject: {fileID: 7212218083180013802, guid: 6f3e44bf765cb34499184098984e29d5, type: 3}
   m_PrefabInstance: {fileID: 491906650}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1385188636
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1385188640}
+  - component: {fileID: 1385188639}
+  - component: {fileID: 1385188638}
+  - component: {fileID: 1385188637}
+  m_Layer: 0
+  m_Name: Scene Feedback
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!82 &1385188637
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1385188636}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!82 &1385188638
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1385188636}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: bb9ac4f6732ec874c9e1e45325d6ff7a, type: 3}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 1
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!114 &1385188639
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1385188636}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ae0d2548be714ea4d967a36422010a23, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::SceneFeedback
+  _music: {fileID: 1385188638}
+  _effects: {fileID: 1385188637}
+  _reveal: {fileID: 8300000, guid: 72d7545d0a31bb449829c7dd9ff48bdb, type: 3}
+  _flag: {fileID: 8300000, guid: 86195ba9154230f42bd52af6acb92479, type: 3}
+  _question: {fileID: 8300000, guid: 77e39568d9706f1439e19608cab7f0f0, type: 3}
+  _clearMark: {fileID: 8300000, guid: 59f8b3e8d2eb7144d8fb5cb136889e24, type: 3}
+  _button: {fileID: 8300000, guid: 9fa5d8c571f9c5a449558c8ae7d7ed8a, type: 3}
+  _victory: {fileID: 8300000, guid: 43d5995a05f50794588cc719b77f5220, type: 3}
+  _defeat: {fileID: 8300000, guid: 47d1856f9c71d864c91de755d4c1b399, type: 3}
+--- !u!4 &1385188640
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1385188636}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1500471477
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -672,6 +921,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 3658433740552046622, guid: 8ec0580fe211c524d935df2af05abf81, type: 3}
+      propertyPath: _feedback
+      value:
+      objectReference: {fileID: 1385188639}
     - target: {fileID: 4096332415517766467, guid: 8ec0580fe211c524d935df2af05abf81, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -837,6 +1090,106 @@ PrefabInstance:
       propertyPath: m_LocalScale.z
       value: 0.98714954
       objectReference: {fileID: 0}
+    - target: {fileID: 2408029680369483973, guid: 9d3b5eb440ca89d45b39d2bba5bfb65d, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2408029680369483973, guid: 9d3b5eb440ca89d45b39d2bba5bfb65d, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value:
+      objectReference: {fileID: 1385188639}
+    - target: {fileID: 2408029680369483973, guid: 9d3b5eb440ca89d45b39d2bba5bfb65d, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2408029680369483973, guid: 9d3b5eb440ca89d45b39d2bba5bfb65d, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: PlayButton
+      objectReference: {fileID: 0}
+    - target: {fileID: 2408029680369483973, guid: 9d3b5eb440ca89d45b39d2bba5bfb65d, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: SceneFeedback, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 2418108605261354210, guid: 9d3b5eb440ca89d45b39d2bba5bfb65d, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2418108605261354210, guid: 9d3b5eb440ca89d45b39d2bba5bfb65d, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value:
+      objectReference: {fileID: 1385188639}
+    - target: {fileID: 2418108605261354210, guid: 9d3b5eb440ca89d45b39d2bba5bfb65d, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2418108605261354210, guid: 9d3b5eb440ca89d45b39d2bba5bfb65d, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: PlayButton
+      objectReference: {fileID: 0}
+    - target: {fileID: 2418108605261354210, guid: 9d3b5eb440ca89d45b39d2bba5bfb65d, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: SceneFeedback, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 2484722080559537420, guid: 9d3b5eb440ca89d45b39d2bba5bfb65d, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2484722080559537420, guid: 9d3b5eb440ca89d45b39d2bba5bfb65d, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value:
+      objectReference: {fileID: 1385188639}
+    - target: {fileID: 2484722080559537420, guid: 9d3b5eb440ca89d45b39d2bba5bfb65d, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2484722080559537420, guid: 9d3b5eb440ca89d45b39d2bba5bfb65d, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: PlayButton
+      objectReference: {fileID: 0}
+    - target: {fileID: 2484722080559537420, guid: 9d3b5eb440ca89d45b39d2bba5bfb65d, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: SceneFeedback, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 2546970191537153193, guid: 9d3b5eb440ca89d45b39d2bba5bfb65d, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2546970191537153193, guid: 9d3b5eb440ca89d45b39d2bba5bfb65d, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value:
+      objectReference: {fileID: 1385188639}
+    - target: {fileID: 2546970191537153193, guid: 9d3b5eb440ca89d45b39d2bba5bfb65d, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2546970191537153193, guid: 9d3b5eb440ca89d45b39d2bba5bfb65d, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: PlayButton
+      objectReference: {fileID: 0}
+    - target: {fileID: 2546970191537153193, guid: 9d3b5eb440ca89d45b39d2bba5bfb65d, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: SceneFeedback, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 3622764379587210736, guid: 9d3b5eb440ca89d45b39d2bba5bfb65d, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3622764379587210736, guid: 9d3b5eb440ca89d45b39d2bba5bfb65d, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value:
+      objectReference: {fileID: 1385188639}
+    - target: {fileID: 3622764379587210736, guid: 9d3b5eb440ca89d45b39d2bba5bfb65d, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3622764379587210736, guid: 9d3b5eb440ca89d45b39d2bba5bfb65d, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: PlayButton
+      objectReference: {fileID: 0}
+    - target: {fileID: 3622764379587210736, guid: 9d3b5eb440ca89d45b39d2bba5bfb65d, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: SceneFeedback, Assembly-CSharp
+      objectReference: {fileID: 0}
     - target: {fileID: 4544784180854273867, guid: 9d3b5eb440ca89d45b39d2bba5bfb65d, type: 3}
       propertyPath: m_Camera
       value: 
@@ -848,6 +1201,46 @@ PrefabInstance:
     - target: {fileID: 4840570288953630333, guid: 9d3b5eb440ca89d45b39d2bba5bfb65d, type: 3}
       propertyPath: m_Name
       value: HUD
+      objectReference: {fileID: 0}
+    - target: {fileID: 5829556707680942764, guid: 9d3b5eb440ca89d45b39d2bba5bfb65d, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5829556707680942764, guid: 9d3b5eb440ca89d45b39d2bba5bfb65d, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value:
+      objectReference: {fileID: 1385188639}
+    - target: {fileID: 5829556707680942764, guid: 9d3b5eb440ca89d45b39d2bba5bfb65d, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5829556707680942764, guid: 9d3b5eb440ca89d45b39d2bba5bfb65d, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: PlayButton
+      objectReference: {fileID: 0}
+    - target: {fileID: 5829556707680942764, guid: 9d3b5eb440ca89d45b39d2bba5bfb65d, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: SceneFeedback, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 6560798585676846627, guid: 9d3b5eb440ca89d45b39d2bba5bfb65d, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6560798585676846627, guid: 9d3b5eb440ca89d45b39d2bba5bfb65d, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value:
+      objectReference: {fileID: 1385188639}
+    - target: {fileID: 6560798585676846627, guid: 9d3b5eb440ca89d45b39d2bba5bfb65d, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6560798585676846627, guid: 9d3b5eb440ca89d45b39d2bba5bfb65d, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: PlayButton
+      objectReference: {fileID: 0}
+    - target: {fileID: 6560798585676846627, guid: 9d3b5eb440ca89d45b39d2bba5bfb65d, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: SceneFeedback, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 7059038408677842316, guid: 9d3b5eb440ca89d45b39d2bba5bfb65d, type: 3}
       propertyPath: _camera
@@ -907,3 +1300,4 @@ SceneRoots:
   - {fileID: 211937589}
   - {fileID: 1959172964}
   - {fileID: 1569479476}
+  - {fileID: 1385188640}

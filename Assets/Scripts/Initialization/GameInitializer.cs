@@ -10,6 +10,7 @@ public class GameInitializer : MonoBehaviour
     private uint? _previousSeed;
 
     [SerializeField] private TimerDriver _timerDriver;
+    [SerializeField] private SceneFeedback _feedback;
     [SerializeField, Min(1)] private int _columns = 10;
     [SerializeField, Min(1)] private int _rows = 10;
     [SerializeField, Min(0)] private int _mines = 5;
@@ -72,6 +73,10 @@ public class GameInitializer : MonoBehaviour
             _boardView.Init(_boardViewController, cameraController);
             _hudView.Init(_boardViewController);
             _previousSeed = _gameController.Seed;
+            if (_feedback)
+            {
+                _feedback.BindMatch(_gameController);
+            }
         }
         catch
         {
@@ -116,6 +121,10 @@ public class GameInitializer : MonoBehaviour
         _boardView = null;
         _boardViewController?.UnsubscribeEvents();
         _boardViewController = null;
+        if (_feedback)
+        {
+            _feedback.BindMatch(null);
+        }
         _gameController?.Dispose();
         _gameController = null;
     }

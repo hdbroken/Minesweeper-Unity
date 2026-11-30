@@ -427,7 +427,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 105386423}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1750941282}
+        m_TargetAssemblyTypeName: SceneFeedback, Assembly-CSharp
+        m_MethodName: PlayButton
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName:
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument:
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &105386423
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -568,7 +580,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 126410298}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1750941282}
+        m_TargetAssemblyTypeName: SceneFeedback, Assembly-CSharp
+        m_MethodName: PlayButton
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName:
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument:
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &126410298
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -689,7 +713,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 130556967}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1750941282}
+        m_TargetAssemblyTypeName: SceneFeedback, Assembly-CSharp
+        m_MethodName: PlayButton
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName:
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument:
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &130556967
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2206,7 +2242,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 421185094}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1750941282}
+        m_TargetAssemblyTypeName: SceneFeedback, Assembly-CSharp
+        m_MethodName: PlayButton
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName:
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument:
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &421185094
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2601,7 +2649,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 476658975}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1750941282}
+        m_TargetAssemblyTypeName: SceneFeedback, Assembly-CSharp
+        m_MethodName: PlayButton
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName:
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument:
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &476658975
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3213,7 +3273,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 628156841}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1750941282}
+        m_TargetAssemblyTypeName: SceneFeedback, Assembly-CSharp
+        m_MethodName: PlayButton
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName:
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument:
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &628156841
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3851,7 +3923,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 846420309}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1750941282}
+        m_TargetAssemblyTypeName: SceneFeedback, Assembly-CSharp
+        m_MethodName: PlayButton
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName:
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument:
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &846420309
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3972,7 +4056,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 867589885}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1750941282}
+        m_TargetAssemblyTypeName: SceneFeedback, Assembly-CSharp
+        m_MethodName: PlayButton
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName:
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument:
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &867589885
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4504,7 +4600,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1008618419}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1750941282}
+        m_TargetAssemblyTypeName: SceneFeedback, Assembly-CSharp
+        m_MethodName: PlayButton
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName:
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument:
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1008618419
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5617,7 +5725,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1250994799}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1750941282}
+        m_TargetAssemblyTypeName: SceneFeedback, Assembly-CSharp
+        m_MethodName: PlayButton
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName:
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument:
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1250994799
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6056,7 +6176,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1316508003}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1750941282}
+        m_TargetAssemblyTypeName: SceneFeedback, Assembly-CSharp
+        m_MethodName: PlayButton
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName:
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument:
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1316508003
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6244,7 +6376,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1348059857}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1750941282}
+        m_TargetAssemblyTypeName: SceneFeedback, Assembly-CSharp
+        m_MethodName: PlayButton
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName:
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument:
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1348059857
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6365,7 +6509,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1398453596}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1750941282}
+        m_TargetAssemblyTypeName: SceneFeedback, Assembly-CSharp
+        m_MethodName: PlayButton
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName:
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument:
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1398453596
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6486,7 +6642,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1405121471}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1750941282}
+        m_TargetAssemblyTypeName: SceneFeedback, Assembly-CSharp
+        m_MethodName: PlayButton
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName:
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument:
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1405121471
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6785,7 +6953,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1457165410}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1750941282}
+        m_TargetAssemblyTypeName: SceneFeedback, Assembly-CSharp
+        m_MethodName: PlayButton
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName:
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument:
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1457165410
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6998,7 +7178,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1512105760}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1750941282}
+        m_TargetAssemblyTypeName: SceneFeedback, Assembly-CSharp
+        m_MethodName: PlayButton
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName:
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument:
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1512105760
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8510,7 +8702,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1757991726}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1750941282}
+        m_TargetAssemblyTypeName: SceneFeedback, Assembly-CSharp
+        m_MethodName: PlayButton
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName:
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument:
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1757991726
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8905,7 +9109,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1927209287}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1750941282}
+        m_TargetAssemblyTypeName: SceneFeedback, Assembly-CSharp
+        m_MethodName: PlayButton
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName:
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument:
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1927209287
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9788,7 +10004,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 2130949778}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1750941282}
+        m_TargetAssemblyTypeName: SceneFeedback, Assembly-CSharp
+        m_MethodName: PlayButton
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName:
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument:
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &2130949778
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9909,7 +10137,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 2131696019}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1750941282}
+        m_TargetAssemblyTypeName: SceneFeedback, Assembly-CSharp
+        m_MethodName: PlayButton
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName:
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument:
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &2131696019
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10142,6 +10382,10 @@ PrefabInstance:
       propertyPath: _columns
       value: 3
       objectReference: {fileID: 0}
+    - target: {fileID: 6375942676128292208, guid: 513b01b3dd5756d4ba1b2b5987c9d9a4, type: 3}
+      propertyPath: _feedback
+      value:
+      objectReference: {fileID: 1750941282}
     - target: {fileID: 6375942676128292208, guid: 513b01b3dd5756d4ba1b2b5987c9d9a4, type: 3}
       propertyPath: _boardView
       value: 
@@ -15968,7 +16212,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1299409980}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1750941282}
+        m_TargetAssemblyTypeName: SceneFeedback, Assembly-CSharp
+        m_MethodName: PlayButton
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName:
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument:
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1299409980
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -17322,7 +17578,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1672978179}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1750941282}
+        m_TargetAssemblyTypeName: SceneFeedback, Assembly-CSharp
+        m_MethodName: PlayButton
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName:
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument:
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1672978179
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -19892,7 +20160,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1669145581}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1750941282}
+        m_TargetAssemblyTypeName: SceneFeedback, Assembly-CSharp
+        m_MethodName: PlayButton
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName:
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument:
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1669145581
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -20013,7 +20293,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1968347373}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1750941282}
+        m_TargetAssemblyTypeName: SceneFeedback, Assembly-CSharp
+        m_MethodName: PlayButton
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName:
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument:
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1968347373
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -20271,7 +20563,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 46500647}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1750941282}
+        m_TargetAssemblyTypeName: SceneFeedback, Assembly-CSharp
+        m_MethodName: PlayButton
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName:
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument:
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &46500647
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -20666,7 +20970,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 819011926}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1750941282}
+        m_TargetAssemblyTypeName: SceneFeedback, Assembly-CSharp
+        m_MethodName: PlayButton
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName:
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument:
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &819011926
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -20787,7 +21103,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 870693926}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1750941282}
+        m_TargetAssemblyTypeName: SceneFeedback, Assembly-CSharp
+        m_MethodName: PlayButton
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName:
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument:
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &870693926
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -21496,7 +21824,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1958711000}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1750941282}
+        m_TargetAssemblyTypeName: SceneFeedback, Assembly-CSharp
+        m_MethodName: PlayButton
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName:
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument:
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1958711000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -21684,3 +22024,253 @@ SceneRoots:
   - {fileID: 6874}
   - {fileID: 1671931977}
   - {fileID: 702265392}
+  - {fileID: 1750941283}
+--- !u!1 &1750941279
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1750941283}
+  - component: {fileID: 1750941282}
+  - component: {fileID: 1750941281}
+  - component: {fileID: 1750941280}
+  m_Layer: 0
+  m_Name: Scene Feedback
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!82 &1750941280
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1750941279}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!82 &1750941281
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1750941279}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: bb9ac4f6732ec874c9e1e45325d6ff7a, type: 3}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 1
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!114 &1750941282
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1750941279}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ae0d2548be714ea4d967a36422010a23, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::SceneFeedback
+  _music: {fileID: 1750941281}
+  _effects: {fileID: 1750941280}
+  _reveal: {fileID: 8300000, guid: 72d7545d0a31bb449829c7dd9ff48bdb, type: 3}
+  _flag: {fileID: 8300000, guid: 86195ba9154230f42bd52af6acb92479, type: 3}
+  _question: {fileID: 8300000, guid: 77e39568d9706f1439e19608cab7f0f0, type: 3}
+  _clearMark: {fileID: 8300000, guid: 59f8b3e8d2eb7144d8fb5cb136889e24, type: 3}
+  _button: {fileID: 8300000, guid: 9fa5d8c571f9c5a449558c8ae7d7ed8a, type: 3}
+  _victory: {fileID: 8300000, guid: 43d5995a05f50794588cc719b77f5220, type: 3}
+  _defeat: {fileID: 8300000, guid: 47d1856f9c71d864c91de755d4c1b399, type: 3}
+--- !u!4 &1750941283
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1750941279}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
