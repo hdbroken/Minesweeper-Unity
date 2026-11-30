@@ -4,14 +4,17 @@ public class GameTimer
 {
     private TimeSpan _elapsed;
     private bool _isRunning;
+    private bool _isSuspended;
+    private bool _skipResumeFrame;
 
-    public bool IsRunning => _isRunning;
+    public bool IsRunning => _isRunning && !_isSuspended;
     public TimeSpan Elapsed => _elapsed;
 
     public void Start()
     {
         _elapsed = TimeSpan.Zero;
         _isRunning = true;
+        _skipResumeFrame = false;
     }
 
     public void Stop()
@@ -24,11 +27,34 @@ public class GameTimer
     {
         _elapsed = TimeSpan.Zero;
         _isRunning = false;
+        _skipResumeFrame = false;
+    }
+
+    /// <summary>Preserves elapsed time and discards the first frame delta after resuming.</summary>
+    public void SetSuspended(bool suspended)
+    {
+        if (_isSuspended && !suspended)
+        {
+            _skipResumeFrame = _isRunning;
+        }
+
+        _isSuspended = suspended;
     }
 
     public void Update(float deltaTime)
     {
-        if (_isRunning)
+        if (!IsRunning)
+        {
+            return;
+        }
+
+        if (_skipResumeFrame)
+        {
+            _skipResumeFrame = false;
+        }
+        else
+        {
             _elapsed += TimeSpan.FromSeconds(deltaTime);
+        }
     }
 }

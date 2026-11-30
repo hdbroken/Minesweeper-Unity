@@ -24,6 +24,8 @@ public class GameController : IDisposable
     private bool _mineRevealed = false;
     private bool _isDisposed;
     private bool _isRevealing;
+    private bool _hasAcceptedReveal;
+    private bool _isSuspended;
     private readonly GameTimer _timer;
 
     /// <summary>Identifies this match independently of its reproducible board layout.</summary>
@@ -33,6 +35,8 @@ public class GameController : IDisposable
     public uint Seed => _board.Seed;
 
     public event Action<GameState> OnGameStateChanged;
+    /// <summary>Fires once before the first accepted reveal can resolve the match.</summary>
+    public event Action FirstRevealAccepted;
     public GameState State => _gameState;
 
     // Properties exposed to view/controllers
@@ -89,6 +93,13 @@ public class GameController : IDisposable
     public TimeSpan GetTime()
     {
         return _timer.Elapsed;
+    }
+
+    /// <summary>Pauses input and clock accumulation while the application is suspended.</summary>
+    public void SetSuspended(bool suspended)
+    {
+        _isSuspended = suspended;
+        _timer.SetSuspended(suspended);
     }
 
     /// <summary>
@@ -157,7 +168,8 @@ public class GameController : IDisposable
 
     public void HandleCellClick(int column, int row)
     {
-        if (_isDisposed || _isRevealing || _gameState != GameState.Playing)
+        if (_isDisposed || _isRevealing || _isSuspended || _gameState != GameState.Playing
+            || column < 0 || column >= _board.Columns || row < 0 || row >= _board.Rows)
         {
             return;
         }
@@ -182,6 +194,17 @@ public class GameController : IDisposable
             _isRevealing = true;
             try
             {
+                if (!_hasAcceptedReveal)
+                {
+                    _hasAcceptedReveal = true;
+                    FirstRevealAccepted?.Invoke();
+                }
+
+                if (_isDisposed)
+                {
+                    return;
+                }
+
                 RevealCell(column, row);
                 if (!_isDisposed && _gameState == GameState.Playing && !_timer.IsRunning)
                 {

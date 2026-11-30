@@ -19,6 +19,6 @@ public class TimerDriver : MonoBehaviour
     private void Update()
     {
         if (_timer != null && _timer.IsRunning)
-            _timer.Update(Time.deltaTime);
+            _timer.Update(Time.unscaledDeltaTime);
     }
 }

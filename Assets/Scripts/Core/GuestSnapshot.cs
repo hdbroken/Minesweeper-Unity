@@ -6,23 +6,58 @@ namespace Minesweeper.Persistence
     public sealed class GuestSnapshot
     {
         public const int SchemaVersion = 1;
+        private readonly MatchStatistics[] _byDifficulty;
 
         public Guid GuestId { get; }
         public DateTime CreatedUtc { get; }
-        public long CompletedMatches { get; }
-        public long Wins { get; }
-        public long Losses { get; }
+        public long CompletedMatches => Wins + Losses;
+        public long Wins => Overall.Wins;
+        public long Losses => Overall.Losses;
+        public MatchStatistics Overall { get; }
         public string ActiveMatchCheckpointJson { get; }
+        internal RecordedMatch ActiveMatch { get; }
 
         internal GuestSnapshot(Guid guestId, DateTime createdUtc, long completedMatches, long wins, long losses,
             string activeMatchCheckpointJson)
+            : this(guestId, createdUtc,
+                new MatchStatistics(completedMatches, wins, losses, 0, TimeSpan.Zero, 0, 0, null),
+                new MatchStatistics[4], null, activeMatchCheckpointJson)
+        {
+        }
+
+        internal GuestSnapshot(Guid guestId, DateTime createdUtc, MatchStatistics overall,
+            MatchStatistics[] byDifficulty, RecordedMatch activeMatch, string activeMatchCheckpointJson)
         {
             GuestId = guestId;
             CreatedUtc = createdUtc;
-            CompletedMatches = completedMatches;
-            Wins = wins;
-            Losses = losses;
+            Overall = overall;
+            _byDifficulty = byDifficulty;
+            ActiveMatch = activeMatch;
             ActiveMatchCheckpointJson = activeMatchCheckpointJson;
+        }
+
+        /// <summary>Gets the recorded totals for the requested difficulty.</summary>
+        public MatchStatistics GetStatistics(MatchDifficulty difficulty)
+        {
+            if (difficulty < MatchDifficulty.Easy || difficulty > MatchDifficulty.Custom)
+            {
+                throw new ArgumentOutOfRangeException(nameof(difficulty));
+            }
+
+            return _byDifficulty[(int)difficulty];
+        }
+
+        internal GuestSnapshot Update(MatchStatistics overall, RecordedMatch activeMatch,
+            string checkpointJson = null, MatchDifficulty? difficulty = null, MatchStatistics totals = default)
+        {
+            MatchStatistics[] byDifficulty = _byDifficulty;
+            if (difficulty.HasValue)
+            {
+                byDifficulty = (MatchStatistics[])_byDifficulty.Clone();
+                byDifficulty[(int)difficulty.Value] = totals;
+            }
+
+            return new GuestSnapshot(GuestId, CreatedUtc, overall, byDifficulty, activeMatch, checkpointJson);
         }
     }
 
@@ -36,15 +71,24 @@ namespace Minesweeper.Persistence
 
         public static GuestSnapshot RecordCompletedMatch(GuestSnapshot snapshot, bool won)
         {
-            return new GuestSnapshot(snapshot.GuestId, snapshot.CreatedUtc, checked(snapshot.CompletedMatches + 1),
-                snapshot.Wins + (won ? 1 : 0), snapshot.Losses + (won ? 0 : 1), null);
+            if (snapshot.ActiveMatch != null)
+            {
+                throw new InvalidOperationException("A recorded match must be resolved by its identity.");
+            }
+
+            return snapshot.Update(snapshot.Overall.Start().Resolve(won ? MatchOutcome.Win : MatchOutcome.Loss,
+                TimeSpan.Zero, tracksBestTime: false), null);
         }
 
         /// <summary>Replaces the pending match with its JSON object, or clears it with null.</summary>
         public static GuestSnapshot WithCheckpoint(GuestSnapshot snapshot, string checkpointJson)
         {
-            return new GuestSnapshot(snapshot.GuestId, snapshot.CreatedUtc, snapshot.CompletedMatches,
-                snapshot.Wins, snapshot.Losses, checkpointJson);
+            if (snapshot.ActiveMatch != null)
+            {
+                throw new InvalidOperationException("A recorded match must be checkpointed by its identity.");
+            }
+
+            return snapshot.Update(snapshot.Overall, null, checkpointJson);
         }
 
         internal static bool HasValidStatistics(long completedMatches, long wins, long losses)

@@ -1,7 +1,9 @@
 using System;
 using System.Collections;
+using System.IO;
 using System.Linq;
 using System.Reflection;
+using Minesweeper.Persistence;
 using NUnit.Framework;
 using TMPro;
 using UnityEditor;
@@ -15,9 +17,78 @@ using UnityEngine.UI;
 public class SessionLifecycleTests
 {
     [UnityTest]
+    public IEnumerator ThemedMenuFlowRecordsOnlyStartedMatchesAndPreservesSuspendedTime()
+    {
+        yield return new EnterPlayMode();
+        using var isolatedProfile = new IsolatedProfile();
+        GuestProfileSession profile = GuestProfileSession.Current;
+        yield return SceneManager.LoadSceneAsync(0);
+        StartFromSetup(MatchDifficulty.Easy, MatchTheme.Beach);
+        yield return WaitForScene("Beach");
+
+        MonoBehaviour session = FindComponent("AuthoredGameSession");
+        var initializer = SerializedReference<MonoBehaviour>(session, "_initializer");
+        var hud = SerializedReference<MonoBehaviour>(session, "_hud");
+        var hamburger = SerializedReference<MonoBehaviour>(hud, "_hamburgerMenu");
+        object controller = Read(initializer, "GameController");
+        Call(controller, "SetMarkMode", true);
+        Call(controller, "HandleCellClick", 1, 0);
+        ClickButton(hud, "_hamburgerButton");
+        ClickButton(hamburger, "_restartButton");
+        Assert.That(profile.Snapshot.Overall.Starts, Is.Zero);
+
+        controller = Read(initializer, "GameController");
+        StartWithoutWinning(controller);
+        Assert.That(profile.Snapshot.Overall.Starts, Is.EqualTo(1));
+        yield return null;
+        session.SendMessage("OnApplicationPause", true);
+        var beforePause = (TimeSpan)Call(controller, "GetTime");
+        string checkpoint = profile.Snapshot.ActiveMatchCheckpointJson;
+        Assert.That(checkpoint, Does.Contain(Read(controller, "MatchId").ToString()));
+        Assert.That(checkpoint, Does.Contain($"\"elapsedTicks\":{beforePause.Ticks}"));
+        yield return null;
+        yield return null;
+        Assert.That(Call(controller, "GetTime"), Is.EqualTo(beforePause));
+        Assert.That(Read(initializer, "GameController"), Is.SameAs(controller));
+        session.SendMessage("OnApplicationPause", false);
+        yield return null;
+        yield return null;
+        Assert.That((TimeSpan)Call(controller, "GetTime"), Is.GreaterThan(beforePause));
+        Assert.That(profile.Snapshot.ActiveMatchCheckpointJson, Is.EqualTo(checkpoint));
+
+        ClickButton(hud, "_hamburgerButton");
+        ClickButton(hamburger, "_restartButton");
+        object replay = Read(initializer, "GameController");
+        AssertFreshMatch(controller, replay);
+        Assert.That(profile.Snapshot.Overall.Abandonments, Is.EqualTo(1));
+        Assert.That(profile.Snapshot.ActiveMatchCheckpointJson, Is.Null);
+
+        StartWithoutWinning(replay);
+        ClickButton(hud, "_hamburgerButton");
+        ClickButton(hamburger, "_mainMenuButton");
+        yield return WaitForScene("MainScene");
+        MatchStatistics overall = profile.Snapshot.Overall;
+        Assert.That((overall.Starts, overall.Wins, overall.Losses, overall.Abandonments), Is.EqualTo((2L, 0L, 0L, 2L)));
+        Assert.That(profile.Snapshot.GetStatistics(MatchDifficulty.Easy).Abandonments, Is.EqualTo(2));
+        Assert.That(profile.Snapshot.ActiveMatchCheckpointJson, Is.Null);
+        isolatedProfile.Dispose();
+        yield return new ExitPlayMode();
+    }
+
+    private static void StartWithoutWinning(object controller)
+    {
+        // The opening protects this flagged neighbor, so the match must remain unresolved.
+        Call(controller, "SetMarkMode", true);
+        Call(controller, "HandleCellClick", 1, 0);
+        Call(controller, "SetMarkMode", false);
+        Call(controller, "HandleCellClick", 0, 0);
+    }
+
+    [UnityTest]
     public IEnumerator BuildMenuRoutesPresetAndCustomGamesWithoutStaleState()
     {
         yield return new EnterPlayMode();
+        using var isolatedProfile = new IsolatedProfile();
         yield return SceneManager.LoadSceneAsync(0);
         const string menuPath = "Assets/Scenes/MainScene.unity";
         Assert.That(SceneManager.GetActiveScene().path, Is.EqualTo(menuPath));
@@ -71,6 +142,7 @@ public class SessionLifecycleTests
             Is.EqualTo((MatchDifficulty.Hard, MatchTheme.Space, 16, 16, 55)));
         AssertConfiguredMatch(space, SerializedReference<MonoBehaviour>(space, "_board"),
             Read(SerializedReference<MonoBehaviour>(space, "_initializer"), "GameController"), request);
+        isolatedProfile.Dispose();
         yield return new ExitPlayMode();
     }
 
@@ -214,6 +286,7 @@ public class SessionLifecycleTests
         [Values("Beach", "Forest", "Space")] string theme)
     {
         yield return new EnterPlayMode();
+        using var isolatedProfile = new IsolatedProfile();
         yield return EditorSceneManager.LoadSceneAsyncInPlayMode(
             $"Assets/GeneratedThemes/Scenes/{theme}.unity", new LoadSceneParameters(LoadSceneMode.Single));
         yield return null;
@@ -318,6 +391,7 @@ public class SessionLifecycleTests
 
         Assert.That(Read(board, "CellCount"), Is.EqualTo(72));
         Assert.That(Read(initializer, "GameController"), Is.Not.Null);
+        isolatedProfile.Dispose();
         yield return new ExitPlayMode();
     }
 
@@ -326,6 +400,7 @@ public class SessionLifecycleTests
         [Values("Beach", "Forest", "Space")] string themeName)
     {
         yield return new EnterPlayMode();
+        using var isolatedProfile = new IsolatedProfile();
         var theme = Enum.Parse<MatchTheme>(themeName);
         MatchConfiguration request = theme == MatchTheme.Forest
             ? new MatchConfiguration(MatchDifficulty.Custom, theme, 6, 11, 9)
@@ -345,7 +420,37 @@ public class SessionLifecycleTests
         }
 
         yield return VerifyConfiguredTheme(request);
+        isolatedProfile.Dispose();
         yield return new ExitPlayMode();
+    }
+
+    private sealed class IsolatedProfile : IDisposable
+    {
+        private readonly string _directory = Path.Combine("Temp", "SessionLifecycleTests", Guid.NewGuid().ToString("N"));
+        private readonly GuestProfileSession _original = GuestProfileSession.Current;
+        private bool _disposed;
+
+        public IsolatedProfile()
+        {
+            SetCurrent(GuestProfileSession.Open(_directory));
+        }
+
+        public void Dispose()
+        {
+            if (_disposed)
+            {
+                return;
+            }
+
+            _disposed = true;
+            SetCurrent(_original);
+            Directory.Delete(_directory, recursive: true);
+        }
+
+        private static void SetCurrent(GuestProfileSession profile)
+        {
+            typeof(GuestProfileSession).GetProperty(nameof(GuestProfileSession.Current)).SetValue(null, profile);
+        }
     }
 
     // Create the closure after EnterPlayMode has reloaded the test domain.

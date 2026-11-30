@@ -1,4 +1,5 @@
 using System;
+using Minesweeper.Persistence;
 using TMPro;
 using UnityEngine;
 
@@ -12,6 +13,9 @@ namespace GeneratedThemes
         [SerializeField] private HudView _hud;
         [SerializeField] private TextMeshProUGUI _status;
         [SerializeField] private GameObject _menu;
+
+        private MatchStatisticsRecorder _statistics;
+        private bool _isSuspended;
 
         public MatchConfiguration ActiveRequest { get; private set; }
 
@@ -39,14 +43,23 @@ namespace GeneratedThemes
 
         public void RestartGame()
         {
-            DisconnectResult();
+            DisconnectMatch();
             if (ActiveRequest != null)
             {
                 _initializer.ConfigureBoard(ActiveRequest.Columns, ActiveRequest.Rows, ActiveRequest.MineCount);
             }
 
             _initializer.InitializeGame(_board, _hud);
-            _initializer.GameController.OnGameStateChanged += HandleResult;
+            GameController controller = _initializer.GameController;
+            controller.SetSuspended(_isSuspended);
+            if (GuestProfileSession.Current != null)
+            {
+                // Directly opened theme scenes use their authored, non-preset board.
+                _statistics = new MatchStatisticsRecorder(GuestProfileSession.Current, controller,
+                    ActiveRequest?.Difficulty ?? MatchDifficulty.Custom);
+            }
+
+            controller.OnGameStateChanged += HandleResult;
             _status.text = string.Empty;
             CloseMenu();
         }
@@ -61,7 +74,7 @@ namespace GeneratedThemes
         /// <summary>Releases the current match and leaves the scene ready for another one.</summary>
         public void Shutdown()
         {
-            DisconnectResult();
+            DisconnectMatch();
             if (_initializer)
             {
                 _initializer.Shutdown();
@@ -87,13 +100,31 @@ namespace GeneratedThemes
             _hud.ShowResultActions(_status.text);
         }
 
-        private void DisconnectResult()
+        private void DisconnectMatch()
         {
+            _statistics?.Dispose();
+            _statistics = null;
             if (_initializer && _initializer.GameController != null)
             {
                 _initializer.GameController.OnGameStateChanged -= HandleResult;
             }
         }
+
+        private void OnApplicationPause(bool suspended)
+        {
+            _isSuspended = suspended;
+            if (_initializer)
+            {
+                _initializer.GameController?.SetSuspended(suspended);
+            }
+
+            if (suspended)
+            {
+                _statistics?.Checkpoint();
+            }
+        }
+
+        private void OnApplicationQuit() => Shutdown();
 
         private void OnDisable()
         {

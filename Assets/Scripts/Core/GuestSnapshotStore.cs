@@ -73,7 +73,8 @@ namespace Minesweeper.Persistence
                     {
                         ["completedMatches"] = snapshot.CompletedMatches,
                         ["wins"] = snapshot.Wins,
-                        ["losses"] = snapshot.Losses
+                        ["losses"] = snapshot.Losses,
+                        ["matchRecording"] = MatchStatisticsJson.Write(snapshot)
                     },
                     ["activeMatchCheckpoint"] = snapshot.ActiveMatchCheckpointJson == null
                         ? (JToken)JValue.CreateNull()
@@ -227,8 +228,9 @@ namespace Minesweeper.Persistence
                 return null;
             }
 
-            return new GuestSnapshot(guestId, createdUtc, completedMatches, wins, losses,
+            GuestSnapshot legacy = new GuestSnapshot(guestId, createdUtc, completedMatches, wins, losses,
                 (checkpoint as JObject)?.ToString(Formatting.None));
+            return MatchStatisticsJson.Read(statistics, legacy, checkpoint as JObject);
         }
 
         private static bool TryReadCount(JToken token, out long value)

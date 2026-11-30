@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Reflection;
+using Minesweeper.Persistence;
 using NUnit.Framework;
 
 public class GameControllerTerminalTests
@@ -22,11 +24,50 @@ public class GameControllerTerminalTests
         timer.Update(2f);
         Type controllerType = Type.GetType("GameController, Assembly-CSharp", throwOnError: true);
         using var controller = (IDisposable)Activator.CreateInstance(controllerType, board, timer);
+        Type recorderType = Type.GetType("Minesweeper.Persistence.MatchStatisticsRecorder, Assembly-CSharp", true);
+        string directory = Path.Combine("Temp", "FirstRevealTests", Guid.NewGuid().ToString("N"));
+        try
+        {
+            GuestProfileSession profile = GuestProfileSession.Open(directory);
+            using var recorder = (IDisposable)Activator.CreateInstance(recorderType, profile, controller,
+                MatchDifficulty.Custom);
+            var click = (Action<int, int>)controllerType.GetMethod("HandleCellClick")
+                .CreateDelegate(typeof(Action<int, int>), controller);
+            void SetMode(CellInteractionMode mode) => controllerType.GetMethod("SetInteractionMode")
+                .Invoke(controller, new object[] { mode });
+
+            int openingColumn = hitMine ? 2 : 0;
+            SetMode(CellInteractionMode.Flag);
+            click(openingColumn, 0);
+            SetMode(CellInteractionMode.Reveal);
+            click(openingColumn, 0);
+            click(-1, 0);
+            Assert.That(profile.Snapshot.Overall.Starts, Is.Zero);
+            SetMode(CellInteractionMode.Flag);
+            click(openingColumn, 0);
+            SetMode(CellInteractionMode.Reveal);
+            VerifyFirstResult(controllerType, controller, click, board, timer, hitMine, expectedResult);
+
+            recorder.Dispose();
+            MatchStatistics totals = GuestProfileSession.Open(directory).Snapshot.Overall;
+            Assert.That((totals.Starts, totals.Wins, totals.Losses, totals.Abandonments),
+                Is.EqualTo(hitMine ? (1L, 0L, 1L, 0L) : (1L, 1L, 0L, 0L)));
+            Assert.That(totals.ActivePlayTime, Is.EqualTo(TimeSpan.Zero));
+        }
+        finally
+        {
+            Directory.Delete(directory, recursive: true);
+        }
+    }
+
+    private static void VerifyFirstResult(Type controllerType, IDisposable controller, Action<int, int> click,
+        Board board, GameTimer timer, bool hitMine, string expectedResult)
+    {
         Assert.That(timer.Elapsed, Is.EqualTo(TimeSpan.Zero));
         Assert.That(timer.IsRunning, Is.False);
         board.OnCellRevealed += (_, _) => Assert.That(timer.IsRunning, Is.False);
 
-        controllerType.GetMethod("HandleCellClick").Invoke(controller, new object[] { hitMine ? 2 : 0, 0 });
+        click(hitMine ? 2 : 0, 0);
         timer.Update(3f);
         Assert.That(controllerType.GetProperty("State").GetValue(controller).ToString(), Is.EqualTo(expectedResult));
         Assert.That(timer.IsRunning, Is.False);
