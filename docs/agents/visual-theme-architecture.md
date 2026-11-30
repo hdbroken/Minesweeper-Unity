@@ -94,3 +94,33 @@ La expansión muestra de inmediato el estado de las celdas y emite un único pul
 El cableado nuevo se limita a los tres dueños de feedback. Los menús y HUD mantienen sus prefabs y navegación; los recursos de la escena siguen en sus objetos guardados.
 
 Unity 6000.3.5f2 guardó e importó la composición. La regresión registró 21 de 22 casos, con un fallo del muestreo de la escala de victoria por tiempo de cuadro. La repetición de SceneFeedbackTests fijó el punto de muestreo dentro de la secuencia y aprobó 3 de 3. Se revisaron los renders de victoria y derrota a 390 × 844 y se comprobó la limpieza del pulso interrumpido, la suscripción única, los recursos ausentes y el silencio de Continue. Aprobaron los recorridos de Main Menu, New Game, Continue, Statistics, Settings, Account, Credits, HUD y resultado, incluidas las rutas de error cubiertas por sus pruebas. La huella del directorio real quedó idéntica. Evidencia local en `Logs/MIN-39`.
+
+## Cuarto tema y verificación Windows · MIN-40
+
+Se creó el tema temporal **Aurora**, con ID **4171**, desde Unity 6000.3.5f2. Para reproducir el flujo, consultar la [guía de arte](../../Assets/GeneratedThemes/README.md#agregar-un-tema-o-reemplazar-arte).
+
+| Tipo de asset | Cambios de la demostración |
+| --- | --- |
+| Escena | Copia de Space, reutilizando las referencias de cámara, entorno, HUD, sesión y tablero. Overrides para enlazar el estilo de la cuadrícula guardada y el prefab del pool. |
+| Prefab y estilo | Copia del prefab Cell, enlazada a una copia de SpaceCellStyle. Después de guardar la partida se reemplazaron las cubiertas y sus variantes con los recursos existentes de Beach desde el Inspector serializado. |
+| Audio y pulso | Pista Music asignada al canal de música, Reveal a revelado y Question a la acción de bandera como prueba de configuración. Se reutilizó el pulso opcional de la escena. |
+| Registro | Entrada cuarta en ThemeCatalog con SceneAsset Aurora y destino habilitado en Build Settings. |
+
+La prueba temporal aprobó **1 de 1**. Descubrió Aurora en la segunda página, guardó el ID 4171 en preferencias, creó una partida, guardó una duda y volvió a cargar el mismo MatchId y la misma marca tras salir y volver a entrar en Play Mode. La cubierta nueva se leyó de otro asset y la reanudación permaneció silenciosa. Se inspeccionaron la selección, el tablero original y el tablero con el recurso sustituido. La captura horizontal del Editor a un RenderTexture de 960 × 600 incluye bandas fuera del fondo; la comparación de resolución efectiva se hizo además en el Player.
+
+El diff del código de producción de `Assets/Scripts` y `Assets/GeneratedThemes/Runtime` fue vacío durante la prueba. Unity retiró la entrada, la escena de build, la carpeta temporal y sus metas. Quedaron tres IDs de producción y cuatro escenas habilitadas. ThemeCatalog y EditorBuildSettings volvieron a su contenido base. La prueba y el script de autoría se retiraron de Assets. Se conservaron sus fuentes, el XML, el registro de limpieza y las capturas en `Logs/MIN-40`.
+
+### Verificación sobre la configuración de producción
+
+| Comprobación | Resultado |
+| --- | --- |
+| Suite completa del proyecto | Unity EditMode ejecutó **169** casos, incluidos los que entran en Play Mode. Aprobaron **168**. El único fallo fue `PlayerPreferencesTests.InvalidOrFutureDocumentUsesDefaultsAndCanBeExplicitlyReset("{}")`, que recibió false al restablecer. La repetición aislada de preferencias aprobó **14 de 14**, incluido el caso original. No se identificó la causa del fallo intermitente. |
+| Presentación y restauración | CellStyleTests **3/3**, ThemeCatalogTests **1/1**, SceneFeedbackTests **3/3**, SessionLifecycleTests **15/15**, NewMatchDefaultsTests **1/1**. MatchStatisticsTests **17/17** en la misma corrida. |
+| Build de distribución | Unity compiló Windows x64 en `Builds/MIN-40/Release/Minesweeper.exe`, con las cuatro escenas de producción. El ejecutable se verificó como AMD64. |
+| Player de verificación | Build Windows x64 de desarrollo con instrumentación temporal y nombre de producto aislado. Dos procesos D3D11 terminaron con código 0 a **390 × 844** y **960 × 600**. Ambos comprobaron Easy/Beach 9 × 9, Medium/Forest 12 × 12, Hard/Space 16 × 16 y Custom/Forest 7 × 6. Se comprobó derrota, Play Again, menú, estadísticas y preferencias. El segundo proceso reanudó la Custom con el mismo invitado, partida, semilla, tema y marcas, sin reproducir feedback histórico. |
+
+Se inspeccionaron las capturas del Player a ambas resoluciones. Los tableros conservan proporciones y encuadre, con números, bandera y duda separados por forma. En horizontal el juego conserva una columna centrada y queda espacio lateral para el fondo. Hard a 960 × 600 tiene las cifras y marcas más pequeñas del conjunto. En derrota, las minas conservan su sprite original de tamaño pequeño. Las capturas incluyen la pantalla de derrota y la Custom reanudada. `Logs/MIN-40/artifacts.json` registra las resoluciones y hashes.
+
+Los tests del Editor usaron directorios aislados para perfil y preferencias. El Player de verificación usó una identidad de producto separada y conservó sus datos entre procesos. La huella del directorio del juego real coincidió antes y después. Unity regeneró metadatos de build y prefiltros de URP durante la compilación; se restablecieron a los valores versionados y no forman parte de la entrega. Los scripts temporales de instrumentación se retiraron de Assets.
+
+Ambos cierres D3D11 repitieron un aviso de finalización de ComputeBuffer, líneas 246 y 234 de `Logs/MIN-40/Windows/{write,reopen}.log`. La salida fue 0 en ambos, y el aviso no identifica un propietario. Queda abierto el seguimiento de ese recurso. Los casos de estadísticas intermitentes de MIN-27 aprobaron en esta corrida. La entrada táctil, vibración y áreas seguras de dispositivos físicos siguen pendientes de verificación en el hardware correspondiente.
