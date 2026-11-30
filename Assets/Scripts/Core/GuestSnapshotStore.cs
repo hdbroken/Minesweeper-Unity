@@ -28,66 +28,130 @@ namespace Minesweeper.Persistence
 
         public GuestSnapshotStore(string directory)
         {
-            _primaryPath = Path.Combine(directory, "guest.json");
+            _primaryPath = Path.Combine(Path.GetFullPath(directory), "guest.json");
             _backupPath = _primaryPath + ".bak";
             _stagingPath = _primaryPath + ".pending";
         }
 
-        public (GuestFileStatus Status, GuestSnapshot Snapshot, string Content) ReadPrimary() => Read(_primaryPath);
-
-        public (GuestFileStatus Status, GuestSnapshot Snapshot, string Content) ReadBackup() => Read(_backupPath);
-
-        public bool HasStagingFile()
+        internal sealed class State
         {
-            try
+            public (GuestFileStatus Status, GuestSnapshot Snapshot, string Content) Primary { get; }
+            public (GuestFileStatus Status, GuestSnapshot Snapshot, string Content) Backup { get; }
+            public (GuestFileStatus Status, GuestSnapshot Snapshot, string Content) Pending { get; }
+
+            public State(string primary, string backup, string pending)
             {
-                File.GetAttributes(_stagingPath);
-                return true;
+                Primary = Read(primary);
+                Backup = Read(backup);
+                Pending = Read(pending);
             }
-            catch (FileNotFoundException)
+
+            public bool IsUnavailable => Primary.Status == GuestFileStatus.Unavailable
+                || Backup.Status == GuestFileStatus.Unavailable || Pending.Status == GuestFileStatus.Unavailable;
+
+            public bool MustPreserveBackup => Backup.Status != GuestFileStatus.Missing
+                && (Primary.Status != GuestFileStatus.Valid || Backup.Status != GuestFileStatus.Valid
+                    || !CanBePredecessor(Backup.Snapshot, Primary.Snapshot));
+
+            public GuestProfileStatus Status
             {
-                return false;
-            }
-            catch (DirectoryNotFoundException)
-            {
-                return false;
-            }
-            catch (Exception exception) when (IsFileAccessFailure(exception))
-            {
-                // An inaccessible stage must also prevent writes.
-                return true;
+                get
+                {
+                    if (IsUnavailable)
+                    {
+                        return GuestProfileStatus.StorageUnavailable;
+                    }
+
+                    if (Primary.Status != GuestFileStatus.Valid)
+                    {
+                        return Backup.Status == GuestFileStatus.Valid
+                            ? GuestProfileStatus.RecoveredBackup : GuestProfileStatus.Temporary;
+                    }
+
+                    if (Pending.Status != GuestFileStatus.Missing)
+                    {
+                        return GuestProfileStatus.InterruptedWrite;
+                    }
+
+                    return MustPreserveBackup ? GuestProfileStatus.PreservedHistory : GuestProfileStatus.Loaded;
+                }
             }
         }
 
-        public bool TryCommit(GuestSnapshot snapshot, string expectedPrimary, out string committedContent)
-        {
-            committedContent = null;
-            try
-            {
-                JObject document = new JObject
-                {
-                    ["schemaVersion"] = GuestSnapshot.SchemaVersion,
-                    ["guestId"] = snapshot.GuestId.ToString("D"),
-                    ["createdUtc"] = snapshot.CreatedUtc.ToString("O", CultureInfo.InvariantCulture),
-                    ["statistics"] = new JObject
-                    {
-                        ["completedMatches"] = snapshot.CompletedMatches,
-                        ["wins"] = snapshot.Wins,
-                        ["losses"] = snapshot.Losses,
-                        ["matchRecording"] = MatchStatisticsJson.Write(snapshot)
-                    },
-                    ["activeMatchCheckpoint"] = snapshot.ActiveMatchCheckpointJson == null
-                        ? (JToken)JValue.CreateNull()
-                        : ParseObject(snapshot.ActiveMatchCheckpointJson)
-                };
+        public State ReadState() => new State(_primaryPath, _backupPath, _stagingPath);
 
-                byte[] data = Utf8.GetBytes(document.ToString(Formatting.None));
-                if (data.Length > MaximumSnapshotBytes)
+        private static bool CanBePredecessor(GuestSnapshot backup, GuestSnapshot primary)
+        {
+            if (backup.GuestId != primary.GuestId || backup.CreatedUtc != primary.CreatedUtc
+                || !Precedes(backup.Overall, primary.Overall))
+            {
+                return false;
+            }
+
+            for (MatchDifficulty difficulty = MatchDifficulty.Easy; difficulty <= MatchDifficulty.Custom; difficulty++)
+            {
+                if (!Precedes(backup.GetStatistics(difficulty), primary.GetStatistics(difficulty)))
                 {
                     return false;
                 }
+            }
 
-                Directory.CreateDirectory(Path.GetDirectoryName(_primaryPath));
+            if (backup.ActiveMatch != null && primary.ActiveMatch != null
+                && backup.Overall.Starts == primary.Overall.Starts)
+            {
+                return backup.ActiveMatch.Id == primary.ActiveMatch.Id
+                    && backup.ActiveMatch.Elapsed <= primary.ActiveMatch.Elapsed;
+            }
+
+            return true;
+        }
+
+        private static bool Precedes(MatchStatistics previous, MatchStatistics current)
+        {
+            return previous.Starts <= current.Starts && previous.Wins <= current.Wins
+                && previous.Losses <= current.Losses && previous.Abandonments <= current.Abandonments
+                && previous.ActivePlayTime <= current.ActivePlayTime && previous.LongestWinStreak <= current.LongestWinStreak
+                && (!previous.BestTime.HasValue || (current.BestTime.HasValue && current.BestTime <= previous.BestTime));
+        }
+
+        /// <summary>Compares the committed base under an exclusive writer handle before creating a stage.</summary>
+        public GuestProfileStatus Commit(GuestSnapshot snapshot, string expectedPrimary,
+            out State state, out string committedContent)
+        {
+            state = null;
+            committedContent = null;
+            try
+            {
+                using FileStream writer = AcquireWriter();
+                state = ReadState();
+                if (state.IsUnavailable)
+                {
+                    return GuestProfileStatus.StorageUnavailable;
+                }
+
+                if ((expectedPrimary == null && state.Primary.Status != GuestFileStatus.Missing)
+                    || (expectedPrimary != null && (state.Primary.Status != GuestFileStatus.Valid
+                        || state.Primary.Content != expectedPrimary)))
+                {
+                    return GuestProfileStatus.WriteConflict;
+                }
+
+                if (state.Pending.Status != GuestFileStatus.Missing)
+                {
+                    return GuestProfileStatus.InterruptedWrite;
+                }
+
+                if (state.MustPreserveBackup)
+                {
+                    return GuestProfileStatus.PreservedHistory;
+                }
+
+                byte[] data = Serialize(snapshot);
+                if (data.Length > MaximumSnapshotBytes)
+                {
+                    return GuestProfileStatus.WriteFailed;
+                }
+
                 using (FileStream stream = new FileStream(_stagingPath, FileMode.CreateNew, FileAccess.Write, FileShare.None))
                 {
                     stream.Write(data, 0, data.Length);
@@ -97,38 +161,103 @@ namespace Minesweeper.Persistence
                 var staged = Read(_stagingPath);
                 if (staged.Status != GuestFileStatus.Valid)
                 {
-                    return false;
+                    state = ReadState();
+                    return GuestProfileStatus.WriteFailed;
                 }
 
-                // The stage also excludes another cooperating writer while we check the previous commit.
-                var primary = ReadPrimary();
                 if (expectedPrimary == null)
                 {
-                    if (primary.Status != GuestFileStatus.Missing || ReadBackup().Status != GuestFileStatus.Missing)
-                    {
-                        return false;
-                    }
-
                     File.Move(_stagingPath, _primaryPath);
                 }
                 else
                 {
-                    if (primary.Status != GuestFileStatus.Valid || primary.Content != expectedPrimary)
-                    {
-                        return false;
-                    }
-
                     File.Replace(_stagingPath, _primaryPath, _backupPath);
                 }
 
                 committedContent = staged.Content;
-                return true;
+                state = ReadState();
+                return expectedPrimary == null ? GuestProfileStatus.Created : GuestProfileStatus.Loaded;
             }
-            catch (Exception exception) when (IsFileAccessFailure(exception)
-                || exception is JsonException || exception is EncoderFallbackException)
+            catch (Exception exception) when (IsFileAccessFailure(exception))
             {
-                return false;
+                state = ReadState();
+                return GuestProfileStatus.StorageUnavailable;
             }
+            catch (Exception exception) when (exception is JsonException || exception is EncoderFallbackException)
+            {
+                return GuestProfileStatus.WriteFailed;
+            }
+        }
+
+        /// <summary>Preserves ambiguous files under unique sibling names and returns the current disk base.</summary>
+        public GuestProfileStatus Recover(out State state)
+        {
+            try
+            {
+                using FileStream writer = AcquireWriter();
+                state = ReadState();
+                if (state.IsUnavailable)
+                {
+                    return state.Status;
+                }
+
+                if (state.Primary.Status == GuestFileStatus.Valid
+                    || (state.Primary.Status == GuestFileStatus.Missing && state.Backup.Status == GuestFileStatus.Missing))
+                {
+                    if (state.Pending.Status != GuestFileStatus.Missing)
+                    {
+                        Archive(_stagingPath);
+                    }
+
+                    if (state.MustPreserveBackup)
+                    {
+                        Archive(_backupPath);
+                    }
+
+                    state = ReadState();
+                }
+
+                return state.Status;
+            }
+            catch (Exception exception) when (IsFileAccessFailure(exception))
+            {
+                state = ReadState();
+                return GuestProfileStatus.StorageUnavailable;
+            }
+        }
+
+        private FileStream AcquireWriter()
+        {
+            Directory.CreateDirectory(Path.GetDirectoryName(_primaryPath));
+            // The handle releases on exit or crash. Keeping the file avoids a lock-file deletion race.
+            return new FileStream(_primaryPath + ".lock", FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None);
+        }
+
+        private static void Archive(string path)
+        {
+            File.Move(path, path + ".preserved-" + Guid.NewGuid().ToString("N"));
+        }
+
+        private static byte[] Serialize(GuestSnapshot snapshot)
+        {
+            JObject document = new JObject
+            {
+                ["schemaVersion"] = GuestSnapshot.SchemaVersion,
+                ["guestId"] = snapshot.GuestId.ToString("D"),
+                ["createdUtc"] = snapshot.CreatedUtc.ToString("O", CultureInfo.InvariantCulture),
+                ["statistics"] = new JObject
+                {
+                    ["completedMatches"] = snapshot.CompletedMatches,
+                    ["wins"] = snapshot.Wins,
+                    ["losses"] = snapshot.Losses,
+                    ["matchRecording"] = MatchStatisticsJson.Write(snapshot)
+                },
+                ["activeMatchCheckpoint"] = snapshot.ActiveMatchCheckpointJson == null
+                    ? (JToken)JValue.CreateNull()
+                    : ParseObject(snapshot.ActiveMatchCheckpointJson)
+            };
+
+            return Utf8.GetBytes(document.ToString(Formatting.None));
         }
 
         private static (GuestFileStatus Status, GuestSnapshot Snapshot, string Content) Read(string path)

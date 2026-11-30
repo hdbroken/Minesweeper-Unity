@@ -10,7 +10,10 @@ namespace Minesweeper.Persistence
         RecoveredBackup,
         InterruptedWrite,
         Temporary,
-        WriteFailed
+        WriteFailed,
+        WriteConflict,
+        StorageUnavailable,
+        PreservedHistory
     }
 
     /// <summary>Owns the current guest and disables commits when disk state needs to be preserved.</summary>
@@ -20,6 +23,7 @@ namespace Minesweeper.Persistence
         private readonly object _sync = new object();
         private string _committedContent;
         private GuestSnapshot _uncommittedMatchStatistics;
+        private bool _hasPersistedSnapshot;
 
 #if UNITY_EDITOR
         /// <summary>Identifies a test root that survives the Editor's Play Mode domain reload.</summary>
@@ -33,8 +37,9 @@ namespace Minesweeper.Persistence
         public GuestSnapshot MatchStatisticsSnapshot => _uncommittedMatchStatistics ?? Snapshot;
         public GuestProfileStatus Status { get; private set; }
         public GuestFileStatus PrimaryStatus { get; private set; }
-        public GuestFileStatus? BackupStatus { get; private set; }
-        public bool HasInterruptedWrite { get; private set; }
+        public GuestFileStatus BackupStatus { get; private set; }
+        public GuestFileStatus PendingStatus { get; private set; }
+        public bool HasInterruptedWrite => PendingStatus != GuestFileStatus.Missing;
         public bool CanSave => Status == GuestProfileStatus.Created || Status == GuestProfileStatus.Loaded;
 
         private GuestProfileSession(GuestSnapshotStore store)
@@ -62,42 +67,69 @@ namespace Minesweeper.Persistence
         public static GuestProfileSession Open(string directory)
         {
             GuestSnapshotStore store = new GuestSnapshotStore(directory);
-            var primary = store.ReadPrimary();
+            GuestSnapshotStore.State state = store.ReadState();
             GuestProfileSession session = new GuestProfileSession(store)
             {
-                PrimaryStatus = primary.Status,
-                HasInterruptedWrite = store.HasStagingFile()
+                Snapshot = state.Primary.Snapshot ?? state.Backup.Snapshot ?? GuestSnapshotRules.CreateGuest(),
+                _committedContent = state.Primary.Content,
+                _hasPersistedSnapshot = state.Primary.Snapshot != null || state.Backup.Snapshot != null,
+                Status = state.Status
             };
+            session.UpdateFileStatuses(state);
 
-            if (primary.Status == GuestFileStatus.Valid)
-            {
-                session.Snapshot = primary.Snapshot;
-                session._committedContent = primary.Content;
-                session.Status = session.HasInterruptedWrite ? GuestProfileStatus.InterruptedWrite : GuestProfileStatus.Loaded;
-                session.ReconcileActiveMatch();
-                return session;
-            }
-
-            var backup = store.ReadBackup();
-            session.BackupStatus = backup.Status;
-            if (backup.Status == GuestFileStatus.Valid)
-            {
-                session.Snapshot = backup.Snapshot;
-                session.Status = GuestProfileStatus.RecoveredBackup;
-                session.ReconcileActiveMatch();
-                return session;
-            }
-
-            session.Snapshot = GuestSnapshotRules.CreateGuest();
-            session.Status = GuestProfileStatus.Temporary;
-            if (primary.Status == GuestFileStatus.Missing && backup.Status == GuestFileStatus.Missing
-                && !session.HasInterruptedWrite)
+            if (session.IsEmptyStore())
             {
                 session.Status = GuestProfileStatus.Created;
                 session.TrySave(session.Snapshot);
             }
 
+            session.ReconcileActiveMatch();
             return session;
+        }
+
+        /// <summary>Rechecks storage once and restores saving from the authoritative committed base when safe.</summary>
+        public bool TryRecover()
+        {
+            lock (_sync)
+            {
+                Status = _store.Recover(out GuestSnapshotStore.State state);
+                UpdateFileStatuses(state);
+                if (Status == GuestProfileStatus.Loaded && state.Primary.Content != _committedContent)
+                {
+                    // A different commit invalidates local updates derived from the previous base.
+                    Snapshot = state.Primary.Snapshot;
+                    _committedContent = state.Primary.Content;
+                    _uncommittedMatchStatistics = null;
+                    _hasPersistedSnapshot = true;
+                }
+
+                if (Status == GuestProfileStatus.Temporary && IsEmptyStore())
+                {
+                    if (_hasPersistedSnapshot)
+                    {
+                        // A missing committed base cannot authorize saving stale in-memory history.
+                        return false;
+                    }
+
+                    Status = GuestProfileStatus.Created;
+                    return TrySave(Snapshot);
+                }
+
+                return CanSave;
+            }
+        }
+
+        private bool IsEmptyStore()
+        {
+            return PrimaryStatus == GuestFileStatus.Missing && BackupStatus == GuestFileStatus.Missing
+                && PendingStatus == GuestFileStatus.Missing;
+        }
+
+        private void UpdateFileStatuses(GuestSnapshotStore.State state)
+        {
+            PrimaryStatus = state.Primary.Status;
+            BackupStatus = state.Backup.Status;
+            PendingStatus = state.Pending.Status;
         }
 
         private void ReconcileActiveMatch()
@@ -200,19 +232,28 @@ namespace Minesweeper.Persistence
             lock (_sync)
             {
                 if (!CanSave || snapshot == null || snapshot.GuestId != Snapshot.GuestId
-                    || snapshot.CreatedUtc != Snapshot.CreatedUtc)
+                    || snapshot.CreatedUtc != Snapshot.CreatedUtc || snapshot.Origin != Snapshot.Origin)
                 {
                     return false;
                 }
 
-                if (!_store.TryCommit(snapshot, _committedContent, out string content))
+                GuestProfileStatus outcome = _store.Commit(snapshot, _committedContent,
+                    out GuestSnapshotStore.State state, out string content);
+                if (state != null)
                 {
-                    Status = GuestProfileStatus.WriteFailed;
+                    UpdateFileStatuses(state);
+                }
+
+                if (content == null)
+                {
+                    Status = outcome;
                     return false;
                 }
 
                 _committedContent = content;
                 Snapshot = snapshot;
+                _hasPersistedSnapshot = true;
+                _uncommittedMatchStatistics = null;
                 return true;
             }
         }

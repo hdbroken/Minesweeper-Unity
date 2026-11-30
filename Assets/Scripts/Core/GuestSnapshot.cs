@@ -16,6 +16,7 @@ namespace Minesweeper.Persistence
         public MatchStatistics Overall { get; }
         public string ActiveMatchCheckpointJson { get; }
         internal RecordedMatch ActiveMatch { get; }
+        internal object Origin { get; }
 
         internal GuestSnapshot(Guid guestId, DateTime createdUtc, long completedMatches, long wins, long losses,
             string activeMatchCheckpointJson)
@@ -26,13 +27,14 @@ namespace Minesweeper.Persistence
         }
 
         internal GuestSnapshot(Guid guestId, DateTime createdUtc, MatchStatistics overall,
-            MatchStatistics[] byDifficulty, RecordedMatch activeMatch, string activeMatchCheckpointJson)
+            MatchStatistics[] byDifficulty, RecordedMatch activeMatch, string activeMatchCheckpointJson, object origin = null)
         {
             GuestId = guestId;
             CreatedUtc = createdUtc;
             Overall = overall;
             _byDifficulty = byDifficulty;
             ActiveMatch = activeMatch;
+            Origin = origin ?? new object();
             ActiveMatchCheckpointJson = activeMatchCheckpointJson;
         }
 
@@ -57,7 +59,7 @@ namespace Minesweeper.Persistence
                 byDifficulty[(int)difficulty.Value] = totals;
             }
 
-            return new GuestSnapshot(GuestId, CreatedUtc, overall, byDifficulty, activeMatch, checkpointJson);
+            return new GuestSnapshot(GuestId, CreatedUtc, overall, byDifficulty, activeMatch, checkpointJson, Origin);
         }
     }
 

@@ -24,3 +24,11 @@ SplitMix64 parte de la semilla extendida a 64 bits sin signo. En cada paso suma 
 Las pruebas del modelo se ejecutan en Unity Test Runner (EditMode → BoardTests) o con `unity test . --mode EditMode --filter BoardTests`.
 
 Las referencias de cámaras, HUD y sesión se editan en escenas y prefabs. Para un cambio de apariencia, comprobar primero el prefab del tema y mantener la lógica compartida de Board y GameController.
+
+## Recuperación del perfil invitado
+
+[GuestSnapshotStore](../../Assets/Scripts/Core/GuestSnapshotStore.cs) valida el principal, el respaldo y el archivo pendiente con las mismas reglas. Los escritores de la aplicación mantienen un handle exclusivo sobre `guest.json.lock` durante la escritura y la recuperación. El archivo de bloqueo permanece en disco para evitar carreras al borrarlo. Antes de crear `guest.json.pending`, se compara el principal con la revisión leída por la sesión. Un escritor desactualizado recibe `WriteConflict` y deja intactos los tres archivos.
+
+El principal válido es la fuente confirmada. El respaldo del mismo invitado puede rotar cuando sus contadores acumulados, récords y checkpoint registrado son compatibles con una versión anterior. Un respaldo incompatible, corrupto o con evidencia de divergencia bloquea la escritura. El pendiente se conserva incluso cuando su JSON es válido. `TryRecover` puede archivarlo, junto con un respaldo protegido si corresponde, con un nombre único `.preserved-<GUID>`. La recuperación nunca promueve un pendiente ni fusiona estadísticas. Un principal ausente o incompatible con un respaldo existente mantiene el perfil de respaldo en solo lectura.
+
+[GuestProfileSession](../../Assets/Scripts/Core/GuestProfileSession.cs) expone el estado de cada archivo y el motivo del bloqueo. `TryRecover` vuelve a comprobar el disco una vez. Si hubo un conflicto y el principal cambió, la sesión adopta el principal y descarta las actualizaciones en memoria de la versión anterior. Si el principal conserva la misma revisión tras un error de E/S, la sesión puede reintentar el guardado. `TrySave` confirma por separado si publicó el snapshot. Los archivos archivados quedan disponibles para revisión manual.

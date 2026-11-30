@@ -121,6 +121,7 @@ public sealed class GuestProfileSessionTests
         Assert.That(recovered.Snapshot.CreatedUtc, Is.EqualTo(first.CreatedUtc));
         Assert.That(recovered.Snapshot.CompletedMatches, Is.EqualTo(1));
         Assert.That(recovered.Snapshot.ActiveMatchCheckpointJson, Is.EqualTo(Checkpoint));
+        Assert.That(recovered.TryRecover(), Is.False);
         Assert.That(recovered.TrySave(recovered.Snapshot), Is.False);
         Assert.That(File.ReadAllText(Backup), Is.EqualTo(firstContent));
         Assert.That(File.Exists(Primary), Is.EqualTo(!deletePrimary));
@@ -136,20 +137,37 @@ public sealed class GuestProfileSessionTests
     {
         GuestProfileSession session = GuestProfileSession.Open(_directory);
         string committed = File.ReadAllText(Primary);
-        string pending = completeStage ? committed.Replace("\"wins\":0", "\"wins\":1")
-            .Replace("\"completedMatches\":0", "\"completedMatches\":1") : committed.Substring(0, 20);
-        File.WriteAllText(Stage, pending);
+        string pending = committed.Substring(0, 20);
+        if (completeStage)
+        {
+            string sibling = Path.Combine(_directory, "staged-fixture");
+            Directory.CreateDirectory(sibling);
+            File.WriteAllText(Path.Combine(sibling, "guest.json"), committed);
+            GuestProfileSession other = GuestProfileSession.Open(sibling);
+            Assert.That(other.TrySave(GuestSnapshotRules.RecordCompletedMatch(other.Snapshot, true)), Is.True);
+            pending = File.ReadAllText(Path.Combine(sibling, "guest.json"));
+        }
 
-        Assert.That(session.TrySave(GuestSnapshotRules.RecordCompletedMatch(session.Snapshot, true)), Is.False);
-        Assert.That(session.Status, Is.EqualTo(GuestProfileStatus.WriteFailed));
+        File.WriteAllText(Stage, pending);
+        Assert.That(session.TrySave(GuestSnapshotRules.RecordCompletedMatch(session.Snapshot, false)), Is.False);
+        Assert.That(session.Status, Is.EqualTo(GuestProfileStatus.InterruptedWrite));
 
         GuestProfileSession reopened = GuestProfileSession.Open(_directory);
         Assert.That(reopened.Status, Is.EqualTo(GuestProfileStatus.InterruptedWrite));
+        Assert.That(reopened.PendingStatus, Is.EqualTo(completeStage ? GuestFileStatus.Valid : GuestFileStatus.Invalid));
         Assert.That(reopened.Snapshot.GuestId, Is.EqualTo(session.Snapshot.GuestId));
         Assert.That(reopened.Snapshot.CompletedMatches, Is.Zero);
         Assert.That(reopened.TrySave(reopened.Snapshot), Is.False);
         Assert.That(File.ReadAllText(Primary), Is.EqualTo(committed));
         Assert.That(File.ReadAllText(Stage), Is.EqualTo(pending));
+
+        Assert.That(reopened.TryRecover(), Is.True);
+        Assert.That(reopened.PendingStatus, Is.EqualTo(GuestFileStatus.Missing));
+        Assert.That(File.Exists(Stage), Is.False);
+        Assert.That(File.ReadAllText(Directory.GetFiles(_directory, "guest.json.pending.preserved-*")[0]), Is.EqualTo(pending));
+        Assert.That(File.ReadAllText(Primary), Is.EqualTo(committed));
+        Assert.That(reopened.TrySave(GuestSnapshotRules.RecordCompletedMatch(reopened.Snapshot, false)), Is.True);
+        Assert.That(GuestProfileSession.Open(_directory).Snapshot.Losses, Is.EqualTo(1));
     }
 
     [Test]
@@ -177,13 +195,68 @@ public sealed class GuestProfileSessionTests
         string primary = File.ReadAllText(Primary);
         string backup = File.ReadAllText(Backup);
 
-        Assert.That(stale.TrySave(GuestSnapshotRules.RecordCompletedMatch(stale.Snapshot, false)), Is.False);
-
+        GuestSnapshot rejected = GuestSnapshotRules.RecordCompletedMatch(stale.Snapshot, false);
+        Assert.That(stale.TrySave(rejected), Is.False);
+        Assert.That(stale.Status, Is.EqualTo(GuestProfileStatus.WriteConflict));
+        Assert.That(stale.PendingStatus, Is.EqualTo(GuestFileStatus.Missing));
+        Assert.That(stale.Snapshot.Wins, Is.Zero);
         Assert.That(File.ReadAllText(Primary), Is.EqualTo(primary));
         Assert.That(File.ReadAllText(Backup), Is.EqualTo(backup));
-        Assert.That(File.Exists(Stage), Is.True);
-        GuestProfileSession reopened = GuestProfileSession.Open(_directory);
-        Assert.That(reopened.Status, Is.EqualTo(GuestProfileStatus.InterruptedWrite));
-        Assert.That(reopened.Snapshot.Wins, Is.EqualTo(1));
+        Assert.That(File.Exists(Stage), Is.False);
+
+        Assert.That(stale.TryRecover(), Is.True);
+        Assert.That(stale.Snapshot.Wins, Is.EqualTo(1));
+        Assert.That(stale.TrySave(rejected), Is.False, "The rejected branch cannot be replayed over the current commit.");
+        Assert.That(stale.TrySave(GuestSnapshotRules.RecordCompletedMatch(stale.Snapshot, false)), Is.True);
+        GuestSnapshot saved = GuestProfileSession.Open(_directory).Snapshot;
+        Assert.That((saved.Wins, saved.Losses), Is.EqualTo((1L, 1L)));
+    }
+
+    [TestCase(false)]
+    [TestCase(true)]
+    public void RecoveryArchivesIncompatibleOrDivergentBackup(bool validDivergentHistory)
+    {
+        GuestProfileSession session = GuestProfileSession.Open(_directory);
+        string original = File.ReadAllText(Primary);
+        Assert.That(session.TrySave(GuestSnapshotRules.RecordCompletedMatch(session.Snapshot, true)), Is.True);
+        string divergent = validDivergentHistory ? File.ReadAllText(Primary) : "{\"schemaVersion\":2}";
+        File.WriteAllText(Primary, original);
+        File.WriteAllText(Backup, divergent);
+
+        GuestProfileSession readOnly = GuestProfileSession.Open(_directory);
+        Assert.That(readOnly.Status, Is.EqualTo(GuestProfileStatus.PreservedHistory));
+        Assert.That(readOnly.BackupStatus,
+            Is.EqualTo(validDivergentHistory ? GuestFileStatus.Valid : GuestFileStatus.IncompatibleVersion));
+        Assert.That(readOnly.TrySave(readOnly.Snapshot), Is.False);
+        Assert.That(File.ReadAllText(Backup), Is.EqualTo(divergent));
+
+        Assert.That(readOnly.TryRecover(), Is.True);
+        Assert.That(File.ReadAllText(Directory.GetFiles(_directory, "guest.json.bak.preserved-*")[0]), Is.EqualTo(divergent));
+        Assert.That(readOnly.TrySave(GuestSnapshotRules.RecordCompletedMatch(readOnly.Snapshot, false)), Is.True);
+        Assert.That(File.ReadAllText(Backup), Is.EqualTo(original));
+        Assert.That(GuestProfileSession.Open(_directory).Snapshot.Wins, Is.Zero);
+    }
+
+    [TestCase("guest.json")]
+    [TestCase("guest.json.lock")]
+    public void ATransientFileLockAllowsRetryWithoutChangingTheCommittedSnapshot(string lockedFile)
+    {
+        GuestProfileSession session = GuestProfileSession.Open(_directory);
+        GuestSnapshot next = GuestSnapshotRules.RecordCompletedMatch(session.Snapshot, true);
+        string original = File.ReadAllText(Primary);
+        using (FileStream other = File.Open(Path.Combine(_directory, lockedFile), FileMode.Open, FileAccess.ReadWrite,
+            FileShare.None))
+        {
+            Assert.That(session.TrySave(next), Is.False);
+            Assert.That(session.Status, Is.EqualTo(GuestProfileStatus.StorageUnavailable));
+            Assert.That(session.TryRecover(), Is.False);
+            Assert.That(File.Exists(Stage), Is.False);
+        }
+
+        Assert.That(session.Snapshot.Wins, Is.Zero);
+        Assert.That(File.ReadAllText(Primary), Is.EqualTo(original));
+        Assert.That(session.TryRecover(), Is.True);
+        Assert.That(session.TrySave(next), Is.True);
+        Assert.That(GuestProfileSession.Open(_directory).Snapshot.Wins, Is.EqualTo(1));
     }
 }
