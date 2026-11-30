@@ -36,6 +36,7 @@ public class CellViewPool
 
     public void Return(CellView cell)
     {
+        cell.Unbind();
         cell.gameObject.SetActive(false);
         _pool.Enqueue(cell);
     }

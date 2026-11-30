@@ -11,6 +11,13 @@ namespace GeneratedThemes
         private Vector4 _edges = Vector4.one;
         public Vector4 ShadowEdges => _edges;
 
+        /// <summary>Clears both visibility and the previous cell's neighbor mask.</summary>
+        public void ResetVisual()
+        {
+            _edges = Vector4.one;
+            SetRevealed(false);
+        }
+
         public void SetNeighbors(bool leftOpen, bool rightOpen, bool topOpen, bool bottomOpen)
         {
             _edges = new Vector4(leftOpen ? 0 : 1, rightOpen ? 0 : 1, topOpen ? 0 : 1, bottomOpen ? 0 : 1);

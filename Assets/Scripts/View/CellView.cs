@@ -45,9 +45,21 @@ public class CellView : MonoBehaviour
 
     public void Unbind()
     {
+        if (_cell == null)
+        {
+            return;
+        }
+
         _cell = null;
         _onCellClicked = null;
-        if (_presentation != null) _presentation.ResetVisual();
+        if (_presentation != null)
+        {
+            _presentation.ResetVisual();
+        }
+        else if (_txtCellInfo != null)
+        {
+            ResetCellView();
+        }
     }
 
     /// <summary> 
@@ -59,12 +71,17 @@ public class CellView : MonoBehaviour
     /// </summary>
     public void Init(Cell cell, int column, int row, Action<int, int> onCellClickCallBack, bool isBottomRow = false)
     {
-        _cell = cell ?? throw new System.ArgumentNullException(nameof(cell));
+        if (cell == null)
+        {
+            throw new ArgumentNullException(nameof(cell));
+        }
+
+        _onCellClicked = onCellClickCallBack ?? throw new ArgumentNullException(nameof(onCellClickCallBack));
+        _cell = cell;
 
         _column = column;
         _row = row;
         if (_presentation != null) _presentation.ConfigureCoordinates(column, row, isBottomRow);
-        _onCellClicked = onCellClickCallBack ?? throw new System.ArgumentNullException(nameof(onCellClickCallBack));
 
         UpdateVisual();
     }
@@ -127,6 +144,7 @@ public class CellView : MonoBehaviour
 
         if (_txtCellInfo == null) return;
 
+        ResetCellView();
         if (_cell.IsRevealed)
         {
             if (_cell.IsMine)
@@ -145,10 +163,6 @@ public class CellView : MonoBehaviour
                 _cellSpriteRenderer.sprite = _flagSprite;
             else if (_cell.MarkState == CellMarkState.Question)
                 _cellSpriteRenderer.sprite = _questionSprite;
-            else
-            {
-                ResetCellView();
-            }
         }
     }
 

@@ -26,7 +26,10 @@ public sealed class PrefabBoardCellSource : IBoardCellSource
 
     public CellView[] GetCells(int columns, int rows)
     {
-        foreach (CellView cell in _dynamic) { cell.Unbind(); _pool.Return(cell); }
+        foreach (CellView cell in _dynamic)
+        {
+            _pool.Return(cell);
+        }
         _dynamic = System.Array.Empty<CellView>();
         bool reuseAuthored = columns == _columns && rows == _rows && _authored.Length == columns * rows;
         foreach (CellView cell in _authored) if (cell) cell.gameObject.SetActive(reuseAuthored);

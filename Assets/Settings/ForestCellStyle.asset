@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa04ddcb57b1a1540be274e2ed2530d5, type: 3}
+  m_Name: ForestCellStyle
+  m_EditorClassIdentifier: Assembly-CSharp::GeneratedThemes.CellStyle
+  _covered: {fileID: 21300000, guid: a30f8d5fc05deb7439adf6c1fc1c84b8, type: 3}
+  _open: {fileID: 21300000, guid: 6b9ae1754b0393a478d35438d8db15b3, type: 3}
+  _flag: {fileID: 21300000, guid: 43f9ffab9bd77f142a53fa56d26e23f3, type: 3}
+  _mine: {fileID: -5376534831972186403, guid: bd8147e20c631704792f3183e711c07d, type: 3}
+  _question: {fileID: 0}
+  _coveredVariants:
+  - {fileID: 21300000, guid: a30f8d5fc05deb7439adf6c1fc1c84b8, type: 3}
+  - {fileID: 21300000, guid: 291bc13504fb154469e06847029ec6fc, type: 3}
+  - {fileID: 21300000, guid: d18994e694630604688b93b808cd2c02, type: 3}
+  _bottomCoveredVariants:
+  - {fileID: 21300000, guid: 09ba2213196673d4ba93910b254ad238, type: 3}
+  - {fileID: 21300000, guid: 8d8c0315580aea64893f7fe49a1beb1d, type: 3}
+  - {fileID: 21300000, guid: 8315beed03024f44d9b1df850eababfa, type: 3}
+  _openVariants:
+  - {fileID: 21300000, guid: 6b9ae1754b0393a478d35438d8db15b3, type: 3}
+  - {fileID: 21300000, guid: e5812abbf89497e419835233c0598fb3, type: 3}
+  - {fileID: 21300000, guid: 07caa01c24c39814aa201752505a7a1c, type: 3}
+  - {fileID: 21300000, guid: 608a402f62981da409727a085f040bcf, type: 3}
+  _decorationSprites:
+  - {fileID: 21300000, guid: 86ec7c95e8bd68d4193ad8ac52c9c4ae, type: 3}
+  - {fileID: 21300000, guid: ced0f6a0372c31f40abcbe4135177ec9, type: 3}
+  - {fileID: 21300000, guid: 86fb8f896de3ac24291c71fbbedd9e1f, type: 3}
+  - {fileID: 21300000, guid: f94b543e81dce0b4ca3597730e35a79c, type: 3}
+  _surfaceSize: 1.03
+  _openSurfaceSize: 1.05
+  _floorNormalization:
+  - {r: 0.96154433, g: 0.9403051, b: 0.9158952, a: 1}
+  - {r: 1, g: 1, b: 1, a: 1}
+  - {r: 0.97939706, g: 0.9708716, b: 0.9588214, a: 1}
+  - {r: 0.98972267, g: 0.98485374, b: 0.97715855, a: 1}
+  _openTint: {r: 0.96, g: 0.93, b: 0.88, a: 1}
+  _variationSeed: 37
+  _numberColors:
+  - {r: 0.02, g: 0.3, b: 0.65, a: 1}
+  - {r: 0.14, g: 0.38, b: 0.02, a: 1}
+  - {r: 0.8, g: 0.2, b: 0.01, a: 1}
+  - {r: 0.35, g: 0.1, b: 0.55, a: 1}
+  - {r: 1, g: 0, b: 0, a: 1}
+  - {r: 0, g: 1, b: 1, a: 1}
+  - {r: 0, g: 0, b: 0, a: 1}
+  - {r: 0.5, g: 0.5, b: 0.5, a: 1}
+  _surfaceMaterial: {fileID: 2100000, guid: 242064a30f721504694cd52000161e8d, type: 2}
+  _symbolMaterial: {fileID: 2100000, guid: 242064a30f721504694cd52000161e8d, type: 2}
+  _decorationMaterial: {fileID: 2100000, guid: 242064a30f721504694cd52000161e8d, type: 2}
+  _numberFont: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  _numberMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}

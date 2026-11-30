@@ -451,51 +451,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fcc9d642333190c41a6dd3b20c134ede, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GeneratedThemes.LayeredCellPresentation
+  _style: {fileID: 11400000, guid: 18a55d60cd9248d48a4a7c7041313bcf, type: 2}
   _surface: {fileID: 5201469747390103607}
   _symbol: {fileID: 2003566812023612318}
   _decoration: {fileID: 131010266554671174}
   _number: {fileID: 6271200728252485279}
-  _covered: {fileID: 21300000, guid: 3ae598f8ada39ff439c8f05539572ebc, type: 3}
-  _open: {fileID: 21300000, guid: 07e0f8f6f34783c49ab4574343375cfd, type: 3}
-  _flag: {fileID: 21300000, guid: 1f3980407b3358b43824c2f5ee06ad9e, type: 3}
-  _mine: {fileID: -5376534831972186403, guid: bd8147e20c631704792f3183e711c07d, type: 3}
-  _question: {fileID: 0}
-  _coveredVariants:
-  - {fileID: 21300000, guid: 3ae598f8ada39ff439c8f05539572ebc, type: 3}
-  - {fileID: 21300000, guid: 8ab074e03f0f64846b72fabf878e3836, type: 3}
-  - {fileID: 21300000, guid: 86ac32c7b38b9fc448483ea54f9cc5e1, type: 3}
-  - {fileID: 21300000, guid: 6826cebe5d6512f4881048ce62422c75, type: 3}
-  _openVariants:
-  - {fileID: 21300000, guid: 07e0f8f6f34783c49ab4574343375cfd, type: 3}
-  - {fileID: 21300000, guid: 2240b754ed1f77543b2bf6b9b14e20ed, type: 3}
-  - {fileID: 21300000, guid: 36861e2318bee6e4aa000d135c370e39, type: 3}
-  - {fileID: 21300000, guid: d42af2c95d58d9045ab1280cab8de12b, type: 3}
-  _decorationSprites:
-  - {fileID: 21300000, guid: 7a4da4fdcbb2da646900179c1d04e439, type: 3}
-  - {fileID: 21300000, guid: 85bbd78ae22c822459852b7279f3b149, type: 3}
-  - {fileID: 21300000, guid: c284a9cf72abb12428389ce82fa38780, type: 3}
-  - {fileID: 21300000, guid: 873938e747593304395339cc28238c86, type: 3}
-  _surfaceSize: 1.03
-  _openSurfaceSize: 1.05
-  _floorNormalization:
-  - {r: 0.98262894, g: 0.9606137, b: 0.92748594, a: 1}
-  - {r: 0.9900108, g: 0.9734788, b: 0.9480499, a: 1}
-  - {r: 1, g: 1, b: 1, a: 1}
-  - {r: 0.98546773, g: 0.9658253, b: 0.93704814, a: 1}
   _decorationSize: 0.6
-  _openTint: {r: 1, g: 1, b: 1, a: 1}
   _depth: {fileID: 7064671703648454564}
   _useBoardGround: 0
-  _variationSeed: 37
-  _numberColors:
-  - {r: 0.02, g: 0.3, b: 0.65, a: 1}
-  - {r: 0.14, g: 0.38, b: 0.02, a: 1}
-  - {r: 0.8, g: 0.2, b: 0.01, a: 1}
-  - {r: 0.35, g: 0.1, b: 0.55, a: 1}
-  - {r: 1, g: 0, b: 0, a: 1}
-  - {r: 0, g: 1, b: 1, a: 1}
-  - {r: 0, g: 0, b: 0, a: 1}
-  - {r: 0.5, g: 0.5, b: 0.5, a: 1}
 --- !u!114 &7064671703648454564
 MonoBehaviour:
   m_ObjectHideFlags: 0
