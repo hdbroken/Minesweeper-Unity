@@ -13,6 +13,8 @@ public class MainMenuView : MonoBehaviour
     [SerializeField] private GameObject _mainPage;
     [SerializeField] private GameObject _setupPage;
     [SerializeField] private GameObject _settingsPage;
+    [SerializeField] private GameObject _accountPage;
+    [SerializeField] private Button _accountButton;
     [SerializeField] private GameObject _creditsPage;
     [SerializeField] private StatisticsView _statisticsPage;
     [SerializeField] private Button _statisticsButton;
@@ -65,6 +67,7 @@ public class MainMenuView : MonoBehaviour
         _cancelReplacementButton.onClick.AddListener(CancelReplacement);
         _confirmReplacementButton.onClick.AddListener(ConfirmReplacement);
         _settingsButton.onClick.AddListener(() => ShowPage(_settingsPage));
+        _accountButton.onClick.AddListener(() => ShowPage(_accountPage));
         _creditsButton.onClick.AddListener(() => ShowPage(_creditsPage));
         foreach (Button backButton in _backButtons)
         {
@@ -139,6 +142,8 @@ public class MainMenuView : MonoBehaviour
     }
 
     internal void CloseSettings() => ShowPage(_mainPage);
+
+    internal void CloseAccount() => ShowPage(_mainPage);
 
     private void Play()
     {
@@ -243,6 +248,7 @@ public class MainMenuView : MonoBehaviour
         _mainPage.SetActive(page == _mainPage);
         _setupPage.SetActive(page == _setupPage);
         _settingsPage.SetActive(page == _settingsPage);
+        _accountPage.SetActive(page == _accountPage);
         _creditsPage.SetActive(page == _creditsPage);
         bool showStatistics = page == _statisticsPage.gameObject;
         if (showStatistics)

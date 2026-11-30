@@ -20,7 +20,8 @@ namespace Minesweeper.Accounts
     {
         Restore,
         SignIn,
-        SignOut
+        SignOut,
+        Reauthenticate
     }
 
     public enum AccountResult
@@ -32,7 +33,11 @@ namespace Minesweeper.Accounts
         Cancelled,
         Failed,
         TimedOut,
-        Busy
+        Busy,
+        NoNetwork,
+        ReauthenticationRequired,
+        ConfirmationRequired,
+        Deleted
     }
 
     /// <summary>Contains the minimum identity information supplied by the trusted provider adapter.</summary>
@@ -42,14 +47,22 @@ namespace Minesweeper.Accounts
         internal string Issuer { get; }
         internal string UserId { get; }
         internal DateTimeOffset VerifiedUntil { get; }
+        internal DateTimeOffset AuthenticatedAt { get; }
 
         public AccountReply(AccountResult result, string issuer = null, string userId = null,
-            DateTimeOffset verifiedUntil = default)
+            DateTimeOffset verifiedUntil = default, DateTimeOffset authenticatedAt = default)
         {
             Result = result;
             Issuer = issuer;
             UserId = userId;
             VerifiedUntil = verifiedUntil;
+            AuthenticatedAt = authenticatedAt;
+        }
+
+        /// <summary>Allows the adapter to guard a sensitive action against a native account switch.</summary>
+        public bool MatchesIdentity(string issuer, string userId)
+        {
+            return Result == AccountResult.Verified && Issuer == issuer && UserId == userId;
         }
     }
 
@@ -58,6 +71,13 @@ namespace Minesweeper.Accounts
     public interface IAccountProvider
     {
         Task<AccountReply> ExecuteAsync(AccountOperation operation, CancellationToken cancellation);
+    }
+
+    /// <summary>Deletes only the expected account. An adapter must enforce native identity and freshness
+    /// before deletion, and report Deleted only after the provider confirms success.</summary>
+    public interface IAccountDeletionProvider : IAccountProvider
+    {
+        Task<AccountReply> DeleteAsync(AccountReply expectedIdentity, CancellationToken cancellation);
     }
 
     internal sealed class UnavailableAccountProvider : IAccountProvider
@@ -128,6 +148,75 @@ namespace Minesweeper.Accounts
             return ExecuteAsync(AccountOperation.SignOut, cancellation);
         }
 
+        public bool CanDelete => _provider is IAccountDeletionProvider && State == AccountState.Verified;
+
+        /// <summary>Deletes the verified provider account after explicit confirmation, preserving local data.</summary>
+        public async Task<AccountResult> DeleteAccountAsync(bool confirmed, CancellationToken cancellation = default)
+        {
+            if (!confirmed)
+            {
+                return AccountResult.ConfirmationRequired;
+            }
+
+            if (_busy)
+            {
+                return AccountResult.Busy;
+            }
+
+            if (!CanDelete || !(_provider is IAccountDeletionProvider deletion))
+            {
+                return AccountResult.Unavailable;
+            }
+
+            if (cancellation.IsCancellationRequested)
+            {
+                return AccountResult.Cancelled;
+            }
+
+            AccountReply original = _identity;
+            _busy = true;
+            _state = AccountState.Working;
+            _identity = null;
+            try
+            {
+                AccountReply response = await WaitForProviderAsync(
+                    token => deletion.DeleteAsync(original, token), cancellation);
+                if (response?.Result == AccountResult.ReauthenticationRequired)
+                {
+                    DateTimeOffset challengeStarted = _utcNow();
+                    AccountReply fresh = await WaitForProviderAsync(
+                        token => _provider.ExecuteAsync(AccountOperation.Reauthenticate, token), cancellation);
+                    if (fresh?.Result != AccountResult.Verified)
+                    {
+                        return ApplyReply(AccountOperation.SignOut, fresh?.Result == AccountResult.Guest ? null : fresh);
+                    }
+
+                    DateTimeOffset verifiedAt = _utcNow();
+                    if (!original.MatchesIdentity(fresh.Issuer, fresh.UserId)
+                        || fresh.VerifiedUntil <= verifiedAt || fresh.AuthenticatedAt < challengeStarted
+                        || fresh.AuthenticatedAt > verifiedAt)
+                    {
+                        _state = AccountState.Error;
+                        return AccountResult.Failed;
+                    }
+
+                    response = await WaitForProviderAsync(token => deletion.DeleteAsync(fresh, token), cancellation);
+                }
+
+                if (response?.Result == AccountResult.Deleted)
+                {
+                    _state = AccountState.Guest;
+                    return AccountResult.Deleted;
+                }
+
+                return ApplyReply(AccountOperation.SignOut, response?.Result == AccountResult.Guest ? null : response);
+            }
+            finally
+            {
+                _busy = false;
+            }
+        }
+
         /// <summary>Checks the current verified identity against the saved pseudonymous association.</summary>
         public bool HasMatchingLocalAssociation => State == AccountState.Verified && _association.Matches(_identity);
 
@@ -167,7 +256,8 @@ namespace Minesweeper.Accounts
             _state = operation == AccountOperation.Restore ? AccountState.Initializing : AccountState.Working;
             try
             {
-                AccountReply reply = await WaitForProviderAsync(operation, cancellation);
+                AccountReply reply = await WaitForProviderAsync(
+                    token => _provider.ExecuteAsync(operation, token), cancellation);
                 return ApplyReply(operation, reply);
             }
             finally
@@ -176,8 +266,14 @@ namespace Minesweeper.Accounts
             }
         }
 
-        private async Task<AccountReply> WaitForProviderAsync(AccountOperation operation, CancellationToken cancellation)
+        private async Task<AccountReply> WaitForProviderAsync(
+            Func<CancellationToken, Task<AccountReply>> execute, CancellationToken cancellation)
         {
+            if (cancellation.IsCancellationRequested)
+            {
+                return new AccountReply(AccountResult.Cancelled);
+            }
+
             using (CancellationTokenSource request = CancellationTokenSource.CreateLinkedTokenSource(cancellation))
             {
                 // The deadline also releases the caller if an adapter ignores cancellation.
@@ -186,7 +282,7 @@ namespace Minesweeper.Accounts
                     Task delay = Task.Delay(_timeout, deadline.Token);
                     try
                     {
-                        Task<AccountReply> pending = _provider.ExecuteAsync(operation, request.Token);
+                        Task<AccountReply> pending = execute(request.Token);
                         if (await Task.WhenAny(delay, pending) == delay || cancellation.IsCancellationRequested)
                         {
                             _ = pending.ContinueWith(task => { _ = task.Exception; }, CancellationToken.None,
@@ -252,6 +348,7 @@ namespace Minesweeper.Accounts
 
                 case AccountResult.TimedOut:
                 case AccountResult.Cancelled:
+                case AccountResult.NoNetwork:
                     _state = AccountState.Error;
                     return result;
             }
