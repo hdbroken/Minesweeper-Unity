@@ -142,7 +142,7 @@ namespace Minesweeper.Persistence
             }
         }
 
-        /// <summary>Records the start and creates its checkpoint in the same snapshot.</summary>
+        /// <summary>Starts a fresh identity unless it is active or in the retained resolved history.</summary>
         public void RecordMatchStart(Guid matchId, MatchDifficulty difficulty)
         {
             if (matchId == Guid.Empty || !MatchStatisticsJson.IsDifficultyDefined(difficulty))
@@ -153,7 +153,7 @@ namespace Minesweeper.Persistence
 
             ApplyMatchStatistics(snapshot =>
             {
-                if (snapshot.ActiveMatch != null)
+                if (snapshot.ActiveMatch != null || snapshot.WasResolved(matchId))
                 {
                     return snapshot;
                 }
@@ -186,7 +186,7 @@ namespace Minesweeper.Persistence
             });
         }
 
-        /// <summary>Resolves only the matching pending checkpoint and clears it in the same commit.</summary>
+        /// <summary>Resolves the matching checkpoint and remembers its identity in the same commit.</summary>
         public void ResolveMatch(Guid matchId, MatchOutcome outcome, TimeSpan elapsed)
         {
             if (outcome < MatchOutcome.Win || outcome > MatchOutcome.Abandoned || elapsed < TimeSpan.Zero)
@@ -208,7 +208,8 @@ namespace Minesweeper.Persistence
                 MatchStatistics totals = snapshot.GetStatistics(difficulty);
                 return snapshot.Update(snapshot.Overall.Resolve(outcome, activeTime, tracksBestTime: false), null,
                     difficulty: difficulty,
-                    totals: totals.Resolve(outcome, activeTime, difficulty != MatchDifficulty.Custom));
+                    totals: totals.Resolve(outcome, activeTime, difficulty != MatchDifficulty.Custom),
+                    resolvedMatchId: matchId);
             });
         }
 

@@ -6,7 +6,9 @@ namespace Minesweeper.Persistence
     public sealed class GuestSnapshot
     {
         public const int SchemaVersion = 1;
+        internal const int ResolvedMatchCapacity = 128;
         private readonly MatchStatistics[] _byDifficulty;
+        private readonly Guid[] _resolvedMatches;
 
         public Guid GuestId { get; }
         public DateTime CreatedUtc { get; }
@@ -17,6 +19,7 @@ namespace Minesweeper.Persistence
         public string ActiveMatchCheckpointJson { get; }
         internal RecordedMatch ActiveMatch { get; }
         internal object Origin { get; }
+        internal int ResolvedMatchCount => _resolvedMatches.Length;
 
         internal GuestSnapshot(Guid guestId, DateTime createdUtc, long completedMatches, long wins, long losses,
             string activeMatchCheckpointJson)
@@ -27,7 +30,8 @@ namespace Minesweeper.Persistence
         }
 
         internal GuestSnapshot(Guid guestId, DateTime createdUtc, MatchStatistics overall,
-            MatchStatistics[] byDifficulty, RecordedMatch activeMatch, string activeMatchCheckpointJson, object origin = null)
+            MatchStatistics[] byDifficulty, RecordedMatch activeMatch, string activeMatchCheckpointJson,
+            object origin = null, Guid[] resolvedMatches = null)
         {
             GuestId = guestId;
             CreatedUtc = createdUtc;
@@ -35,6 +39,7 @@ namespace Minesweeper.Persistence
             _byDifficulty = byDifficulty;
             ActiveMatch = activeMatch;
             Origin = origin ?? new object();
+            _resolvedMatches = resolvedMatches ?? Array.Empty<Guid>();
             ActiveMatchCheckpointJson = activeMatchCheckpointJson;
         }
 
@@ -49,8 +54,13 @@ namespace Minesweeper.Persistence
             return _byDifficulty[(int)difficulty];
         }
 
+        internal bool WasResolved(Guid matchId) => Array.IndexOf(_resolvedMatches, matchId) >= 0;
+
+        internal Guid GetResolvedMatchId(int index) => _resolvedMatches[index];
+
         internal GuestSnapshot Update(MatchStatistics overall, RecordedMatch activeMatch,
-            string checkpointJson = null, MatchDifficulty? difficulty = null, MatchStatistics totals = default)
+            string checkpointJson = null, MatchDifficulty? difficulty = null, MatchStatistics totals = default,
+            Guid? resolvedMatchId = null)
         {
             MatchStatistics[] byDifficulty = _byDifficulty;
             if (difficulty.HasValue)
@@ -59,7 +69,19 @@ namespace Minesweeper.Persistence
                 byDifficulty[(int)difficulty.Value] = totals;
             }
 
-            return new GuestSnapshot(GuestId, CreatedUtc, overall, byDifficulty, activeMatch, checkpointJson, Origin);
+            Guid[] resolvedMatches = resolvedMatchId.HasValue ? AppendResolvedMatch(resolvedMatchId.Value) : _resolvedMatches;
+            return new GuestSnapshot(GuestId, CreatedUtc, overall, byDifficulty, activeMatch, checkpointJson,
+                Origin, resolvedMatches);
+        }
+
+        /// <summary>Keeps the most recent resolved identities in resolution order.</summary>
+        private Guid[] AppendResolvedMatch(Guid matchId)
+        {
+            int retained = Math.Min(_resolvedMatches.Length, ResolvedMatchCapacity - 1);
+            Guid[] history = new Guid[retained + 1];
+            Array.Copy(_resolvedMatches, _resolvedMatches.Length - retained, history, 0, retained);
+            history[retained] = matchId;
+            return history;
         }
     }
 

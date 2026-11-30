@@ -38,3 +38,11 @@ El principal válido es la fuente confirmada. El respaldo del mismo invitado pue
 La lectura y el guardado usan las mismas invariantes de contadores, rachas, récords, subtotales y tiempo activo. Las victorias y derrotas históricas conservan su atribución original cuando se desconoce la dificultad. Un checkpoint registrado solo es válido si su tiempo se puede sumar al total confirmado. Los archivos rechazados conservan su contenido para diagnóstico.
 
 Una notificación inválida o que excede la capacidad de un contador o de `TimeSpan` se descarta con un aviso. Se conservan el último snapshot y el último checkpoint válidos. La revelación y las notificaciones de fin de partida siguen su curso. El reloj de juego ignora deltas no positivos o no finitos y se mantiene en `TimeSpan.MaxValue` si la acumulación alcanza su límite.
+
+## Identidades de partidas resueltas
+
+Un único checkpoint activo permite rechazar resultados de otra partida mientras hay una en curso. Cuando se resuelve y el checkpoint se limpia, ese enfoque pierde la identidad y un aviso tardío de inicio puede volver a contar la misma partida. Conservar todas las identidades evitaría esa pérdida a costa de hacer crecer el perfil sin límite.
+
+Se conservan las últimas 128 identidades resueltas por orden de resolución, incluidos los abandonos. El resultado, la limpieza del checkpoint y la incorporación al historial se guardan en el mismo snapshot. Una escritura interrumpida conserva lo que la sesión ya sabe en memoria y la reapertura parte del principal confirmado. Si ese principal aún contiene un checkpoint, el arranque aplica la regla de abandono existente y registra su identidad. Un pendiente no confirma ningún resultado.
+
+La deduplicación persiste mientras el ID permanezca en el historial del snapshot disponible. Un respaldo anterior puede tener una ventana más antigua. Los perfiles anteriores empiezan con el historial que traigan, vacío si el campo está ausente. Los avisos de IDs ya desalojados o anteriores al historial quedan fuera de la garantía. El contrato sigue distinguiendo creación, primer inicio aceptado y resolución por `MatchId`, con la misma identidad en todo el ciclo. Una restauración futura deberá conservarla.

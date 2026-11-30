@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Globalization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
@@ -9,12 +10,20 @@ namespace Minesweeper.Persistence
     internal static class MatchStatisticsJson
     {
         private const string CheckpointVersion = "checkpointVersion";
+        private const string ResolvedMatchIds = "resolvedMatchIds";
 
         internal static JObject Write(GuestSnapshot snapshot)
         {
+            JArray resolvedMatches = new JArray();
+            for (int index = 0; index < snapshot.ResolvedMatchCount; index++)
+            {
+                resolvedMatches.Add(snapshot.GetResolvedMatchId(index).ToString("D"));
+            }
+
             return new JObject
             {
                 [CheckpointVersion] = new JValue(snapshot.ActiveMatch == null ? (int?)null : 1),
+                [ResolvedMatchIds] = resolvedMatches,
                 ["overall"] = WriteTotals(snapshot.Overall),
                 ["easy"] = WriteTotals(snapshot.GetStatistics(MatchDifficulty.Easy)),
                 ["medium"] = WriteTotals(snapshot.GetStatistics(MatchDifficulty.Medium)),
@@ -62,7 +71,8 @@ namespace Minesweeper.Persistence
                 activeMatch = new RecordedMatch(id, (MatchDifficulty)difficulty, TimeSpan.FromTicks(elapsedTicks));
             }
 
-            if (!TryReadTotals(breakdown["overall"] as JObject, out MatchStatistics overall)
+            if (!TryReadResolvedMatches(breakdown[ResolvedMatchIds], out Guid[] resolvedMatches)
+                || !TryReadTotals(breakdown["overall"] as JObject, out MatchStatistics overall)
                 || overall.Wins != legacy.Wins || overall.Losses != legacy.Losses)
             {
                 return null;
@@ -79,7 +89,7 @@ namespace Minesweeper.Persistence
             }
 
             GuestSnapshot snapshot = new GuestSnapshot(legacy.GuestId, legacy.CreatedUtc, overall, byDifficulty,
-                activeMatch, legacy.ActiveMatchCheckpointJson);
+                activeMatch, legacy.ActiveMatchCheckpointJson, resolvedMatches: resolvedMatches);
             return IsValid(snapshot) ? snapshot : null;
         }
 
@@ -89,7 +99,10 @@ namespace Minesweeper.Persistence
             RecordedMatch active = snapshot.ActiveMatch;
             MatchStatistics overall = snapshot.Overall;
             if (!AreTotalsValid(overall, active != null, tracksBestTime: false)
+                || snapshot.ResolvedMatchCount > GuestSnapshot.ResolvedMatchCapacity
+                || snapshot.ResolvedMatchCount > overall.Starts - (active == null ? 0 : 1)
                 || (active != null && (active.Id == Guid.Empty || !IsDifficultyDefined(active.Difficulty)
+                    || snapshot.WasResolved(active.Id)
                     || active.Elapsed < TimeSpan.Zero
                     || active.Elapsed.Ticks > TimeSpan.MaxValue.Ticks - overall.ActivePlayTime.Ticks)))
             {
@@ -118,6 +131,35 @@ namespace Minesweeper.Persistence
 
             // Only wins and losses may be unattributed in a migrated legacy snapshot.
             return remainingAbandonments == 0 && remainingTicks == 0;
+        }
+
+        private static bool TryReadResolvedMatches(JToken token, out Guid[] matches)
+        {
+            matches = Array.Empty<Guid>();
+            if (token == null)
+            {
+                return true;
+            }
+
+            if (!(token is JArray list) || list.Count > GuestSnapshot.ResolvedMatchCapacity)
+            {
+                return false;
+            }
+
+            matches = new Guid[list.Count];
+            HashSet<Guid> unique = new HashSet<Guid>();
+            for (int index = 0; index < list.Count; index++)
+            {
+                if (list[index].Type != JTokenType.String || !Guid.TryParseExact((string)list[index], "D", out Guid id)
+                    || id == Guid.Empty || !unique.Add(id))
+                {
+                    return false;
+                }
+
+                matches[index] = id;
+            }
+
+            return true;
         }
 
         internal static bool IsDifficultyDefined(MatchDifficulty difficulty) =>

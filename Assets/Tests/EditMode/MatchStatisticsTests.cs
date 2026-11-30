@@ -115,6 +115,89 @@ public sealed class MatchStatisticsTests
     }
 
     [Test]
+    public void LateStartsAreIgnoredBeforeAndAfterReloadForResolvedIdentities()
+    {
+        Guid match = Guid.NewGuid();
+        string primary = Path.Combine(_directory, "guest.json");
+        _profile.RecordMatchStart(match, MatchDifficulty.Hard);
+        _profile.ResolveMatch(match, MatchOutcome.Win, TimeSpan.FromSeconds(2));
+        string committed = File.ReadAllText(primary);
+
+        _profile.RecordMatchStart(match, MatchDifficulty.Custom);
+        _profile.ResolveMatch(match, MatchOutcome.Loss, TimeSpan.FromSeconds(3));
+        GuestProfileSession reopened = GuestProfileSession.Open(_directory);
+        reopened.RecordMatchStart(match, MatchDifficulty.Easy);
+        reopened.CheckpointMatch(match, TimeSpan.FromSeconds(4));
+        reopened.ResolveMatch(match, MatchOutcome.Loss, TimeSpan.FromSeconds(5));
+
+        Assert.That(File.ReadAllText(primary), Is.EqualTo(committed));
+        Assert.That((reopened.Snapshot.Overall.Starts, reopened.Snapshot.Wins, reopened.Snapshot.Losses),
+            Is.EqualTo((1L, 1L, 0L)));
+        Assert.That(reopened.Snapshot.ActiveMatchCheckpointJson, Is.Null);
+    }
+
+    [Test]
+    public void OnlyTheMostRecentResolvedIdentitiesAreRetained()
+    {
+        Guid oldest = Guid.NewGuid();
+        Guid newest = oldest;
+        for (int index = 0; index < 129; index++)
+        {
+            newest = index == 0 ? oldest : Guid.NewGuid();
+            _profile.RecordMatchStart(newest, MatchDifficulty.Custom);
+            _profile.ResolveMatch(newest, MatchOutcome.Loss, TimeSpan.Zero);
+        }
+
+        GuestProfileSession reopened = GuestProfileSession.Open(_directory);
+        reopened.RecordMatchStart(newest, MatchDifficulty.Custom);
+        Assert.That(reopened.Snapshot.Overall.Starts, Is.EqualTo(129));
+        reopened.RecordMatchStart(oldest, MatchDifficulty.Custom);
+        Assert.That(reopened.Snapshot.Overall.Starts, Is.EqualTo(130));
+        Assert.That(reopened.Snapshot.ActiveMatchCheckpointJson, Does.Contain(oldest.ToString("D")));
+    }
+
+    [TestCase(false)]
+    [TestCase(true)]
+    public void HistoryRejectsDuplicatedOrCurrentlyActiveIdentities(bool useActiveIdentity)
+    {
+        Guid resolved = Guid.NewGuid();
+        Guid active = Guid.NewGuid();
+        _profile.RecordMatchStart(resolved, MatchDifficulty.Easy);
+        _profile.ResolveMatch(resolved, MatchOutcome.Abandoned, TimeSpan.Zero);
+        _profile.RecordMatchStart(active, MatchDifficulty.Hard);
+
+        string primary = Path.Combine(_directory, "guest.json");
+        string original = File.ReadAllText(primary);
+        string history = $"\"resolvedMatchIds\":[\"{resolved:D}\"]";
+        string corrupt = original.Replace(history, useActiveIdentity
+            ? $"\"resolvedMatchIds\":[\"{active:D}\"]"
+            : $"\"resolvedMatchIds\":[\"{resolved:D}\",\"{resolved:D}\"]");
+        Assert.That(corrupt, Is.Not.EqualTo(original));
+        File.WriteAllText(primary, corrupt);
+
+        GuestProfileSession reopened = GuestProfileSession.Open(_directory);
+        Assert.That(reopened.PrimaryStatus, Is.EqualTo(GuestFileStatus.Invalid));
+        Assert.That(reopened.Status, Is.EqualTo(GuestProfileStatus.RecoveredBackup));
+        Assert.That(File.ReadAllText(primary), Is.EqualTo(corrupt));
+    }
+
+    [Test]
+    public void ExistingBreakdownWithoutHistoryKeepsItsRecordedStatistics()
+    {
+        Record(MatchDifficulty.Hard, MatchOutcome.Win, 7);
+        string primary = Path.Combine(_directory, "guest.json");
+        string content = File.ReadAllText(primary);
+        int history = content.IndexOf("\"resolvedMatchIds\":[", StringComparison.Ordinal);
+        int end = content.IndexOf("],", history, StringComparison.Ordinal);
+        File.WriteAllText(primary, content.Remove(history, end + 2 - history));
+
+        GuestProfileSession reopened = GuestProfileSession.Open(_directory);
+        Assert.That(reopened.Status, Is.EqualTo(GuestProfileStatus.Loaded));
+        Assert.That(reopened.Snapshot.GetStatistics(MatchDifficulty.Hard).BestTime, Is.EqualTo(TimeSpan.FromSeconds(7)));
+        Assert.That(reopened.Snapshot.Wins, Is.EqualTo(1));
+    }
+
+    [Test]
     public void InterruptedResolutionPreservesStageAndRetriesFromTheLastCommitOnce()
     {
         Guid match = Guid.NewGuid();
@@ -129,7 +212,9 @@ public sealed class MatchStatisticsTests
         LogAssert.Expect(LogType.Warning, "Match statistics remain in memory because the guest snapshot could not be saved.");
         _profile.ResolveMatch(match, MatchOutcome.Win, TimeSpan.FromSeconds(9));
         _profile.ResolveMatch(match, MatchOutcome.Win, TimeSpan.FromSeconds(9));
+        _profile.RecordMatchStart(match, MatchDifficulty.Hard);
         Assert.That(_profile.MatchStatisticsSnapshot.Overall.Wins, Is.EqualTo(1));
+        Assert.That(_profile.MatchStatisticsSnapshot.Overall.Starts, Is.EqualTo(1));
         Assert.That(File.ReadAllText(primary), Is.EqualTo(saved));
 
         GuestProfileSession readOnly = GuestProfileSession.Open(_directory);
@@ -137,14 +222,18 @@ public sealed class MatchStatisticsTests
         Assert.That(readOnly.MatchStatisticsSnapshot.Overall.Abandonments, Is.EqualTo(1));
         Assert.That(readOnly.MatchStatisticsSnapshot.Overall.ActivePlayTime, Is.EqualTo(TimeSpan.FromSeconds(5)));
         readOnly.ResolveMatch(match, MatchOutcome.Win, TimeSpan.FromSeconds(9));
+        readOnly.RecordMatchStart(match, MatchDifficulty.Hard);
         Assert.That(readOnly.MatchStatisticsSnapshot.Overall.Wins, Is.Zero);
+        Assert.That(readOnly.MatchStatisticsSnapshot.Overall.Starts, Is.EqualTo(1));
         Assert.That(File.ReadAllText(stage), Is.EqualTo(InterruptedStage));
         Assert.That(File.ReadAllText(primary), Is.EqualTo(saved));
 
-        // Model an explicit repair after the operator has preserved the interrupted write.
-        File.Move(stage, stage + ".preserved");
+        Assert.That(readOnly.TryRecover(), Is.True);
+        Assert.That(File.ReadAllText(Directory.GetFiles(_directory, "guest.json.pending.preserved-*")[0]),
+            Is.EqualTo(InterruptedStage));
         GuestProfileSession recovered = GuestProfileSession.Open(_directory);
         recovered.ResolveMatch(match, MatchOutcome.Win, TimeSpan.FromSeconds(9));
+        recovered.RecordMatchStart(match, MatchDifficulty.Hard);
         GuestSnapshot snapshot = GuestProfileSession.Open(_directory).Snapshot;
         Assert.That((snapshot.Overall.Starts, snapshot.Wins, snapshot.Overall.Abandonments), Is.EqualTo((1L, 0L, 1L)));
         Assert.That(snapshot.Overall.ActivePlayTime, Is.EqualTo(TimeSpan.FromSeconds(5)));
