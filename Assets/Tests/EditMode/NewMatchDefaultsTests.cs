@@ -13,6 +13,38 @@ using UnityEngine.UI;
 public sealed class NewMatchDefaultsTests : ProfilePlayModeTests
 {
     [UnityTest]
+    [Platform("Win")]
+    public IEnumerator RepeatedCustomRequestRemainsUnconfirmedUntilItCanBeSaved()
+    {
+        PrepareProfileRoot();
+        var preferences = PlayerPreferencesSession.Open(PreferencesRoot);
+        preferences.Apply(new PlayerPreferences(false, 0.3f, true, 0.7f, false,
+            LegacyThemeIds.Space, MatchDifficulty.Custom, 6, 7, 12));
+        Assert.That(preferences.TryCommit(), Is.True);
+        yield return new EnterPlayMode();
+        yield return SceneManager.LoadSceneAsync(0);
+        var defaults = Find("NewMatchDefaults");
+        var remember = defaults.GetType().GetMethod("TryRemember");
+        var request = new MatchConfiguration(MatchDifficulty.Custom, LegacyThemeIds.Forest, 6, 8, 12);
+        string path = Path.Combine(PreferencesRoot, "preferences.json");
+        byte[] confirmed = File.ReadAllBytes(path);
+
+        using (File.Open(path, FileMode.Open, FileAccess.Read, FileShare.Read))
+        {
+            Assert.That(remember.Invoke(defaults, new object[] { request }), Is.False);
+            Assert.That(File.ReadAllBytes(path), Is.EqualTo(confirmed));
+            Assert.That(remember.Invoke(defaults, new object[] { request }), Is.False);
+            Assert.That(File.ReadAllBytes(path), Is.EqualTo(confirmed));
+            Assert.That(Directory.GetFiles(PreferencesRoot, "*.tmp"), Is.Empty);
+        }
+
+        Assert.That(remember.Invoke(defaults, new object[] { request }), Is.True);
+        var restored = PlayerPreferencesSession.Open(PreferencesRoot).Current;
+        Assert.That(restored.LastCustom.Columns, Is.EqualTo(8));
+        Assert.That(restored.DefaultTheme, Is.EqualTo(LegacyThemeIds.Space));
+    }
+
+    [UnityTest]
     public IEnumerator NewMatchUsesDefaultsAndContinuedMatchKeepsItsOriginalConfiguration()
     {
         PrepareProfileRoot();

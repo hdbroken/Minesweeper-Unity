@@ -6,6 +6,8 @@ public sealed class NewMatchDefaults : MonoBehaviour
 {
     [SerializeField] private SceneFeedback _feedback;
 
+    private bool _customCommitPending;
+
     public PlayerPreferences Current => _feedback.Preferences.Current;
 
     public bool TryRemember(MatchConfiguration configuration)
@@ -17,15 +19,21 @@ public sealed class NewMatchDefaults : MonoBehaviour
         }
 
         MatchConfiguration last = preferences.LastCustom;
-        if (last.Rows == configuration.Rows && last.Columns == configuration.Columns
-            && last.MineCount == configuration.MineCount)
+        if (last.Rows != configuration.Rows || last.Columns != configuration.Columns
+            || last.MineCount != configuration.MineCount)
         {
-            return true;
+            _feedback.Preferences.Apply(new PlayerPreferences(preferences.MusicEnabled, preferences.MusicVolume,
+                preferences.SfxEnabled, preferences.SfxVolume, preferences.VibrationEnabled, preferences.DefaultTheme,
+                preferences.DefaultDifficulty, configuration.Rows, configuration.Columns, configuration.MineCount));
+            _customCommitPending = true;
         }
 
-        _feedback.Preferences.Apply(new PlayerPreferences(preferences.MusicEnabled, preferences.MusicVolume,
-            preferences.SfxEnabled, preferences.SfxVolume, preferences.VibrationEnabled, preferences.DefaultTheme,
-            preferences.DefaultDifficulty, configuration.Rows, configuration.Columns, configuration.MineCount));
-        return _feedback.Preferences.TryCommit();
+        if (_customCommitPending)
+        {
+            // An explicit Custom request can still be pending even when the live dimensions match.
+            _customCommitPending = !_feedback.Preferences.TryCommit();
+        }
+
+        return !_customCommitPending;
     }
 }

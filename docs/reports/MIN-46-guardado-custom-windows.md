@@ -1,0 +1,19 @@
+# MIN-46 · Guardado de preferencias Custom en Windows
+
+## Incidente original
+
+En `Logs/MIN-45/full-3.xml` la suite quedó en 176/177. El caso `NewMatchUsesDefaultsAndContinuedMatchKeepsItsOriginalConfiguration` esperaba 8 columnas y leyó 7. El aviso «Custom settings could not be saved» confirma que el guardado devolvió un rechazo. El fixture original `Logs/TestStorageFailures/8caf441c99774ec8aa728bb279d5ce51` conserva el checkpoint Forest / Custom / 6×8 / 12 minas y las preferencias anteriores 6×7 / 12 minas. Se preservaron el XML, el log y el fixture.
+
+En ese recorrido, `LoadSceneAsync` acepta la navegación y `RememberCustom` aplica 6×8 en memoria y luego pide el guardado. Los suscriptores de `Changed` actualizan audio y presentación. La escena de juego se configura en `sceneLoaded` y guarda su checkpoint por separado. La excepción de preferencias puede ocurrir al preparar o sincronizar el temporal, moverlo o reemplazar el archivo existente. El temporal tiene un nombre único y su escritor se cierra antes de publicar. Las lecturas de huellas permiten compartir lectura y borrado y cierran sus handles antes del reemplazo. El lease de `guest.json.lock` pertenece al almacén de invitado y no abarca la raíz de preferencias. El estado confirmado solo avanza tras publicar correctamente.
+
+La sonda de MIN-45 `custom-independent-1.log` capturó un primer `File.Replace` con `0x80070497`, revalidó los dos archivos y guardó en el segundo intento. Ese proceso pasó. El `full-3.xml` carece de fase y HRESULT, por lo que el rechazo histórico sigue sin atribución. Para resolverlo se necesita una nueva ocurrencia con la fase exacta de preparación o publicación, HRESULT de cada intento, resultado de cada huella antes de reintentar y estado final de temporal y destino. Para atribuir una colisión a un proceso o filtro, hace falta además una captura autorizada de operaciones de archivo sobre esa raíz aislada, correlacionada por hora, PID, ruta y modos de compartición.
+
+## Defecto reproducido y cambio
+
+Tras un rechazo, la sesión retiene el Custom nuevo en memoria. `NewMatchDefaults.TryRemember` comparaba solo esas dimensiones en vivo y devolvía éxito para una segunda solicitud idéntica aunque el archivo siguiera en 6×7. Se corrigió esa confirmación prematura. Mientras el guardado iniciado por Custom esté pendiente en el mismo componente, otra solicitud Custom explícita vuelve a pedir el guardado y devuelve su resultado. La selección de otra dificultad sigue sin guardar Custom. La publicación atómica, el límite y condiciones del reintento interno y el almacenamiento del invitado conservan su comportamiento.
+
+La regresión usa el menú de la escena guardada y un handle de lectura de Windows sin compartir borrado. Exige rechazo tanto en la primera solicitud como al repetirla bajo el mismo bloqueo, los bytes confirmados intactos, ausencia de temporales tras el rechazo y 6×8 confirmado tras liberar el handle y presentar una nueva solicitud. También verifica que el tema por defecto sigue siendo Space.
+
+Unity 6000.3.5f2 en Windows reprodujo el falso éxito antes del cambio (`Logs/MIN-46/red.xml`, 1/2, salida 2). Con el cambio pasaron 64/64 pruebas dirigidas, sin omitidas y con salida 0 (`Logs/MIN-46/focused.xml`). Incluyen `NewMatchDefaultsTests`, `PlayerPreferencesTests`, `AtomicFileReplacementTests`, `GuestProfileSessionTests` y `SettingsViewTests`. Los inventarios, huellas y tiempos de modificación de los archivos de producción y el digest de PlayerPrefs del Player coincidieron antes y después. El digest de la clave del Editor cambió y se registró por separado. Las pruebas de preferencias e invitado usaron raíces sintéticas.
+
+La causa del primer rechazo histórico y la identidad del proceso que originó la colisión recuperada siguen abiertas. Las tres suites completas consecutivas y la build final corresponden a MIN-45.
