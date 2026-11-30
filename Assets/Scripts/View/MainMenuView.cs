@@ -16,6 +16,14 @@ public class MainMenuView : MonoBehaviour
     [SerializeField] private StatisticsView _statisticsPage;
     [SerializeField] private Button _statisticsButton;
     [SerializeField] private Button _playButton;
+    [SerializeField] private Button _continueButton;
+    [SerializeField] private TMP_Text _pendingDetails;
+    [SerializeField] private TMP_Text _profileStatus;
+    [SerializeField] private Button _recoverButton;
+    [SerializeField] private TMP_Text _recoverLabel;
+    [SerializeField] private GameObject _replacePage;
+    [SerializeField] private Button _cancelReplacementButton;
+    [SerializeField] private Button _confirmReplacementButton;
     [SerializeField] private Button _settingsButton;
     [SerializeField] private Button _creditsButton;
     [SerializeField] private Button[] _backButtons;
@@ -40,6 +48,7 @@ public class MainMenuView : MonoBehaviour
     private Rect _lastSafeArea;
     private Vector2Int _lastScreenSize;
     private ProfileStatisticsCoordinator _profileStatistics;
+    private SavedMatchState _replacementTarget;
 
     public event Action<MatchConfiguration> MatchRequested;
     public event Action<SavedMatchState> ResumeRequested;
@@ -50,6 +59,10 @@ public class MainMenuView : MonoBehaviour
         _statisticsPage.RecoveryRequested += RecoverProfile;
         _statisticsButton.onClick.AddListener(() => ShowPage(_statisticsPage.gameObject));
         _playButton.onClick.AddListener(Play);
+        _continueButton.onClick.AddListener(ContinueMatch);
+        _recoverButton.onClick.AddListener(RecoverProfile);
+        _cancelReplacementButton.onClick.AddListener(CancelReplacement);
+        _confirmReplacementButton.onClick.AddListener(ConfirmReplacement);
         _settingsButton.onClick.AddListener(() => ShowPage(_settingsPage));
         _creditsButton.onClick.AddListener(() => ShowPage(_creditsPage));
         foreach (Button backButton in _backButtons)
@@ -90,7 +103,8 @@ public class MainMenuView : MonoBehaviour
 
     private void OnEnable()
     {
-        ShowPage(_mainPage);
+        // Unity enables the new menu before sceneLoaded clears the transition flag.
+        ShowPage(_mainPage, enteringScene: true);
         UpdateSafeArea();
     }
 
@@ -123,21 +137,80 @@ public class MainMenuView : MonoBehaviour
         _safeArea.anchorMax = safeArea.max / size;
     }
 
-    private void Play()
+    private void Play() => ShowPage(_setupPage);
+
+    private void ContinueMatch()
     {
         SavedMatchState snapshot = GuestProfileSession.Current?.PendingMatch;
-        if (snapshot == null)
-        {
-            ShowPage(_setupPage);
-        }
-        else
+        if (_mainPage.activeInHierarchy && snapshot != null && !MatchNavigation.IsLoading)
         {
             ResumeRequested?.Invoke(snapshot);
         }
     }
 
-    private void ShowPage(GameObject page)
+    private void RefreshPendingMatch()
     {
+        SavedMatchState snapshot = GuestProfileSession.Current?.PendingMatch;
+        _continueButton.interactable = snapshot != null;
+        if (snapshot == null)
+        {
+            _pendingDetails.text = "No unfinished match";
+        }
+        else
+        {
+            MatchConfiguration configuration = snapshot.Configuration;
+            TimeSpan elapsed = snapshot.Elapsed;
+            long hours = elapsed.Ticks / TimeSpan.TicksPerHour;
+            _pendingDetails.text = FormattableString.Invariant(
+                $"{configuration.Difficulty} / {configuration.Theme}\n{configuration.Rows} x {configuration.Columns} / {hours:00}:{elapsed.Minutes:00}:{elapsed.Seconds:00}");
+        }
+
+        ProfileStatisticsPresentation presentation = _profileStatistics.GetPresentation();
+        _profileStatus.text = presentation.Status;
+        _recoverButton.gameObject.SetActive(presentation.RecoveryAction != null);
+        _recoverLabel.text = presentation.RecoveryAction ?? string.Empty;
+    }
+
+    private void CancelReplacement()
+    {
+        _replacementTarget = null;
+        ShowPage(_setupPage);
+    }
+
+    private void ConfirmReplacement()
+    {
+        if (!_replacePage.activeInHierarchy || _replacementTarget == null || MatchNavigation.IsLoading)
+        {
+            return;
+        }
+
+        string failure = MatchNavigation.ReplaceMatch(_replacementTarget, _selection);
+        if (failure != null)
+        {
+            _replacementTarget = null;
+            ReportNavigationFailure(failure);
+        }
+    }
+
+    internal void ReportNavigationFailure(string message)
+    {
+        ShowPage(_mainPage);
+        _profileStatus.text = $"{message} {_profileStatus.text}";
+    }
+
+    private void ShowPage(GameObject page, bool enteringScene = false)
+    {
+        if (!enteringScene && MatchNavigation.IsLoading)
+        {
+            return;
+        }
+
+        if (page == _mainPage)
+        {
+            RefreshPendingMatch();
+        }
+
+        _replacePage.SetActive(page == _replacePage);
         _mainPage.SetActive(page == _mainPage);
         _setupPage.SetActive(page == _setupPage);
         _settingsPage.SetActive(page == _settingsPage);
@@ -153,7 +226,13 @@ public class MainMenuView : MonoBehaviour
 
     private void RecoverProfile()
     {
+        if (MatchNavigation.IsLoading)
+        {
+            return;
+        }
+
         _profileStatistics.RequestRecovery();
+        RefreshPendingMatch();
         _statisticsPage.Display(_profileStatistics.GetPresentation());
     }
 
@@ -244,9 +323,19 @@ public class MainMenuView : MonoBehaviour
 
     private void Submit()
     {
-        if (_setupPage.activeInHierarchy && _selection != null)
+        if (!_setupPage.activeInHierarchy || _selection == null || MatchNavigation.IsLoading)
+        {
+            return;
+        }
+
+        _replacementTarget = GuestProfileSession.Current?.PendingMatch;
+        if (_replacementTarget == null)
         {
             MatchRequested?.Invoke(_selection);
+        }
+        else
+        {
+            ShowPage(_replacePage);
         }
     }
 }

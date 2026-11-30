@@ -266,31 +266,52 @@ namespace Minesweeper.Persistence
 
         private bool ChangePendingOutcome(Guid matchId, MatchOutcome outcome, TimeSpan elapsed)
         {
+            return ApplyMatchStatistics(snapshot => PendingOutcome(snapshot, matchId, outcome, elapsed));
+        }
+
+        /// <summary>Publishes the replacement and its abandonment accounting in one commit.</summary>
+        public bool TryReplacePendingMatch(SavedMatchState expected, SavedMatchState replacement)
+        {
             return ApplyMatchStatistics(snapshot =>
             {
-                SavedMatchState pending = snapshot.PendingMatch;
-                if (pending?.MatchId != matchId)
+                if (expected == null || !ReferenceEquals(snapshot.PendingMatch, expected)
+                    || replacement == null || replacement.HasStarted || replacement.MatchId == expected.MatchId
+                    || snapshot.WasResolved(replacement.MatchId))
                 {
                     return snapshot;
                 }
 
-                RecordedMatch recorded = snapshot.ActiveMatch;
-                if (recorded != null)
-                {
-                    return Resolve(snapshot, recorded, outcome, elapsed);
-                }
+                GuestSnapshot discarded = PendingOutcome(snapshot, expected.MatchId, MatchOutcome.Abandoned,
+                    expected.Elapsed);
+                return discarded.Update(discarded.Overall, null, pendingMatch: replacement, retainOpaqueCheckpoint: true);
+            }, retainOnFailure: false);
+        }
 
-                if (!pending.HasStarted && outcome == MatchOutcome.Abandoned)
-                {
-                    return snapshot.Update(snapshot.Overall, null);
-                }
+        private static GuestSnapshot PendingOutcome(GuestSnapshot snapshot, Guid matchId, MatchOutcome outcome,
+            TimeSpan elapsed)
+        {
+            SavedMatchState pending = snapshot.PendingMatch;
+            if (pending?.MatchId != matchId)
+            {
+                return snapshot;
+            }
 
-                MatchDifficulty difficulty = pending.Configuration.Difficulty;
-                recorded = new RecordedMatch(matchId, difficulty, pending.Elapsed);
-                GuestSnapshot started = snapshot.Update(snapshot.Overall.Start(), recorded, difficulty: difficulty,
-                    totals: snapshot.GetStatistics(difficulty).Start());
-                return Resolve(started, recorded, outcome, elapsed);
-            });
+            RecordedMatch recorded = snapshot.ActiveMatch;
+            if (recorded != null)
+            {
+                return Resolve(snapshot, recorded, outcome, elapsed);
+            }
+
+            if (!pending.HasStarted && outcome == MatchOutcome.Abandoned)
+            {
+                return snapshot.Update(snapshot.Overall, null);
+            }
+
+            MatchDifficulty difficulty = pending.Configuration.Difficulty;
+            recorded = new RecordedMatch(matchId, difficulty, pending.Elapsed);
+            GuestSnapshot started = snapshot.Update(snapshot.Overall.Start(), recorded, difficulty: difficulty,
+                totals: snapshot.GetStatistics(difficulty).Start());
+            return Resolve(started, recorded, outcome, elapsed);
         }
 
         private static GuestSnapshot Resolve(GuestSnapshot snapshot, RecordedMatch match, MatchOutcome outcome, TimeSpan elapsed)
@@ -303,7 +324,7 @@ namespace Minesweeper.Persistence
                 resolvedMatchId: match.Id);
         }
 
-        private bool ApplyMatchStatistics(Func<GuestSnapshot, GuestSnapshot> update)
+        private bool ApplyMatchStatistics(Func<GuestSnapshot, GuestSnapshot> update, bool retainOnFailure = true)
         {
             lock (_sync)
             {
@@ -334,8 +355,12 @@ namespace Minesweeper.Persistence
                 _hasUsedPendingMatch |= next.PendingMatch != null;
                 if (!Commit(next))
                 {
-                    _uncommittedMatchStatistics = next;
-                    if (couldSave)
+                    if (retainOnFailure)
+                    {
+                        _uncommittedMatchStatistics = next;
+                    }
+
+                    if (couldSave && retainOnFailure)
                     {
                         Debug.LogWarning("Match statistics remain in memory because the guest snapshot could not be saved.");
                     }

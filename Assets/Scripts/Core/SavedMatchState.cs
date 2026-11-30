@@ -20,6 +20,14 @@ public sealed class SavedMatchState
     public IReadOnlyList<int> FlagIndices { get; }
     public IReadOnlyList<int> QuestionIndices { get; }
 
+    /// <summary>Creates a fresh checkpoint that can be committed before entering the themed scene.</summary>
+    public static SavedMatchState CreateUnstarted(MatchConfiguration configuration)
+    {
+        return new SavedMatchState(CurrentSchemaVersion, Guid.NewGuid(), configuration, Board.CreateSeed(),
+            Board.GenerationVersion, null, 0, CellInteractionMode.Reveal, false,
+            Array.Empty<int>(), Array.Empty<int>(), Array.Empty<int>());
+    }
+
     /// <summary>Validates the version, lifecycle and cell indices before a board can be hydrated.</summary>
     public SavedMatchState(int schemaVersion, Guid matchId, MatchConfiguration configuration, uint seed,
         int generationVersion, (int Column, int Row)? opening, long elapsedTicks, CellInteractionMode interactionMode,

@@ -1,5 +1,6 @@
 using System;
 using GeneratedThemes;
+using Minesweeper.Persistence;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -10,6 +11,8 @@ internal static class MatchNavigation
     private static MatchConfiguration _pendingRequest;
     private static SavedMatchState _resumeRequest;
     private static bool _isLoading;
+
+    internal static bool IsLoading => _isLoading;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     private static void Initialize()
@@ -84,43 +87,76 @@ internal static class MatchNavigation
         menu.ResumeRequested += ResumeMatch;
     }
 
-    private static void StartMatch(MatchConfiguration request)
+    internal static string ReplaceMatch(SavedMatchState expected, MatchConfiguration configuration)
+    {
+        int buildIndex = SceneUtility.GetBuildIndexByScenePath(SceneForTheme(configuration.Theme));
+        if (buildIndex < 0)
+        {
+            return "The selected theme is unavailable.";
+        }
+
+        SavedMatchState replacement = SavedMatchState.CreateUnstarted(configuration);
+        if (GuestProfileSession.Current?.TryReplacePendingMatch(expected, replacement) != true)
+        {
+            return "Replacement could not be saved. The previous match remains available.";
+        }
+
+        return TryLoadScene(buildIndex, configuration, replacement)
+            ? null : "The replacement is saved. Use Continue to retry opening it.";
+    }
+
+    private static void StartMatch(MatchConfiguration request) => LoadMatch(request, null);
+
+    private static void ResumeMatch(SavedMatchState snapshot) => LoadMatch(snapshot.Configuration, snapshot);
+
+    private static void LoadMatch(MatchConfiguration request, SavedMatchState snapshot)
     {
         if (_isLoading)
         {
             return;
         }
 
-        LoadScene(SceneForTheme(request.Theme), request);
-    }
-
-    private static void ResumeMatch(SavedMatchState snapshot)
-    {
-        if (!_isLoading)
+        int buildIndex = SceneUtility.GetBuildIndexByScenePath(SceneForTheme(request.Theme));
+        if (!TryLoadScene(buildIndex, request, snapshot))
         {
-            LoadScene(SceneForTheme(snapshot.Configuration.Theme), snapshot.Configuration, snapshot);
+            UnityEngine.Object.FindFirstObjectByType<MainMenuView>()?.ReportNavigationFailure(
+                "The selected theme could not be opened.");
         }
     }
 
     private static void ReturnToMenu()
     {
-        if (!_isLoading)
+        if (!_isLoading && !TryLoadScene(SceneUtility.GetBuildIndexByScenePath(MenuScene), null, null))
         {
-            LoadScene(MenuScene, null);
+            Debug.LogError("The main menu could not be opened.");
         }
     }
 
-    private static void LoadScene(string scenePath, MatchConfiguration request, SavedMatchState snapshot = null)
+    private static bool TryLoadScene(int buildIndex, MatchConfiguration request, SavedMatchState snapshot)
     {
-        int buildIndex = SceneUtility.GetBuildIndexByScenePath(scenePath);
         if (buildIndex < 0)
         {
-            throw new InvalidOperationException($"Scene is missing from the build: {scenePath}");
+            return false;
         }
 
         _pendingRequest = request;
         _resumeRequest = snapshot;
         _isLoading = true;
-        SceneManager.LoadSceneAsync(buildIndex, LoadSceneMode.Single);
+        try
+        {
+            if (SceneManager.LoadSceneAsync(buildIndex, LoadSceneMode.Single) != null)
+            {
+                return true;
+            }
+        }
+        catch (InvalidOperationException exception)
+        {
+            Debug.LogWarning(exception.Message);
+        }
+
+        _pendingRequest = null;
+        _resumeRequest = null;
+        _isLoading = false;
+        return false;
     }
 }

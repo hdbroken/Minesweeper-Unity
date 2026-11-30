@@ -17,6 +17,65 @@ using UnityEngine.UI;
 public class SessionLifecycleTests : ProfilePlayModeTests
 {
     [UnityTest]
+    public IEnumerator ReplacementRequiresConfirmationAndPreservesTheCheckpointOnSaveFailure()
+    {
+        PrepareProfileRoot();
+        yield return new EnterPlayMode();
+        yield return SceneManager.LoadSceneAsync(0);
+        MonoBehaviour menu = FindComponent("MainMenuView");
+        Assert.That(SerializedReference<Button>(menu, "_continueButton").interactable, Is.False);
+        StartFromSetup(MatchDifficulty.Easy, MatchTheme.Forest);
+        yield return WaitForScene("Forest");
+
+        GuestProfileSession profile = GuestProfileSession.Current;
+        MonoBehaviour session = FindComponent("AuthoredGameSession");
+        var initializer = SerializedReference<MonoBehaviour>(session, "_initializer");
+        object controller = Read(initializer, "GameController");
+        StartWithoutWinning(controller);
+        var hud = SerializedReference<MonoBehaviour>(session, "_hud");
+        ClickButton(hud, "_hamburgerButton");
+        ClickButton(SerializedReference<MonoBehaviour>(hud, "_hamburgerMenu"), "_mainMenuButton");
+        yield return WaitForScene("MainScene");
+
+        string primary = Path.Combine(ProfileRoot, "guest.json");
+        string savedContent = File.ReadAllText(primary);
+        SavedMatchState saved = profile.PendingMatch;
+        menu = FindComponent("MainMenuView");
+        Assert.That(SerializedReference<TMP_Text>(menu, "_pendingDetails").text, Does.Contain("Easy / Forest"));
+        StartFromSetup(MatchDifficulty.Medium, MatchTheme.Space);
+        Assert.That(SerializedReference<GameObject>(menu, "_replacePage").activeInHierarchy, Is.True);
+        ClickButton(menu, "_cancelReplacementButton");
+        Assert.That(SerializedReference<GameObject>(menu, "_setupPage").activeInHierarchy, Is.True);
+        Assert.That(profile.PendingMatch, Is.SameAs(saved));
+        Assert.That(File.ReadAllText(primary), Is.EqualTo(savedContent));
+
+        string interrupted = Path.Combine(ProfileRoot, "guest.json.pending");
+        File.WriteAllText(interrupted, "{");
+        ClickButton(menu, "_startButton");
+        ClickButton(menu, "_confirmReplacementButton");
+        Assert.That(SceneManager.GetActiveScene().name, Is.EqualTo("MainScene"));
+        Assert.That(SerializedReference<TMP_Text>(menu, "_profileStatus").text, Does.Contain("could not be saved"));
+        Assert.That(SerializedReference<Button>(menu, "_continueButton").interactable, Is.True);
+        Assert.That(profile.PendingMatch, Is.SameAs(saved));
+        Assert.That(File.ReadAllText(primary), Is.EqualTo(savedContent));
+        Assert.That(File.ReadAllText(interrupted), Is.EqualTo("{"));
+
+        ClickButton(menu, "_recoverButton");
+        ClickButton(menu, "_playButton");
+        ClickButton(menu, "_startButton");
+        ClickButton(menu, "_confirmReplacementButton");
+        SerializedReference<Button>(menu, "_confirmReplacementButton").onClick.Invoke();
+        yield return WaitForScene("Space");
+        GuestSnapshot replacement = GuestProfileSession.Open(ProfileRoot).Snapshot;
+        Assert.That(replacement.PendingMatch.MatchId, Is.Not.EqualTo(saved.MatchId));
+        Assert.That(replacement.PendingMatch.Configuration.Difficulty, Is.EqualTo(MatchDifficulty.Medium));
+        Assert.That(replacement.PendingMatch.Configuration.Theme, Is.EqualTo(MatchTheme.Space));
+        Assert.That(replacement.Overall.Abandonments, Is.EqualTo(1));
+        Assert.That(replacement.Overall.Starts, Is.EqualTo(1));
+        yield return new ExitPlayMode();
+    }
+
+    [UnityTest]
     public IEnumerator ThemedMenuFlowResumesTheSameMatchAndAbandonsOnlyOnRestart()
     {
         PrepareProfileRoot();
@@ -85,7 +144,7 @@ public class SessionLifecycleTests : ProfilePlayModeTests
 
         for (int attempt = 0; attempt < 2; attempt++)
         {
-            ClickButton(FindComponent("MainMenuView"), "_playButton");
+            ClickButton(FindComponent("MainMenuView"), "_continueButton");
             yield return WaitForScene("Beach");
             session = FindComponent("AuthoredGameSession");
             initializer = SerializedReference<MonoBehaviour>(session, "_initializer");
@@ -104,7 +163,7 @@ public class SessionLifecycleTests : ProfilePlayModeTests
             yield return WaitForScene("MainScene");
         }
 
-        ClickButton(FindComponent("MainMenuView"), "_playButton");
+        ClickButton(FindComponent("MainMenuView"), "_continueButton");
         yield return WaitForScene("Beach");
         session = FindComponent("AuthoredGameSession");
         initializer = SerializedReference<MonoBehaviour>(session, "_initializer");
@@ -152,7 +211,7 @@ public class SessionLifecycleTests : ProfilePlayModeTests
         ClickButton(SerializedReference<MonoBehaviour>(hud, "_hamburgerMenu"), "_mainMenuButton");
         yield return WaitForScene("MainScene");
 
-        ClickButton(FindComponent("MainMenuView"), "_playButton");
+        ClickButton(FindComponent("MainMenuView"), "_continueButton");
         yield return WaitForScene("Forest");
         session = FindComponent("AuthoredGameSession");
         initializer = SerializedReference<MonoBehaviour>(session, "_initializer");
@@ -208,7 +267,7 @@ public class SessionLifecycleTests : ProfilePlayModeTests
             Does.Contain("in memory").And.Contain("last saved checkpoint"));
         ClickActiveBackButton(menu);
 
-        ClickButton(menu, "_playButton");
+        ClickButton(menu, "_continueButton");
         yield return WaitForScene("Space");
         session = FindComponent("AuthoredGameSession");
         initializer = SerializedReference<MonoBehaviour>(session, "_initializer");
@@ -974,7 +1033,7 @@ public class SessionLifecycleTests : ProfilePlayModeTests
             .GetValue(target);
     }
 
-    private static T SerializedReference<T>(MonoBehaviour component, string field) where T : Component
+    private static T SerializedReference<T>(MonoBehaviour component, string field) where T : UnityEngine.Object
     {
         using var serialized = new SerializedObject(component);
         return (T)serialized.FindProperty(field).objectReferenceValue;

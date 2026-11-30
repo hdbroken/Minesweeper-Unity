@@ -92,7 +92,7 @@ public class Board
         }
     }
 
-    private static uint CreateSeed()
+    internal static uint CreateSeed()
     {
         using RandomNumberGenerator random = RandomNumberGenerator.Create();
         byte[] bytes = new byte[4];
