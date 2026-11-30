@@ -105,23 +105,32 @@ internal static class MatchNavigation
             ? null : "The replacement is saved. Use Continue to retry opening it.";
     }
 
-    private static void StartMatch(MatchConfiguration request) => LoadMatch(request, null);
+    private static void StartMatch(MatchConfiguration request)
+    {
+        if (LoadMatch(request, null))
+        {
+            UnityEngine.Object.FindFirstObjectByType<MainMenuView>()?.RememberCustom(request);
+        }
+    }
 
     private static void ResumeMatch(SavedMatchState snapshot) => LoadMatch(snapshot.Configuration, snapshot);
 
-    private static void LoadMatch(MatchConfiguration request, SavedMatchState snapshot)
+    private static bool LoadMatch(MatchConfiguration request, SavedMatchState snapshot)
     {
         if (_isLoading)
         {
-            return;
+            return false;
         }
 
         int buildIndex = SceneUtility.GetBuildIndexByScenePath(SceneForTheme(request.Theme));
-        if (!TryLoadScene(buildIndex, request, snapshot))
+        if (TryLoadScene(buildIndex, request, snapshot))
         {
-            UnityEngine.Object.FindFirstObjectByType<MainMenuView>()?.ReportNavigationFailure(
-                "The selected theme could not be opened.");
+            return true;
         }
+
+        UnityEngine.Object.FindFirstObjectByType<MainMenuView>()?.ReportNavigationFailure(
+            "The selected theme could not be opened.");
+        return false;
     }
 
     private static void ReturnToMenu()

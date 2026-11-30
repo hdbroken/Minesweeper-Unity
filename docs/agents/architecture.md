@@ -104,3 +104,7 @@ Los WAV de `Assets/Settings/FeedbackAudio` son recursos provisionales propios ge
 ## Pantalla de ajustes del menú
 
 MainScene conserva su página Settings y su navegación. Los controles muestran la sesión del dueño de audio, con vista previa inmediata para los dos canales y confirmación de persistencia al pulsar Back. El volumen sigue visible mientras el canal está silenciado. Los botones de tema y dificultad recorren los valores disponibles. Reset Settings solicita confirmación y actualiza solo las preferencias. Si falla la escritura, el aviso queda en el panel. Un segundo Back permite seguir jugando con los valores en memoria.
+
+## Valores iniciales para una partida nueva
+
+Play abre la configuración con el tema, la dificultad y las dimensiones Custom de la sesión de preferencias del menú. Cambiar una selección en esta pantalla no cambia las opciones predeterminadas de Ajustes. La última configuración Custom se guarda cuando se acepta la navegación a la partida nueva. Un error al guardar las dimensiones se registra y permite jugar. Continue usa la configuración de la partida pendiente y Play Again vuelve a usar la solicitud ya activa del tema.

@@ -8,6 +8,7 @@ using UnityEngine.UI;
 /// <summary>Owns the front-end screens and emits validated match selections.</summary>
 public class MainMenuView : MonoBehaviour
 {
+    [SerializeField] private NewMatchDefaults _newMatchDefaults;
     [SerializeField] private RectTransform _safeArea;
     [SerializeField] private GameObject _mainPage;
     [SerializeField] private GameObject _setupPage;
@@ -139,7 +140,29 @@ public class MainMenuView : MonoBehaviour
 
     internal void CloseSettings() => ShowPage(_mainPage);
 
-    private void Play() => ShowPage(_setupPage);
+    private void Play()
+    {
+        if (MatchNavigation.IsLoading)
+        {
+            return;
+        }
+
+        PlayerPreferences defaults = _newMatchDefaults.Current;
+        _rows.SetTextWithoutNotify(defaults.LastCustom.Rows.ToString(CultureInfo.InvariantCulture));
+        _columns.SetTextWithoutNotify(defaults.LastCustom.Columns.ToString(CultureInfo.InvariantCulture));
+        _mines.SetTextWithoutNotify(defaults.LastCustom.MineCount.ToString(CultureInfo.InvariantCulture));
+        SelectTheme(defaults.DefaultTheme, _themeButtons[(int)defaults.DefaultTheme]);
+        SelectDifficulty(defaults.DefaultDifficulty, _difficultyButtons[(int)defaults.DefaultDifficulty]);
+        ShowPage(_setupPage);
+    }
+
+    internal void RememberCustom(MatchConfiguration configuration)
+    {
+        if (!_newMatchDefaults.TryRemember(configuration))
+        {
+            Debug.LogWarning("Custom settings could not be saved.");
+        }
+    }
 
     private void ContinueMatch()
     {
@@ -187,7 +210,11 @@ public class MainMenuView : MonoBehaviour
         }
 
         string failure = MatchNavigation.ReplaceMatch(_replacementTarget, _selection);
-        if (failure != null)
+        if (failure == null)
+        {
+            RememberCustom(_selection);
+        }
+        else
         {
             _replacementTarget = null;
             ReportNavigationFailure(failure);
