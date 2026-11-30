@@ -2139,7 +2139,7 @@ Canvas:
   m_AdditionalShaderChannelsFlag: 0
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 30
   m_TargetDisplay: 0
 --- !u!114 &1003608851949294284
 MonoBehaviour:
@@ -2196,6 +2196,7 @@ MonoBehaviour:
   _hamburgerButton: {fileID: 8681851550584777268}
   _hamburgerMenu: {fileID: 6685176637765581197}
   _timerText: {fileID: 1831714666114030182}
+  _resultText: {fileID: 0}
   _mineCounterText: {fileID: 2155847094197146904}
   _toggleModeButton: {fileID: 2498321022028334020}
   _modeButtonText: {fileID: 4065534255063823782}

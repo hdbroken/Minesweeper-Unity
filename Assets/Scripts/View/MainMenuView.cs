@@ -12,6 +12,8 @@ public class MainMenuView : MonoBehaviour
     [SerializeField] private GameObject _setupPage;
     [SerializeField] private GameObject _settingsPage;
     [SerializeField] private GameObject _creditsPage;
+    [SerializeField] private StatisticsView _statisticsPage;
+    [SerializeField] private Button _statisticsButton;
     [SerializeField] private Button _playButton;
     [SerializeField] private Button _settingsButton;
     [SerializeField] private Button _creditsButton;
@@ -41,6 +43,7 @@ public class MainMenuView : MonoBehaviour
 
     private void Awake()
     {
+        _statisticsButton.onClick.AddListener(() => ShowPage(_statisticsPage.gameObject));
         _playButton.onClick.AddListener(() => ShowPage(_setupPage));
         _settingsButton.onClick.AddListener(() => ShowPage(_settingsPage));
         _creditsButton.onClick.AddListener(() => ShowPage(_creditsPage));
@@ -121,6 +124,7 @@ public class MainMenuView : MonoBehaviour
         _setupPage.SetActive(page == _setupPage);
         _settingsPage.SetActive(page == _settingsPage);
         _creditsPage.SetActive(page == _creditsPage);
+        _statisticsPage.gameObject.SetActive(page == _statisticsPage.gameObject);
     }
 
     private void SelectDifficulty(MatchDifficulty difficulty, Button button)
