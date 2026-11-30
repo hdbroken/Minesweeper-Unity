@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Security.Cryptography;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using UnityEngine;
@@ -46,7 +47,8 @@ namespace Minesweeper.Persistence
             var session = new PlayerPreferencesSession(directory);
             try
             {
-                using var reader = new JsonTextReader(new StreamReader(session._path)) { MaxDepth = 4 };
+                using var file = new FileStream(session._path, FileMode.Open, FileAccess.Read, FileShare.Read | FileShare.Delete);
+                using var reader = new JsonTextReader(new StreamReader(file)) { MaxDepth = 4 };
                 JObject json = JObject.Load(reader, new JsonLoadSettings
                 {
                     DuplicatePropertyNameHandling = DuplicatePropertyNameHandling.Error
@@ -133,7 +135,12 @@ namespace Minesweeper.Persistence
                 // Publish only a complete file. A failed replace leaves the committed file intact.
                 if (File.Exists(_path))
                 {
-                    File.Replace(staging, _path, null);
+                    byte[] previous = ReadFingerprint(_path);
+                    byte[] candidate = ReadFingerprint(staging);
+                    AtomicFileReplacement.Publish(
+                        () => File.Replace(staging, _path, null),
+                        () => candidate != null && previous != null
+                            && MatchesFingerprint(staging, candidate) && MatchesFingerprint(_path, previous));
                 }
                 else
                 {
@@ -161,6 +168,26 @@ namespace Minesweeper.Persistence
                         // An abandoned staging file is never loaded.
                     }
                 }
+            }
+        }
+
+        private static bool MatchesFingerprint(string path, byte[] expected)
+        {
+            byte[] current = ReadFingerprint(path);
+            return current != null && current.AsSpan().SequenceEqual(expected);
+        }
+
+        private static byte[] ReadFingerprint(string path)
+        {
+            try
+            {
+                using var file = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read | FileShare.Delete);
+                using var hash = SHA256.Create();
+                return hash.ComputeHash(file);
+            }
+            catch (Exception exception) when (exception is IOException || exception is UnauthorizedAccessException)
+            {
+                return null;
             }
         }
 

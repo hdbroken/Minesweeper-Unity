@@ -2,6 +2,7 @@ using System;
 using System.IO;
 using Minesweeper.Persistence;
 using NUnit.Framework;
+using NUnit.Framework.Interfaces;
 using UnityEngine;
 using UnityEngine.TestTools;
 
@@ -19,7 +20,24 @@ public sealed class MatchStatisticsTests
     }
 
     [TearDown]
-    public void TearDown() => Directory.Delete(_directory, recursive: true);
+    public void TearDown()
+    {
+        if (!Directory.Exists(_directory))
+        {
+            return;
+        }
+
+        if (TestContext.CurrentContext.Result.Outcome.Status == TestStatus.Failed)
+        {
+            string archive = Path.Combine("Logs", "TestStorageFailures");
+            Directory.CreateDirectory(archive);
+            Directory.Move(_directory, Path.Combine(archive, Path.GetFileName(_directory)));
+        }
+        else
+        {
+            Directory.Delete(_directory, recursive: true);
+        }
+    }
 
     [Test]
     public void OfficialBestsAndStreaksSurviveCustomResultsAndReload()
@@ -145,7 +163,11 @@ public sealed class MatchStatisticsTests
         {
             newest = index == 0 ? oldest : Guid.NewGuid();
             _profile.RecordMatchStart(newest, MatchDifficulty.Custom);
+            Assert.That(_profile.Snapshot.Overall.Starts, Is.EqualTo(index + 1),
+                $"Start {index + 1}: {_profile.Status}, pending file {_profile.PendingStatus}.");
             _profile.ResolveMatch(newest, MatchOutcome.Loss, TimeSpan.Zero);
+            Assert.That(_profile.Snapshot.Overall.Losses, Is.EqualTo(index + 1),
+                $"Result {index + 1}: {_profile.Status}, pending file {_profile.PendingStatus}.");
         }
 
         GuestProfileSession reopened = GuestProfileSession.Open(_directory);
@@ -370,6 +392,10 @@ public sealed class MatchStatisticsTests
     {
         Guid match = Guid.NewGuid();
         _profile.RecordMatchStart(match, difficulty);
+        Assert.That(_profile.Snapshot.ActiveMatchCheckpointJson, Does.Contain(match.ToString("D")),
+            $"Start {difficulty}: {_profile.Status}, pending file {_profile.PendingStatus}.");
         _profile.ResolveMatch(match, outcome, TimeSpan.FromSeconds(seconds));
+        Assert.That(_profile.Snapshot.ActiveMatchCheckpointJson, Is.Null,
+            $"Result {difficulty}/{outcome}: {_profile.Status}, pending file {_profile.PendingStatus}.");
     }
 }

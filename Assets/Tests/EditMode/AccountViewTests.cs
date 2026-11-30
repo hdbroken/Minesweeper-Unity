@@ -41,7 +41,12 @@ public sealed class AccountViewTests : ProfilePlayModeTests
 
     private static IEnumerator ExerciseAccountMenu()
     {
-        MonoBehaviour menu = FindMenu();
+        MonoBehaviour menu = null;
+        yield return Until(() =>
+        {
+            menu = FindMenu();
+            return menu != null;
+        });
         GameObject page = Reference<GameObject>(menu, "_accountPage");
         Type viewType = Type.GetType("AccountView, Assembly-CSharp", throwOnError: true);
         Click(menu, "_accountButton");
@@ -49,6 +54,11 @@ public sealed class AccountViewTests : ProfilePlayModeTests
         Assert.That(view != null, Is.True, "Saved AccountView component");
         TMP_Text status = Reference<TMP_Text>(view, "_status");
         Assert.That(view.isActiveAndEnabled, Is.True);
+        const BindingFlags InstanceField = BindingFlags.Instance | BindingFlags.NonPublic;
+        var localSession = (AccountSession)viewType.GetField("_session", InstanceField).GetValue(view);
+        var localAssociation = typeof(AccountSession).GetField("_association", InstanceField).GetValue(localSession);
+        string localPath = (string)localAssociation.GetType().GetField("_path", InstanceField).GetValue(localAssociation);
+        Assert.That(localPath, Is.EqualTo(Path.Combine(ProfileRoot, "account-association.bin")));
         Assert.That(status.text, Does.Contain("guest").And.Contain("unavailable"));
         Assert.That(Reference<Button>(view, "_signIn").interactable, Is.False);
         Assert.That(Reference<Button>(view, "_delete").gameObject.activeSelf, Is.False);
@@ -87,7 +97,7 @@ public sealed class AccountViewTests : ProfilePlayModeTests
         Click(view, "_signIn");
         Click(view, "_back");
         Click(menu, "_accountButton");
-        yield return Until(() => signIn.isActiveAndEnabled);
+        yield return Until(() => signIn.isActiveAndEnabled && signIn.interactable);
         late.SetResult(Verified(Subject));
         Assert.That(status.text, Does.Not.Contain("cancelled").And.Not.Contain("verified"));
         Click(view, "_signIn");
@@ -173,7 +183,8 @@ public sealed class AccountViewTests : ProfilePlayModeTests
     private static MonoBehaviour FindMenu()
     {
         return UnityEngine.Object.FindObjectsByType<MonoBehaviour>(FindObjectsSortMode.None)
-            .Single(behaviour => behaviour.GetType().Name == "MainMenuView");
+            .SingleOrDefault(behaviour => behaviour.gameObject.scene.path == "Assets/Scenes/MainScene.unity"
+                && behaviour.GetType().Name == "MainMenuView");
     }
 
     private static T Reference<T>(UnityEngine.Object owner, string field) where T : UnityEngine.Object

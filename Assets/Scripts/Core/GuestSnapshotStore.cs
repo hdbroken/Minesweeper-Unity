@@ -169,7 +169,20 @@ namespace Minesweeper.Persistence
                 }
                 else
                 {
-                    File.Replace(_stagingPath, _primaryPath, _backupPath);
+                    State before = state;
+                    AtomicFileReplacement.Publish(
+                        () => File.Replace(_stagingPath, _primaryPath, _backupPath),
+                        () =>
+                        {
+                            State current = ReadState();
+                            return !current.IsUnavailable
+                                && current.Primary.Status == before.Primary.Status
+                                && current.Primary.Content == before.Primary.Content
+                                && current.Backup.Status == before.Backup.Status
+                                && current.Backup.Content == before.Backup.Content
+                                && current.Pending.Status == GuestFileStatus.Valid
+                                && current.Pending.Content == staged.Content;
+                        });
                 }
 
                 committedContent = staged.Content;
@@ -280,7 +293,7 @@ namespace Minesweeper.Persistence
             try
             {
                 string content;
-                using (FileStream stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read))
+                using (FileStream stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read | FileShare.Delete))
                 {
                     long length = stream.Length;
                     if (length > MaximumSnapshotBytes)

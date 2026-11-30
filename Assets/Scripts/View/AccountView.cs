@@ -48,7 +48,7 @@ public sealed class AccountView : MonoBehaviour
 
     private void OnEnable()
     {
-        _session ??= new AccountSession(Application.persistentDataPath, ReadConfirmedGuestId());
+        _session ??= new AccountSession(GuestProfileSession.GetLocalDirectory(), ReadConfirmedGuestId());
         _notice = null;
         if (!_initialized && _request == null)
         {

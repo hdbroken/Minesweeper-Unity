@@ -53,15 +53,23 @@ namespace Minesweeper.Persistence
             _store = store;
         }
 
-        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
-        private static void Initialize()
+        /// <summary>Gets the local guest data directory, including the isolated Editor test override.</summary>
+        public static string GetLocalDirectory()
         {
 #if UNITY_EDITOR
             string testRoot = UnityEditor.SessionState.GetString(TestRootSessionKey, string.Empty);
-            Current = Open(string.IsNullOrEmpty(testRoot) ? Application.persistentDataPath : testRoot);
-#else
-            Current = Open(Application.persistentDataPath);
+            if (!string.IsNullOrEmpty(testRoot))
+            {
+                return testRoot;
+            }
 #endif
+            return Application.persistentDataPath;
+        }
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+        private static void Initialize()
+        {
+            Current = Open(GetLocalDirectory());
             if (!Current.CanSave)
             {
                 Debug.LogWarning($"Guest profile: {Current.Status}. Primary: {Current.PrimaryStatus}. "

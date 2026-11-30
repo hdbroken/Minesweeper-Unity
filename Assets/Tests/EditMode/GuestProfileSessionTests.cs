@@ -483,6 +483,37 @@ public sealed class GuestProfileSessionTests
     }
 
     [TestCase("guest.json")]
+    [TestCase("guest.json.bak")]
+    [Platform("Win")]
+    public void ReplacementUnderPersistentReadLockPreservesBothCommitsAndTheStage(string lockedFile)
+    {
+        GuestProfileSession session = GuestProfileSession.Open(_directory);
+        Assert.That(session.TrySave(GuestSnapshotRules.RecordCompletedMatch(session.Snapshot, true)), Is.True);
+        string primary = File.ReadAllText(Primary);
+        string backup = File.ReadAllText(Backup);
+        GuestSnapshot next = GuestSnapshotRules.RecordCompletedMatch(session.Snapshot, false);
+
+        using (File.Open(Path.Combine(_directory, lockedFile), FileMode.Open, FileAccess.Read, FileShare.Read))
+        {
+            Assert.That(session.TrySave(next), Is.False);
+            Assert.That(session.Status, Is.EqualTo(GuestProfileStatus.StorageUnavailable));
+            Assert.That(session.PendingStatus, Is.EqualTo(GuestFileStatus.Valid));
+            Assert.That(File.ReadAllText(Primary), Is.EqualTo(primary));
+            Assert.That(File.ReadAllText(Backup), Is.EqualTo(backup));
+        }
+
+        string staged = File.ReadAllText(Stage);
+        GuestProfileSession reopened = GuestProfileSession.Open(_directory);
+        Assert.That(reopened.Status, Is.EqualTo(GuestProfileStatus.InterruptedWrite));
+        Assert.That(reopened.Snapshot.Overall.Losses, Is.Zero);
+        Assert.That(session.TryRecover(), Is.True);
+        Assert.That(File.ReadAllText(Directory.GetFiles(_directory, "guest.json.pending.preserved-*")[0]),
+            Is.EqualTo(staged));
+        Assert.That(session.TrySave(next), Is.True);
+        Assert.That(GuestProfileSession.Open(_directory).Snapshot.Overall.Losses, Is.EqualTo(1));
+    }
+
+    [TestCase("guest.json")]
     [TestCase("guest.json.lock")]
     public void ATransientFileLockAllowsRetryWithoutChangingTheCommittedSnapshot(string lockedFile)
     {

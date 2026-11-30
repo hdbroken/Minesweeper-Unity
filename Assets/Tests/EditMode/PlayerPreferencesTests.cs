@@ -3,6 +3,7 @@ using System.IO;
 using System.Linq;
 using Minesweeper.Persistence;
 using NUnit.Framework;
+using NUnit.Framework.Interfaces;
 using UnityEditor;
 
 public sealed class PlayerPreferencesTests
@@ -21,7 +22,18 @@ public sealed class PlayerPreferencesTests
     [TearDown]
     public void TearDown()
     {
-        if (Directory.Exists(_root))
+        if (!Directory.Exists(_root))
+        {
+            return;
+        }
+
+        if (TestContext.CurrentContext.Result.Outcome.Status == TestStatus.Failed)
+        {
+            string archive = Path.GetFullPath(Path.Combine("Logs", "TestStorageFailures"));
+            Directory.CreateDirectory(archive);
+            Directory.Move(_root, Path.Combine(archive, Path.GetFileName(_root)));
+        }
+        else
         {
             Directory.Delete(_root, recursive: true);
         }
@@ -153,6 +165,25 @@ public sealed class PlayerPreferencesTests
         Assert.That(profile.Snapshot.GuestId, Is.EqualTo(guestId));
         Assert.That(profile.Snapshot.Overall.Starts, Is.EqualTo(1));
         Assert.That(profile.PendingMatch.MatchId, Is.EqualTo(matchId));
+    }
+
+    [Test]
+    [Platform("Win")]
+    public void ResetUnderPersistentPublicationLockPreservesTheExistingDocument()
+    {
+        Directory.CreateDirectory(PreferencesRoot);
+        File.WriteAllText(PreferencesFile, "{}");
+        var session = PlayerPreferencesSession.Open(PreferencesRoot);
+        using (File.Open(PreferencesFile, FileMode.Open, FileAccess.Read, FileShare.Read))
+        {
+            Assert.That(session.TryReset(), Is.False);
+            AssertDefaults(session.Current);
+            Assert.That(File.ReadAllText(PreferencesFile), Is.EqualTo("{}"));
+            Assert.That(Directory.GetFiles(PreferencesRoot, "*.tmp"), Is.Empty);
+        }
+
+        Assert.That(session.TryReset(), Is.True);
+        AssertDefaults(PlayerPreferencesSession.Open(PreferencesRoot).Current);
     }
 
     [Test]
