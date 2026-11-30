@@ -100,3 +100,7 @@ Solo el dueño de la escena activa puede reproducir. La música se pausa al susp
 GameInitializer conecta y desconecta la sesión de partida. La señal de acción aceptada sale después de procesar toda la mutación, por lo que se reproduce un único efecto base por revelado o marca y, cuando corresponde, el resultado. Los botones de navegación tienen un listener guardado en la escena. La vibración se dispara una vez por acción de celda, incluso una derrota, y respeta la preferencia y la capacidad anunciada por Android o iOS. Restaurar una partida no emite esta señal. Se requiere un dispositivo físico para comprobar la respuesta del motor.
 
 Los WAV de `Assets/Settings/FeedbackAudio` son recursos provisionales propios generados para el proyecto mediante síntesis de ondas sinusoidales con envolvente de entrada y salida. Son mono PCM de 16 bits a 22.050 Hz y se pueden sustituir desde el Inspector. Su síntesis no utiliza muestras, grabaciones, melodías ni licencias de terceros.
+
+## Pantalla de ajustes del menú
+
+MainScene conserva su página Settings y su navegación. Los controles muestran la sesión del dueño de audio, con vista previa inmediata para los dos canales y confirmación de persistencia al pulsar Back. El volumen sigue visible mientras el canal está silenciado. Los botones de tema y dificultad recorren los valores disponibles. Reset Settings solicita confirmación y actualiza solo las preferencias. Si falla la escritura, el aviso queda en el panel. Un segundo Back permite seguir jugando con los valores en memoria.

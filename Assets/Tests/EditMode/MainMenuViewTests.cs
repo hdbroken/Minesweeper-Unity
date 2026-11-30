@@ -251,11 +251,12 @@ public class MainMenuViewTests : ProfilePlayModeTests
         Click(settings);
         GameObject settingsPage = Reference<GameObject>(bindings, "_settingsPage");
         Assert.That(settingsPage.activeInHierarchy, Is.True);
-        CollectionAssert.AreEqual(new[] { back[1] }, settingsPage.GetComponentsInChildren<Selectable>());
-        Click(back[1]);
+        Type settingsType = Type.GetType("SettingsView, Assembly-CSharp", throwOnError: true);
+        using var settingsBindings = new SerializedObject(settingsPage.GetComponent(settingsType));
+        Click(Reference<Button>(settingsBindings, "_back"));
         Click(credits);
         Assert.That(Reference<GameObject>(bindings, "_creditsPage").activeInHierarchy, Is.True);
-        Click(back[2]);
+        Click(back[1]);
         Click(play);
         Assert.That(Reference<GameObject>(bindings, "_setupPage").activeInHierarchy, Is.True);
         Click(back[0]);

@@ -137,6 +137,8 @@ public class MainMenuView : MonoBehaviour
         _safeArea.anchorMax = safeArea.max / size;
     }
 
+    internal void CloseSettings() => ShowPage(_mainPage);
+
     private void Play() => ShowPage(_setupPage);
 
     private void ContinueMatch()
