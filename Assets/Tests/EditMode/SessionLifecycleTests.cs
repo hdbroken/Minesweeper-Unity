@@ -14,14 +14,16 @@ using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
 using UnityEngine.UI;
 
-public class SessionLifecycleTests
+public class SessionLifecycleTests : ProfilePlayModeTests
 {
     [UnityTest]
     public IEnumerator ThemedMenuFlowRecordsOnlyStartedMatchesAndPreservesSuspendedTime()
     {
+        PrepareProfileRoot();
         yield return new EnterPlayMode();
-        using var isolatedProfile = new IsolatedProfile();
         GuestProfileSession profile = GuestProfileSession.Current;
+        Assert.That(profile.Status, Is.EqualTo(GuestProfileStatus.Created));
+        Assert.That(GuestProfileSession.Open(ProfileRoot).Snapshot.GuestId, Is.EqualTo(profile.Snapshot.GuestId));
         yield return SceneManager.LoadSceneAsync(0);
         StartFromSetup(MatchDifficulty.Easy, MatchTheme.Beach);
         yield return WaitForScene("Beach");
@@ -71,7 +73,34 @@ public class SessionLifecycleTests
         Assert.That((overall.Starts, overall.Wins, overall.Losses, overall.Abandonments), Is.EqualTo((2L, 0L, 0L, 2L)));
         Assert.That(profile.Snapshot.GetStatistics(MatchDifficulty.Easy).Abandonments, Is.EqualTo(2));
         Assert.That(profile.Snapshot.ActiveMatchCheckpointJson, Is.Null);
-        isolatedProfile.Dispose();
+        Assert.That(GuestProfileSession.Open(ProfileRoot).Snapshot.Overall.Abandonments, Is.EqualTo(2));
+        yield return new ExitPlayMode();
+    }
+
+    [UnityTest]
+    public IEnumerator StartupReconcilesTheFixtureCheckpointOnce()
+    {
+        PrepareProfileRoot();
+        GuestProfileSession fixture = GuestProfileSession.Open(ProfileRoot);
+        File.WriteAllText(Path.Combine(ProfileRoot, "expected-guest-id"), fixture.Snapshot.GuestId.ToString());
+        Guid matchId = Guid.NewGuid();
+        fixture.RecordMatchStart(matchId, MatchDifficulty.Easy);
+        fixture.CheckpointMatch(matchId, TimeSpan.FromSeconds(8));
+        Assert.That(fixture.Snapshot.ActiveMatchCheckpointJson, Is.Not.Null);
+
+        yield return new EnterPlayMode();
+
+        Guid guestId = Guid.Parse(File.ReadAllText(Path.Combine(ProfileRoot, "expected-guest-id")));
+        GuestProfileSession current = GuestProfileSession.Current;
+        Assert.That(current.Status, Is.EqualTo(GuestProfileStatus.Loaded));
+        Assert.That(current.Snapshot.GuestId, Is.EqualTo(guestId));
+        Assert.That(current.Snapshot.Overall.Abandonments, Is.EqualTo(1));
+        Assert.That(current.Snapshot.ActiveMatchCheckpointJson, Is.Null);
+
+        GuestProfileSession reopened = GuestProfileSession.Open(ProfileRoot);
+        Assert.That(reopened.Snapshot.GuestId, Is.EqualTo(guestId));
+        Assert.That(reopened.Snapshot.Overall.Abandonments, Is.EqualTo(1));
+        Assert.That(reopened.Snapshot.ActiveMatchCheckpointJson, Is.Null);
         yield return new ExitPlayMode();
     }
 
@@ -87,8 +116,8 @@ public class SessionLifecycleTests
     [UnityTest]
     public IEnumerator BuildMenuRoutesPresetAndCustomGamesWithoutStaleState()
     {
+        PrepareProfileRoot();
         yield return new EnterPlayMode();
-        using var isolatedProfile = new IsolatedProfile();
         yield return SceneManager.LoadSceneAsync(0);
         const string menuPath = "Assets/Scenes/MainScene.unity";
         Assert.That(SceneManager.GetActiveScene().path, Is.EqualTo(menuPath));
@@ -142,7 +171,6 @@ public class SessionLifecycleTests
             Is.EqualTo((MatchDifficulty.Hard, MatchTheme.Space, 16, 16, 55)));
         AssertConfiguredMatch(space, SerializedReference<MonoBehaviour>(space, "_board"),
             Read(SerializedReference<MonoBehaviour>(space, "_initializer"), "GameController"), request);
-        isolatedProfile.Dispose();
         yield return new ExitPlayMode();
     }
 
@@ -196,6 +224,7 @@ public class SessionLifecycleTests
     [UnityTest]
     public IEnumerator MainSceneProcessesRepeatedNavigationAndKeepsTheFinishedBoard()
     {
+        PrepareProfileRoot();
         yield return new EnterPlayMode();
         yield return EditorSceneManager.LoadSceneAsyncInPlayMode(
             "Assets/Scenes/MainScene.unity", new LoadSceneParameters(LoadSceneMode.Single));
@@ -285,8 +314,8 @@ public class SessionLifecycleTests
     public IEnumerator ThemedSceneKeepsResultsAndRestartsAfterLocalExit(
         [Values("Beach", "Forest", "Space")] string theme)
     {
+        PrepareProfileRoot();
         yield return new EnterPlayMode();
-        using var isolatedProfile = new IsolatedProfile();
         yield return EditorSceneManager.LoadSceneAsyncInPlayMode(
             $"Assets/GeneratedThemes/Scenes/{theme}.unity", new LoadSceneParameters(LoadSceneMode.Single));
         yield return null;
@@ -391,7 +420,6 @@ public class SessionLifecycleTests
 
         Assert.That(Read(board, "CellCount"), Is.EqualTo(72));
         Assert.That(Read(initializer, "GameController"), Is.Not.Null);
-        isolatedProfile.Dispose();
         yield return new ExitPlayMode();
     }
 
@@ -399,8 +427,8 @@ public class SessionLifecycleTests
     public IEnumerator ConfiguredThemeReplaysTheExactRequestAndReleasesItOnExit(
         [Values("Beach", "Forest", "Space")] string themeName)
     {
+        PrepareProfileRoot();
         yield return new EnterPlayMode();
-        using var isolatedProfile = new IsolatedProfile();
         var theme = Enum.Parse<MatchTheme>(themeName);
         MatchConfiguration request = theme == MatchTheme.Forest
             ? new MatchConfiguration(MatchDifficulty.Custom, theme, 6, 11, 9)
@@ -420,37 +448,7 @@ public class SessionLifecycleTests
         }
 
         yield return VerifyConfiguredTheme(request);
-        isolatedProfile.Dispose();
         yield return new ExitPlayMode();
-    }
-
-    private sealed class IsolatedProfile : IDisposable
-    {
-        private readonly string _directory = Path.Combine("Temp", "SessionLifecycleTests", Guid.NewGuid().ToString("N"));
-        private readonly GuestProfileSession _original = GuestProfileSession.Current;
-        private bool _disposed;
-
-        public IsolatedProfile()
-        {
-            SetCurrent(GuestProfileSession.Open(_directory));
-        }
-
-        public void Dispose()
-        {
-            if (_disposed)
-            {
-                return;
-            }
-
-            _disposed = true;
-            SetCurrent(_original);
-            Directory.Delete(_directory, recursive: true);
-        }
-
-        private static void SetCurrent(GuestProfileSession profile)
-        {
-            typeof(GuestProfileSession).GetProperty(nameof(GuestProfileSession.Current)).SetValue(null, profile);
-        }
     }
 
     // Create the closure after EnterPlayMode has reloaded the test domain.
@@ -654,6 +652,7 @@ public class SessionLifecycleTests
     [UnityTest]
     public IEnumerator ReinitializationAndShutdownReleaseAuthoredAndPooledCells()
     {
+        PrepareProfileRoot();
         yield return new EnterPlayMode();
         yield return EditorSceneManager.LoadSceneAsyncInPlayMode(
             "Assets/GeneratedThemes/Scenes/Forest.unity", new LoadSceneParameters(LoadSceneMode.Single));
@@ -767,6 +766,7 @@ public class SessionLifecycleTests
     [UnityTest]
     public IEnumerator ExplicitSeedRepeatsTheLayoutWithASeparateMatchId()
     {
+        PrepareProfileRoot();
         yield return new EnterPlayMode();
         yield return EditorSceneManager.LoadSceneAsyncInPlayMode(
             "Assets/GeneratedThemes/Scenes/Beach.unity", new LoadSceneParameters(LoadSceneMode.Single));

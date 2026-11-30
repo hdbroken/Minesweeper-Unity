@@ -21,6 +21,11 @@ namespace Minesweeper.Persistence
         private string _committedContent;
         private GuestSnapshot _uncommittedMatchStatistics;
 
+#if UNITY_EDITOR
+        /// <summary>Identifies a test root that survives the Editor's Play Mode domain reload.</summary>
+        public const string TestRootSessionKey = "Minesweeper.GuestProfile.TestRoot";
+#endif
+
         public static GuestProfileSession Current { get; private set; }
 
         public GuestSnapshot Snapshot { get; private set; }
@@ -40,7 +45,12 @@ namespace Minesweeper.Persistence
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         private static void Initialize()
         {
+#if UNITY_EDITOR
+            string testRoot = UnityEditor.SessionState.GetString(TestRootSessionKey, string.Empty);
+            Current = Open(string.IsNullOrEmpty(testRoot) ? Application.persistentDataPath : testRoot);
+#else
             Current = Open(Application.persistentDataPath);
+#endif
             if (!Current.CanSave)
             {
                 Debug.LogWarning($"Guest profile: {Current.Status}. Primary: {Current.PrimaryStatus}. "

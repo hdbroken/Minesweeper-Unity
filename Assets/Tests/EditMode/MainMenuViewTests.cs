@@ -12,11 +12,12 @@ using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
 using UnityEngine.UI;
 
-public class MainMenuViewTests
+public class MainMenuViewTests : ProfilePlayModeTests
 {
     [UnityTest]
     public IEnumerator AuthoredFrontEndNavigatesAndSubmitsOnlyValidRequests()
     {
+        PrepareProfileRoot();
         yield return new EnterPlayMode();
         yield return EditorSceneManager.LoadSceneAsyncInPlayMode(
             "Assets/Scenes/MainScene.unity", new LoadSceneParameters(LoadSceneMode.Single));
