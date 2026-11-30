@@ -51,9 +51,10 @@ namespace Minesweeper.Persistence
                 best = elapsed;
             }
 
-            return new MatchStatistics(Starts, Wins + (won ? 1 : 0), Losses + (outcome == MatchOutcome.Loss ? 1 : 0),
-                Abandonments + (outcome == MatchOutcome.Abandoned ? 1 : 0), ActivePlayTime + elapsed, streak,
-                Math.Max(streak, LongestWinStreak), best);
+            return new MatchStatistics(Starts, checked(Wins + (won ? 1 : 0)),
+                checked(Losses + (outcome == MatchOutcome.Loss ? 1 : 0)),
+                checked(Abandonments + (outcome == MatchOutcome.Abandoned ? 1 : 0)), ActivePlayTime + elapsed,
+                streak, Math.Max(streak, LongestWinStreak), best);
         }
     }
 

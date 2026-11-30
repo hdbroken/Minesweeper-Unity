@@ -115,7 +115,7 @@ namespace Minesweeper.Persistence
         }
 
         /// <summary>Compares the committed base under an exclusive writer handle before creating a stage.</summary>
-        public GuestProfileStatus Commit(GuestSnapshot snapshot, string expectedPrimary,
+        public GuestProfileStatus Commit(byte[] data, string expectedPrimary,
             out State state, out string committedContent)
         {
             state = null;
@@ -144,12 +144,6 @@ namespace Minesweeper.Persistence
                 if (state.MustPreserveBackup)
                 {
                     return GuestProfileStatus.PreservedHistory;
-                }
-
-                byte[] data = Serialize(snapshot);
-                if (data.Length > MaximumSnapshotBytes)
-                {
-                    return GuestProfileStatus.WriteFailed;
                 }
 
                 using (FileStream stream = new FileStream(_stagingPath, FileMode.CreateNew, FileAccess.Write, FileShare.None))
@@ -182,10 +176,6 @@ namespace Minesweeper.Persistence
             {
                 state = ReadState();
                 return GuestProfileStatus.StorageUnavailable;
-            }
-            catch (Exception exception) when (exception is JsonException || exception is EncoderFallbackException)
-            {
-                return GuestProfileStatus.WriteFailed;
             }
         }
 
@@ -236,6 +226,21 @@ namespace Minesweeper.Persistence
         private static void Archive(string path)
         {
             File.Move(path, path + ".preserved-" + Guid.NewGuid().ToString("N"));
+        }
+
+        /// <summary>Rejects malformed or oversized snapshots before creating a pending file.</summary>
+        public static bool TryEncode(GuestSnapshot snapshot, out byte[] data)
+        {
+            data = null;
+            try
+            {
+                data = Serialize(snapshot);
+                return data.Length <= MaximumSnapshotBytes;
+            }
+            catch (Exception exception) when (exception is JsonException || exception is EncoderFallbackException)
+            {
+                return false;
+            }
         }
 
         private static byte[] Serialize(GuestSnapshot snapshot)

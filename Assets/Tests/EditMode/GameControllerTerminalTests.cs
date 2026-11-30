@@ -5,9 +5,76 @@ using System.Linq;
 using System.Reflection;
 using Minesweeper.Persistence;
 using NUnit.Framework;
+using UnityEngine;
+using UnityEngine.TestTools;
 
 public class GameControllerTerminalTests
 {
+    [TestCase(true)]
+    [TestCase(false)]
+    public void StatisticsOverflowDoesNotInterruptTheRevealOrTerminalNotification(bool overflowOnStart)
+    {
+        string directory = Path.Combine("Temp", "TerminalOverflowTests", Guid.NewGuid().ToString("N"));
+        string primary = Path.Combine(directory, "guest.json");
+        try
+        {
+            GuestProfileSession profile = GuestProfileSession.Open(directory);
+            if (overflowOnStart)
+            {
+                File.WriteAllText(primary,
+                    $"{{\"schemaVersion\":1,\"guestId\":\"{profile.Snapshot.GuestId:D}\","
+                    + $"\"createdUtc\":\"{profile.Snapshot.CreatedUtc:O}\","
+                    + $"\"statistics\":{{\"completedMatches\":{long.MaxValue},\"wins\":0,\"losses\":{long.MaxValue}}},"
+                    + "\"activeMatchCheckpoint\":null}");
+                profile = GuestProfileSession.Open(directory);
+            }
+            else
+            {
+                Guid first = Guid.NewGuid();
+                profile.RecordMatchStart(first, MatchDifficulty.Easy);
+                profile.ResolveMatch(first, MatchOutcome.Win, TimeSpan.MaxValue);
+            }
+
+            var board = overflowOnStart ? new Board(1, 1, 0, seed: 3) : new Board(5, 1, 2, seed: 3);
+            var timer = new GameTimer();
+            Type controllerType = Type.GetType("GameController, Assembly-CSharp", throwOnError: true);
+            using var controller = (IDisposable)Activator.CreateInstance(controllerType, board, timer);
+            Type recorderType = Type.GetType("Minesweeper.Persistence.MatchStatisticsRecorder, Assembly-CSharp", true);
+            using var recorder = (IDisposable)Activator.CreateInstance(recorderType, profile, controller,
+                MatchDifficulty.Custom);
+            var click = (Action<int, int>)controllerType.GetMethod("HandleCellClick")
+                .CreateDelegate(typeof(Action<int, int>), controller);
+            var results = new List<string>();
+            EventInfo resultEvent = controllerType.GetEvent("OnGameStateChanged");
+            Delegate listener = (Delegate)typeof(GameControllerTerminalTests)
+                .GetMethod(nameof(CreateResultListener), BindingFlags.Static | BindingFlags.NonPublic)
+                .MakeGenericMethod(resultEvent.EventHandlerType.GetGenericArguments()[0])
+                .Invoke(null, new object[] { (Action<object>)(state => results.Add(state.ToString())) });
+            resultEvent.AddEventHandler(controller, listener);
+
+            if (!overflowOnStart)
+            {
+                click(0, 0);
+                timer.Update(2f);
+            }
+
+            string before = File.ReadAllText(primary);
+            LogAssert.Expect(LogType.Warning, "Rejected match statistics outside the supported limits.");
+            click(overflowOnStart ? 0 : 3, 0);
+            Assert.That(results, Is.EqualTo(new[] { "Won" }));
+            Assert.That(timer.IsRunning, Is.False);
+            Assert.That(File.ReadAllText(primary), Is.EqualTo(before));
+            if (!overflowOnStart)
+            {
+                LogAssert.Expect(LogType.Warning, "Rejected match statistics outside the supported limits.");
+            }
+        }
+        finally
+        {
+            Directory.Delete(directory, recursive: true);
+        }
+    }
+
     [TestCase(false, "Won")]
     [TestCase(true, "Lost")]
     public void TerminalFirstAcceptedRevealLeavesClockAtZero(bool hitMine, string expectedResult)

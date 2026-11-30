@@ -7,6 +7,7 @@ using UnityEngine.TestTools;
 
 public sealed class MatchStatisticsTests
 {
+    private const string InvalidStatisticsWarning = "Rejected match statistics outside the supported limits.";
     private string _directory;
     private GuestProfileSession _profile;
 
@@ -147,6 +148,116 @@ public sealed class MatchStatisticsTests
         GuestSnapshot snapshot = GuestProfileSession.Open(_directory).Snapshot;
         Assert.That((snapshot.Overall.Starts, snapshot.Wins, snapshot.Overall.Abandonments), Is.EqualTo((1L, 0L, 1L)));
         Assert.That(snapshot.Overall.ActivePlayTime, Is.EqualTo(TimeSpan.FromSeconds(5)));
+    }
+
+    [Test]
+    public void InvalidInputsPreserveTheLastCommitAndDoNotDisableLaterWrites()
+    {
+        string primary = Path.Combine(_directory, "guest.json");
+        string original = File.ReadAllText(primary);
+        GuestSnapshot malformed = GuestSnapshotRules.WithCheckpoint(_profile.Snapshot, "[invalid");
+        LogAssert.Expect(LogType.Warning, InvalidStatisticsWarning);
+        Assert.That(_profile.TrySave(malformed), Is.False);
+        Assert.That(_profile.CanSave, Is.True);
+        Assert.That(File.ReadAllText(primary), Is.EqualTo(original));
+        Assert.That(File.Exists(primary + ".pending"), Is.False);
+
+        Guid match = Guid.NewGuid();
+        LogAssert.Expect(LogType.Warning, InvalidStatisticsWarning);
+        _profile.RecordMatchStart(match, (MatchDifficulty)(-1));
+        Assert.That(File.ReadAllText(primary), Is.EqualTo(original));
+        _profile.RecordMatchStart(match, MatchDifficulty.Easy);
+        string started = File.ReadAllText(primary);
+        LogAssert.Expect(LogType.Warning, InvalidStatisticsWarning);
+        _profile.CheckpointMatch(match, TimeSpan.FromTicks(-1));
+        LogAssert.Expect(LogType.Warning, InvalidStatisticsWarning);
+        _profile.ResolveMatch(match, MatchOutcome.Win, TimeSpan.FromTicks(-1));
+        LogAssert.Expect(LogType.Warning, InvalidStatisticsWarning);
+        _profile.ResolveMatch(match, (MatchOutcome)99, TimeSpan.Zero);
+        Assert.That(File.ReadAllText(primary), Is.EqualTo(started));
+        Assert.That(_profile.MatchStatisticsSnapshot, Is.SameAs(_profile.Snapshot));
+        _profile.ResolveMatch(match, MatchOutcome.Win, TimeSpan.Zero);
+        Assert.That(GuestProfileSession.Open(_directory).Snapshot.Wins, Is.EqualTo(1));
+    }
+
+    [Test]
+    public void AccumulatedTimeAllowsTheExactBoundaryAndRejectsOneTickMore()
+    {
+        string primary = Path.Combine(_directory, "guest.json");
+        Guid first = Guid.NewGuid();
+        _profile.RecordMatchStart(first, MatchDifficulty.Easy);
+        _profile.ResolveMatch(first, MatchOutcome.Win, TimeSpan.FromTicks(long.MaxValue - 1));
+
+        Guid second = Guid.NewGuid();
+        _profile.RecordMatchStart(second, MatchDifficulty.Hard);
+        _profile.CheckpointMatch(second, TimeSpan.FromTicks(1));
+        string checkpoint = File.ReadAllText(primary);
+        LogAssert.Expect(LogType.Warning, InvalidStatisticsWarning);
+        _profile.CheckpointMatch(second, TimeSpan.FromTicks(2));
+        LogAssert.Expect(LogType.Warning, InvalidStatisticsWarning);
+        _profile.ResolveMatch(second, MatchOutcome.Win, TimeSpan.FromTicks(2));
+        Assert.That(File.ReadAllText(primary), Is.EqualTo(checkpoint));
+        Assert.That(_profile.MatchStatisticsSnapshot, Is.SameAs(_profile.Snapshot));
+
+        GuestProfileSession reopened = GuestProfileSession.Open(_directory);
+        Assert.That(reopened.Snapshot.Overall.ActivePlayTime, Is.EqualTo(TimeSpan.MaxValue));
+        Assert.That(reopened.Snapshot.Overall.Abandonments, Is.EqualTo(1));
+        Assert.That(reopened.Snapshot.ActiveMatchCheckpointJson, Is.Null);
+    }
+
+    [TestCase("-1")]
+    [TestCase("9223372036854775808")]
+    [TestCase("1")]
+    public void NonRepresentableOrUnattributedTimeIsRejectedAndPreserved(string ticks)
+    {
+        string primary = Path.Combine(_directory, "guest.json");
+        string original = File.ReadAllText(primary);
+        string field = "\"activePlayTicks\":0";
+        int index = original.IndexOf(field, StringComparison.Ordinal);
+        string corrupt = original.Remove(index, field.Length).Insert(index, $"\"activePlayTicks\":{ticks}");
+        File.WriteAllText(primary, corrupt);
+        GuestProfileSession reopened = GuestProfileSession.Open(_directory);
+        Assert.That(reopened.PrimaryStatus, Is.EqualTo(GuestFileStatus.Invalid));
+        Assert.That(reopened.TrySave(reopened.Snapshot), Is.False);
+        Assert.That(File.ReadAllText(primary), Is.EqualTo(corrupt));
+        Assert.That(File.Exists(primary + ".pending"), Is.False);
+    }
+
+    [Test]
+    public void AnOverflowingSavedCheckpointLeavesTheOriginalAndUsesTheBackup()
+    {
+        string primary = Path.Combine(_directory, "guest.json");
+        Guid first = Guid.NewGuid();
+        _profile.RecordMatchStart(first, MatchDifficulty.Easy);
+        _profile.ResolveMatch(first, MatchOutcome.Win, TimeSpan.MaxValue);
+        _profile.RecordMatchStart(Guid.NewGuid(), MatchDifficulty.Hard);
+        string original = File.ReadAllText(primary);
+        string corrupt = original.Replace("\"elapsedTicks\":0", "\"elapsedTicks\":1");
+        Assert.That(corrupt, Is.Not.EqualTo(original));
+        File.WriteAllText(primary, corrupt);
+        string backup = File.ReadAllText(primary + ".bak");
+
+        GuestProfileSession reopened = GuestProfileSession.Open(_directory);
+        Assert.That(reopened.PrimaryStatus, Is.EqualTo(GuestFileStatus.Invalid));
+        Assert.That(reopened.Status, Is.EqualTo(GuestProfileStatus.RecoveredBackup));
+        Assert.That(reopened.Snapshot.Overall.ActivePlayTime, Is.EqualTo(TimeSpan.MaxValue));
+        Assert.That(File.ReadAllText(primary), Is.EqualTo(corrupt));
+        Assert.That(File.ReadAllText(primary + ".bak"), Is.EqualTo(backup));
+    }
+
+    [Test]
+    public void TimerIgnoresInvalidFrameDeltasAndSaturatesOnOverflow()
+    {
+        GameTimer timer = new GameTimer();
+        timer.Start();
+        timer.Update(1f);
+        timer.Update(-1f);
+        timer.Update(float.NaN);
+        timer.Update(float.PositiveInfinity);
+        Assert.That(timer.Elapsed, Is.EqualTo(TimeSpan.FromSeconds(1)));
+        timer.Update(float.MaxValue);
+        timer.Update(1f);
+        Assert.That(timer.Elapsed, Is.EqualTo(TimeSpan.MaxValue));
     }
 
     [Test]

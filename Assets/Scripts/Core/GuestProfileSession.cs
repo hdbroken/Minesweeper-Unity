@@ -19,6 +19,7 @@ namespace Minesweeper.Persistence
     /// <summary>Owns the current guest and disables commits when disk state needs to be preserved.</summary>
     public sealed class GuestProfileSession
     {
+        private const string InvalidStatisticsWarning = "Rejected match statistics outside the supported limits.";
         private readonly GuestSnapshotStore _store;
         private readonly object _sync = new object();
         private string _committedContent;
@@ -144,9 +145,10 @@ namespace Minesweeper.Persistence
         /// <summary>Records the start and creates its checkpoint in the same snapshot.</summary>
         public void RecordMatchStart(Guid matchId, MatchDifficulty difficulty)
         {
-            if (matchId == Guid.Empty)
+            if (matchId == Guid.Empty || !MatchStatisticsJson.IsDifficultyDefined(difficulty))
             {
-                throw new ArgumentException("A match must have an identity.", nameof(matchId));
+                Debug.LogWarning(InvalidStatisticsWarning);
+                return;
             }
 
             ApplyMatchStatistics(snapshot =>
@@ -165,6 +167,12 @@ namespace Minesweeper.Persistence
         /// <summary>Persists elapsed play for the current match when progress has changed.</summary>
         public void CheckpointMatch(Guid matchId, TimeSpan elapsed)
         {
+            if (elapsed < TimeSpan.Zero)
+            {
+                Debug.LogWarning(InvalidStatisticsWarning);
+                return;
+            }
+
             ApplyMatchStatistics(snapshot =>
             {
                 RecordedMatch match = snapshot.ActiveMatch;
@@ -181,9 +189,10 @@ namespace Minesweeper.Persistence
         /// <summary>Resolves only the matching pending checkpoint and clears it in the same commit.</summary>
         public void ResolveMatch(Guid matchId, MatchOutcome outcome, TimeSpan elapsed)
         {
-            if (outcome < MatchOutcome.Win || outcome > MatchOutcome.Abandoned)
+            if (outcome < MatchOutcome.Win || outcome > MatchOutcome.Abandoned || elapsed < TimeSpan.Zero)
             {
-                throw new ArgumentOutOfRangeException(nameof(outcome));
+                Debug.LogWarning(InvalidStatisticsWarning);
+                return;
             }
 
             ApplyMatchStatistics(snapshot =>
@@ -208,14 +217,30 @@ namespace Minesweeper.Persistence
             lock (_sync)
             {
                 GuestSnapshot current = MatchStatisticsSnapshot;
-                GuestSnapshot next = update(current);
+                GuestSnapshot next;
+                try
+                {
+                    next = update(current);
+                }
+                catch (OverflowException)
+                {
+                    Debug.LogWarning(InvalidStatisticsWarning);
+                    return;
+                }
+
                 if (ReferenceEquals(current, next))
                 {
                     return;
                 }
 
+                if (!MatchStatisticsJson.IsValid(next))
+                {
+                    Debug.LogWarning(InvalidStatisticsWarning);
+                    return;
+                }
+
                 bool couldSave = CanSave;
-                if (!TrySave(next))
+                if (!Commit(next))
                 {
                     _uncommittedMatchStatistics = next;
                     if (couldSave)
@@ -237,25 +262,47 @@ namespace Minesweeper.Persistence
                     return false;
                 }
 
-                GuestProfileStatus outcome = _store.Commit(snapshot, _committedContent,
-                    out GuestSnapshotStore.State state, out string content);
-                if (state != null)
+                if (!MatchStatisticsJson.IsValid(snapshot))
                 {
-                    UpdateFileStatuses(state);
-                }
-
-                if (content == null)
-                {
-                    Status = outcome;
+                    Debug.LogWarning(InvalidStatisticsWarning);
                     return false;
                 }
 
-                _committedContent = content;
-                Snapshot = snapshot;
-                _hasPersistedSnapshot = true;
-                _uncommittedMatchStatistics = null;
-                return true;
+                return Commit(snapshot);
             }
+        }
+
+        private bool Commit(GuestSnapshot snapshot)
+        {
+            if (!CanSave)
+            {
+                return false;
+            }
+
+            if (!GuestSnapshotStore.TryEncode(snapshot, out byte[] data))
+            {
+                Debug.LogWarning(InvalidStatisticsWarning);
+                return false;
+            }
+
+            GuestProfileStatus outcome = _store.Commit(data, _committedContent,
+                out GuestSnapshotStore.State state, out string content);
+            if (state != null)
+            {
+                UpdateFileStatuses(state);
+            }
+
+            if (content == null)
+            {
+                Status = outcome;
+                return false;
+            }
+
+            _committedContent = content;
+            Snapshot = snapshot;
+            _hasPersistedSnapshot = true;
+            _uncommittedMatchStatistics = null;
+            return true;
         }
     }
 }

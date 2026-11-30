@@ -52,9 +52,16 @@ public class GameTimer
         {
             _skipResumeFrame = false;
         }
-        else
+        else if (deltaTime > 0f && !float.IsInfinity(deltaTime))
         {
-            _elapsed += TimeSpan.FromSeconds(deltaTime);
+            try
+            {
+                _elapsed += TimeSpan.FromSeconds(deltaTime);
+            }
+            catch (OverflowException)
+            {
+                _elapsed = TimeSpan.MaxValue;
+            }
         }
     }
 }
