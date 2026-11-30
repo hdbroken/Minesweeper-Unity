@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Linq.Expressions;
 using System.Reflection;
@@ -14,6 +15,143 @@ using UnityEngine.UI;
 
 public sealed class SceneFeedbackTests : ProfilePlayModeTests
 {
+    [UnityTest]
+    public IEnumerator AuthoredPulseUsesAcceptedActionsAndReleasesAnInterruptedResult()
+    {
+        PrepareProfileRoot();
+        yield return new EnterPlayMode();
+        yield return SceneManager.LoadSceneAsync(1);
+        yield return null;
+
+        MonoBehaviour owner = UnityEngine.Object.FindObjectsByType<MonoBehaviour>(FindObjectsSortMode.None)
+            .Single(item => item.GetType().Name == "SceneFeedback");
+        using var bindings = new SerializedObject(owner);
+        var visual = (MonoBehaviour)bindings.FindProperty("_visual").objectReferenceValue;
+        using var authored = new SerializedObject(visual);
+        var target = (Transform)authored.FindProperty("_target").objectReferenceValue;
+        Vector3 rest = target.localScale;
+        Assert.That(target.name, Is.EqualTo("Mascot"));
+        Assert.That(Pulse(visual), Is.Null);
+
+        var board = new Board(5, 1, 2, seed: 3);
+        using IDisposable controller = CreateController(board);
+        Bind(owner, controller);
+        Bind(owner, controller);
+        Assert.That(OwnerSubscriptionCount(controller, owner), Is.EqualTo(1));
+        SetMode(controller, CellInteractionMode.Flag);
+        Click(controller, 4);
+        object flag = Pulse(visual);
+        Assert.That(flag, Is.Not.Null);
+        SetMode(controller, CellInteractionMode.Question);
+        Click(controller, 4);
+        object question = Pulse(visual);
+        Assert.That(question, Is.Not.SameAs(flag));
+        Click(controller, 4);
+        object removal = Pulse(visual);
+        Assert.That(removal, Is.Not.SameAs(question));
+        SetMode(controller, CellInteractionMode.Reveal);
+        Click(controller, 0);
+        Assert.That(board.RevealedCellsCount, Is.GreaterThan(1));
+        object expansion = Pulse(visual);
+        Assert.That(expansion, Is.Not.SameAs(removal));
+        Click(controller, 0);
+        Assert.That(Pulse(visual), Is.SameAs(expansion));
+        Click(controller, FindMine(board));
+        Assert.That(State(controller), Is.EqualTo("Lost"));
+        Assert.That(Pulse(visual), Is.Not.SameAs(expansion));
+        SeekPulseAccent(visual, authored.FindProperty("_duration").floatValue);
+        Assert.That(target.localScale.x, Is.LessThan(rest.x));
+        CapturePulse("defeat");
+
+        Bind(owner, null);
+        Assert.That(OwnerSubscriptionCount(controller, owner), Is.Zero);
+        Assert.That(Pulse(visual), Is.Null);
+        Assert.That(target.localScale, Is.EqualTo(rest));
+        var sfx = (AudioSource)bindings.FindProperty("_effects").objectReferenceValue;
+        Assert.That(sfx.isPlaying, Is.False);
+
+        var winningBoard = new Board(4, 1, 1, seed: 3);
+        using IDisposable winning = CreateController(winningBoard);
+        Bind(owner, winning);
+        Click(winning, 0);
+        for (int column = 0; column < 4; column++)
+        {
+            if (!winningBoard.GetCell(column, 0).IsMine)
+            {
+                Click(winning, column);
+            }
+        }
+        Assert.That(State(winning), Is.EqualTo("Won"));
+        SeekPulseAccent(visual, authored.FindProperty("_duration").floatValue);
+        Assert.That(target.localScale.x, Is.GreaterThan(rest.x));
+        CapturePulse("victory");
+        visual.enabled = false;
+        Assert.That(target.localScale, Is.EqualTo(rest));
+        Assert.That(Pulse(visual), Is.Null);
+
+        var optionalBoard = new Board(4, 1, 1, seed: 3);
+        using IDisposable optional = CreateController(optionalBoard);
+        Bind(owner, null);
+        bindings.FindProperty("_effects").objectReferenceValue = null;
+        authored.FindProperty("_target").objectReferenceValue = null;
+        authored.ApplyModifiedPropertiesWithoutUndo();
+        bindings.ApplyModifiedPropertiesWithoutUndo();
+        visual.enabled = true;
+        Bind(owner, optional);
+        Click(optional, 0);
+        Assert.That(optionalBoard.RevealedCellsCount, Is.GreaterThan(0));
+        Assert.That(Pulse(visual), Is.Null);
+        Bind(owner, null);
+    }
+
+    private static IDisposable CreateController(Board board)
+    {
+        Type type = Type.GetType("GameController, Assembly-CSharp", throwOnError: true);
+        return (IDisposable)Activator.CreateInstance(type, board, new GameTimer());
+    }
+
+    private static void Bind(MonoBehaviour owner, IDisposable controller) =>
+        owner.GetType().GetMethod("BindMatch").Invoke(owner, new object[] { controller });
+
+    private static void SetMode(IDisposable controller, CellInteractionMode mode) =>
+        controller.GetType().GetMethod("SetInteractionMode").Invoke(controller, new object[] { mode });
+
+    private static void Click(IDisposable controller, int column) =>
+        controller.GetType().GetMethod("HandleCellClick").Invoke(controller, new object[] { column, 0 });
+
+    private static string State(IDisposable controller) =>
+        controller.GetType().GetProperty("State").GetValue(controller).ToString();
+
+    private static int FindMine(Board board) =>
+        Enumerable.Range(0, 5).First(column => board.GetCell(column, 0).IsMine);
+
+    private static int OwnerSubscriptionCount(IDisposable controller, MonoBehaviour owner)
+    {
+        var field = controller.GetType().GetField("CellActionAccepted", BindingFlags.Instance | BindingFlags.NonPublic);
+        var subscriptions = (Delegate)field.GetValue(controller);
+        return subscriptions?.GetInvocationList().Count(listener => ReferenceEquals(listener.Target, owner)) ?? 0;
+    }
+
+    private static object Pulse(MonoBehaviour visual) =>
+        visual.GetType().GetField("_pulse", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(visual);
+
+    private static void SeekPulseAccent(MonoBehaviour visual, float duration)
+    {
+        object pulse = Pulse(visual);
+        Assert.That(pulse, Is.Not.Null);
+        Type extensions = pulse.GetType().Assembly.GetType("DG.Tweening.TweenExtensions", throwOnError: true);
+        extensions.GetMethod("Goto").Invoke(null, new object[] { pulse, duration * 0.4f, false });
+    }
+
+    private static void CapturePulse(string name)
+    {
+        string output = Environment.GetEnvironmentVariable("MINESWEEPER_FEEDBACK_CAPTURE");
+        if (!string.IsNullOrEmpty(output))
+        {
+            RenderScene(Path.Combine(output, name + ".png"), 390, 844);
+        }
+    }
+
     [Test]
     public void ReportsExactlyOneAcceptedCellActionIncludingExpansion()
     {
@@ -66,6 +204,8 @@ public sealed class SceneFeedbackTests : ProfilePlayModeTests
             var serialized = new SerializedObject(feedback);
             var music = (AudioSource)serialized.FindProperty("_music").objectReferenceValue;
             var effects = (AudioSource)serialized.FindProperty("_effects").objectReferenceValue;
+            var visual = (MonoBehaviour)serialized.FindProperty("_visual").objectReferenceValue;
+            Assert.That(visual == null, Is.EqualTo(buildIndex == 0));
             Assert.That(music, Is.Not.SameAs(effects));
             Assert.That(music.clip, Is.Not.Null);
             Assert.That(music.loop && music.mute && !music.playOnAwake, Is.True);

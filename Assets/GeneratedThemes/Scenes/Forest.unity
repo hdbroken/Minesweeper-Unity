@@ -553,6 +553,7 @@ GameObject:
   - component: {fileID: 1385188639}
   - component: {fileID: 1385188638}
   - component: {fileID: 1385188637}
+  - component: {fileID: 1385188641}
   m_Layer: 0
   m_Name: Scene Feedback
   m_TagString: Untagged
@@ -775,6 +776,7 @@ MonoBehaviour:
   _button: {fileID: 8300000, guid: 9fa5d8c571f9c5a449558c8ae7d7ed8a, type: 3}
   _victory: {fileID: 8300000, guid: 43d5995a05f50794588cc719b77f5220, type: 3}
   _defeat: {fileID: 8300000, guid: 47d1856f9c71d864c91de755d4c1b399, type: 3}
+  _visual: {fileID: 1385188641}
 --- !u!4 &1385188640
 Transform:
   m_ObjectHideFlags: 0
@@ -1301,3 +1303,25 @@ SceneRoots:
   - {fileID: 1959172964}
   - {fileID: 1569479476}
   - {fileID: 1385188640}
+--- !u!114 &1385188641
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1385188636}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 828fdc6ff6e35c248932d997b00744a5, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::MatchVisualFeedback
+  _target: {fileID: 1959172968}
+  _actionAmplitude: 0.035
+  _victoryAmplitude: 0.1
+  _defeatAmplitude: 0.07
+  _duration: 0.22
+--- !u!224 &1959172968 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 1244213675710486468, guid: 9d3b5eb440ca89d45b39d2bba5bfb65d, type: 3}
+  m_PrefabInstance: {fileID: 1959172964}
+  m_PrefabAsset: {fileID: 0}

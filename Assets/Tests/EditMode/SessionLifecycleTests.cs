@@ -219,6 +219,8 @@ public class SessionLifecycleTests : ProfilePlayModeTests
         Assert.That(((Cell)Call(controller, "GetCell", 0, 0)).MarkState, Is.EqualTo(CellMarkState.Question));
         Assert.That(Read(controller, "IsTimerRunning"), Is.False);
         Assert.That(Call(controller, "GetTime"), Is.EqualTo(TimeSpan.Zero));
+        AssertVisualFeedbackIdle();
+        Assert.That(SerializedReference<AudioSource>(FindComponent("SceneFeedback"), "_effects").isPlaying, Is.False);
         Call(controller, "SetInteractionMode", CellInteractionMode.Reveal);
         Call(controller, "HandleCellClick", 0, 0);
         Assert.That(profile.Snapshot.Overall.Starts, Is.Zero);
@@ -632,6 +634,7 @@ public class SessionLifecycleTests : ProfilePlayModeTests
             Assert.That(Read(session, "IsTimerRunning"), Is.False);
             AssertFreshMatch(session, Read(initializer, "GameController"));
             Assert.That(hamburger.gameObject.activeSelf, Is.False);
+            AssertVisualFeedbackIdle();
         }
 
         Assert.That(Read(board, "CellCount"), Is.EqualTo(72));
@@ -856,6 +859,14 @@ public class SessionLifecycleTests : ProfilePlayModeTests
     {
         FieldInfo eventField = component.GetType().GetField(eventName, BindingFlags.Instance | BindingFlags.NonPublic);
         return ((Delegate)eventField.GetValue(component))?.GetInvocationList().Length ?? 0;
+    }
+
+    private static void AssertVisualFeedbackIdle()
+    {
+        var visual = SerializedReference<MonoBehaviour>(FindComponent("SceneFeedback"), "_visual");
+        Assert.That(visual, Is.Not.Null);
+        var pulse = visual.GetType().GetField("_pulse", BindingFlags.Instance | BindingFlags.NonPublic);
+        Assert.That(pulse.GetValue(visual), Is.Null);
     }
 
     private static void InvokeButton(MonoBehaviour menu, string field)

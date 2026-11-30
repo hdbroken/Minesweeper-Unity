@@ -207,7 +207,6 @@ namespace GeneratedThemes
 
         public override void Render(Cell cell)
         {
-            bool animateReveal = _hasState && !_wasRevealed && cell.IsRevealed;
             bool animateMark = _hasState && _lastMark != cell.MarkState && cell.MarkState != CellMarkState.Empty;
             StopTweens();
             ClearForeground();
@@ -253,41 +252,15 @@ namespace GeneratedThemes
                 _depth.SetRevealed(revealed);
             }
 
-            if (Application.isPlaying)
+            if (Application.isPlaying && animateMark && _symbol.enabled)
             {
-                Animate(animateReveal, animateMark);
+                _symbol.transform.DOScale(_symbolScale, 0.22f).From(_symbolScale * 0.55f)
+                    .SetEase(Ease.OutBack).SetLink(gameObject, LinkBehaviour.KillOnDisable);
             }
 
             _hasState = true;
             _wasRevealed = revealed;
             _lastMark = cell.MarkState;
-        }
-
-        private void Animate(bool reveal, bool mark)
-        {
-            if (reveal)
-            {
-                // Keep the floor flush while the lighting settles into the recess.
-                if (_surface.enabled)
-                {
-                    Color settled = _surface.color;
-                    _surface.color = new Color(settled.r * 0.86f, settled.g * 0.86f, settled.b * 0.86f, settled.a);
-                    DOTween.To(() => _surface.color, value => _surface.color = value, settled, 0.18f)
-                        .SetTarget(_surface.transform).SetEase(Ease.OutCubic).SetLink(gameObject, LinkBehaviour.KillOnDisable);
-                }
-
-                if (_number.text.Length > 0)
-                {
-                    _number.transform.DOScale(_numberScale, 0.2f).From(_numberScale * 0.7f)
-                        .SetEase(Ease.OutBack).SetLink(gameObject, LinkBehaviour.KillOnDisable);
-                }
-            }
-
-            if (mark && _symbol.enabled)
-            {
-                _symbol.transform.DOScale(_symbolScale, 0.22f).From(_symbolScale * 0.55f)
-                    .SetEase(Ease.OutBack).SetLink(gameObject, LinkBehaviour.KillOnDisable);
-            }
         }
 
         private void ShowSymbol(Sprite sprite)
@@ -303,9 +276,7 @@ namespace GeneratedThemes
                 return;
             }
 
-            _surface.transform.DOKill();
             _symbol.transform.DOKill();
-            _number.transform.DOKill();
             _symbol.transform.localScale = _symbolScale;
             _number.transform.localScale = _numberScale;
         }

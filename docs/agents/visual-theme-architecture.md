@@ -76,11 +76,21 @@ Cada prefab temático Cell enlaza su asset CellStyle. Los tres assets de `Assets
 | Revelada numerada | El número TMP distingue la cantidad además del color de su paleta. |
 | Bandera | Sprite de bandera; la decoración queda oculta. |
 | Duda | Los tres estilos actuales muestran el carácter TMP `?`. Existe un campo para un sprite alternativo. |
-| Mina revelada y derrota | La mina revelada muestra el sprite del tema. Al pisar una mina se conserva ese mismo estado visual y el HUD muestra el resultado. |
-| Otras minas y bandera incorrecta | El modelo actual no revela todas las minas al perder ni expone un estado para resaltar una bandera incorrecta. |
+| Mina revelada y derrota | El cierre revela el tablero completo. Todas las minas muestran el sprite del tema, incluida la que causó la derrota. El HUD informa el resultado. |
+| Bandera incorrecta | El modelo conserva la marca en la celda, pero la presentación da prioridad al estado revelado. No hay un estado de bandera incorrecta con un símbolo propio. |
 
 La limpieza de la vista desvincula el modelo y el callback, cancela los tweens, vuelve a las escalas y colores base, limpia el símbolo y el número, quita la decoración transitoria y reinicia la máscara del receso. La siguiente vinculación aplica las coordenadas, el estilo y el modelo nuevos. El pool llama a la misma limpieza al devolver una celda. BoardView retira su suscripción al controlador cuando termina la partida. Los renderers usan materiales compartidos y el receso conserva MaterialPropertyBlock. El cambio de estilo y la limpieza se ejecutan al vincular o liberar una vista.
 
 Unity 6000.3.5f2 guardó y volvió a importar los tres prefabs. La comparación verificó 15 campos migrados por tema y todos los fileIDs de componentes. La primera regresión aprobó 38 de 41 casos. Los tres fallos de la prueba nueva provenían de un contador de prueba que quedó sin referencia al recargar el dominio. Corregido el fixture, la repetición dirigida aprobó 3 de 3. Verificó los estados y la mina de derrota real, la acción posterior al reciclaje, la sustitución provisional de un sprite con una copia del estilo, los materiales compartidos, el reinicio del receso y el encuadre en 7 × 6 y 9 × 9. Las 38 pruebas existentes aprobaron en la corrida inicial, incluidas 29 de reglas y nueve de ciclo de partida.
 
 Las capturas de `Logs/MIN-38` muestran los estados en Beach, Forest y Space a 390 × 844. Bandera, duda y números se reconocen por su forma. La mina conserva el sprite del proyecto, con un icono pequeño sobre un recuadro claro en los tres temas. Se usaron directorios de prueba separados para perfil y preferencias y la huella del directorio real quedó idéntica.
+
+## Feedback de acción y resultado · MIN-39
+
+SceneFeedback conserva el audio temático y recibe una sola notificación una vez completada la acción de celda. Beach, Forest y Space enlazan por escena un MatchVisualFeedback al objeto Mascot de su HUD. El Inspector permite ajustar amplitud y duración o dejar la referencia sin asignar. La victoria amplía la mascota, la derrota la contrae y el resto usa un pulso corto. Si una acción termina la partida, el resultado tiene prioridad dentro de la misma secuencia visual. La escena de menú conserva sus recursos de audio.
+
+La expansión muestra de inmediato el estado de las celdas y emite un único pulso de la escena. Se conserva el pop local al colocar una marca con sprite. Cada pulso cancela el anterior y parte de la escala de reposo. Al desmontar una partida, perder la escena activa, suspender o deshabilitar el dueño de feedback se cancela la secuencia y se devuelve la escala inicial. Continue hidrata el estado antes de conectar la presentación y mantiene silenciosas las acciones históricas. Los clips y canales faltantes se omiten. La acción de Chording queda disponible para una evolución independiente del feedback.
+
+El cableado nuevo se limita a los tres dueños de feedback. Los menús y HUD mantienen sus prefabs y navegación; los recursos de la escena siguen en sus objetos guardados.
+
+Unity 6000.3.5f2 guardó e importó la composición. La regresión registró 21 de 22 casos, con un fallo del muestreo de la escala de victoria por tiempo de cuadro. La repetición de SceneFeedbackTests fijó el punto de muestreo dentro de la secuencia y aprobó 3 de 3. Se revisaron los renders de victoria y derrota a 390 × 844 y se comprobó la limpieza del pulso interrumpido, la suscripción única, los recursos ausentes y el silencio de Continue. Aprobaron los recorridos de Main Menu, New Game, Continue, Statistics, Settings, Account, Credits, HUD y resultado, incluidas las rutas de error cubiertas por sus pruebas. La huella del directorio real quedó idéntica. Evidencia local en `Logs/MIN-39`.

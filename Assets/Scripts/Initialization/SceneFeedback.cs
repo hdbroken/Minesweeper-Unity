@@ -2,7 +2,7 @@ using Minesweeper.Persistence;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-/// <summary>Owns the two authored audio channels and optional device feedback for one scene.</summary>
+/// <summary>Routes accepted action feedback to the optional authored resources of the active scene.</summary>
 public sealed class SceneFeedback : MonoBehaviour
 {
     [SerializeField] private AudioSource _music;
@@ -14,6 +14,7 @@ public sealed class SceneFeedback : MonoBehaviour
     [SerializeField] private AudioClip _button;
     [SerializeField] private AudioClip _victory;
     [SerializeField] private AudioClip _defeat;
+    [SerializeField] private MatchVisualFeedback _visual;
 
     private GameController _match;
     private bool _suspended;
@@ -39,16 +40,26 @@ public sealed class SceneFeedback : MonoBehaviour
         Preferences.Changed -= Apply;
         SceneManager.activeSceneChanged -= HandleActiveSceneChanged;
         BindMatch(null);
-        _music.Stop();
-        _effects.Stop();
+        if (_music)
+        {
+            _music.Stop();
+        }
+
+        StopActionFeedback();
         _musicStarted = false;
     }
 
     public void BindMatch(GameController match)
     {
+        if (ReferenceEquals(_match, match))
+        {
+            return;
+        }
+
         if (_match != null)
         {
             _match.CellActionAccepted -= HandleCellAction;
+            StopActionFeedback();
         }
 
         _match = match;
@@ -62,13 +73,20 @@ public sealed class SceneFeedback : MonoBehaviour
 
     private void Apply(PlayerPreferences settings)
     {
-        _music.volume = settings.MusicVolume;
-        _music.mute = !settings.MusicEnabled;
-        _effects.volume = settings.SfxVolume;
-        _effects.mute = !settings.SfxEnabled;
-        if (!settings.SfxEnabled)
+        if (_music)
         {
-            _effects.Stop();
+            _music.volume = settings.MusicVolume;
+            _music.mute = !settings.MusicEnabled;
+        }
+
+        if (_effects)
+        {
+            _effects.volume = settings.SfxVolume;
+            _effects.mute = !settings.SfxEnabled;
+            if (!settings.SfxEnabled)
+            {
+                _effects.Stop();
+            }
         }
     }
 
@@ -84,8 +102,14 @@ public sealed class SceneFeedback : MonoBehaviour
             AcceptedCellAction.Reveal => _reveal,
             AcceptedCellAction.Flag => _flag,
             AcceptedCellAction.Question => _question,
-            _ => _clearMark
+            AcceptedCellAction.ClearMark => _clearMark,
+            _ => null
         });
+        if (_visual)
+        {
+            _visual.Play(_match.State);
+        }
+
         if (_match.State == GameState.Won)
         {
             PlayEffect(_victory);
@@ -108,7 +132,7 @@ public sealed class SceneFeedback : MonoBehaviour
 
     private void PlayEffect(AudioClip clip)
     {
-        if (clip && CanPlay() && Preferences.Current.SfxEnabled)
+        if (_effects && clip && CanPlay() && Preferences.Current.SfxEnabled)
         {
             _effects.PlayOneShot(clip);
         }
@@ -131,12 +155,16 @@ public sealed class SceneFeedback : MonoBehaviour
     {
         if (!CanPlay())
         {
-            _music.Pause();
-            _effects.Stop();
+            if (_music)
+            {
+                _music.Pause();
+            }
+
+            StopActionFeedback();
             return;
         }
 
-        if (!_music.clip)
+        if (!_music || !_music.clip)
         {
             return;
         }
@@ -149,6 +177,19 @@ public sealed class SceneFeedback : MonoBehaviour
         {
             _music.Play();
             _musicStarted = true;
+        }
+    }
+
+    private void StopActionFeedback()
+    {
+        if (_visual)
+        {
+            _visual.Cancel();
+        }
+
+        if (_effects)
+        {
+            _effects.Stop();
         }
     }
 }
