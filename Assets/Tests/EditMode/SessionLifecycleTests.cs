@@ -74,6 +74,11 @@ public class SessionLifecycleTests : ProfilePlayModeTests
         Assert.That(profile.Snapshot.GetStatistics(MatchDifficulty.Easy).Abandonments, Is.EqualTo(2));
         Assert.That(profile.Snapshot.ActiveMatchCheckpointJson, Is.Null);
         Assert.That(GuestProfileSession.Open(ProfileRoot).Snapshot.Overall.Abandonments, Is.EqualTo(2));
+        MonoBehaviour menu = FindComponent("MainMenuView");
+        ClickButton(menu, "_statisticsButton");
+        var statistics = SerializedReference<MonoBehaviour>(menu, "_statisticsPage");
+        Assert.That(SerializedReference<TMP_Text>(statistics, "_profileStatus").text, Is.EqualTo("Profile saved."));
+        Assert.That(SerializedReference<TMP_Text>(statistics, "_overall._abandonments").text, Is.EqualTo("2"));
         yield return new ExitPlayMode();
     }
 

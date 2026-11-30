@@ -1,5 +1,6 @@
 using System;
 using System.Globalization;
+using Minesweeper.Persistence;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -38,11 +39,14 @@ public class MainMenuView : MonoBehaviour
     private Button _selectedTheme;
     private Rect _lastSafeArea;
     private Vector2Int _lastScreenSize;
+    private ProfileStatisticsCoordinator _profileStatistics;
 
     public event Action<MatchConfiguration> MatchRequested;
 
     private void Awake()
     {
+        _profileStatistics = new ProfileStatisticsCoordinator(GuestProfileSession.Current);
+        _statisticsPage.RecoveryRequested += RecoverProfile;
         _statisticsButton.onClick.AddListener(() => ShowPage(_statisticsPage.gameObject));
         _playButton.onClick.AddListener(() => ShowPage(_setupPage));
         _settingsButton.onClick.AddListener(() => ShowPage(_settingsPage));
@@ -124,7 +128,19 @@ public class MainMenuView : MonoBehaviour
         _setupPage.SetActive(page == _setupPage);
         _settingsPage.SetActive(page == _settingsPage);
         _creditsPage.SetActive(page == _creditsPage);
-        _statisticsPage.gameObject.SetActive(page == _statisticsPage.gameObject);
+        bool showStatistics = page == _statisticsPage.gameObject;
+        if (showStatistics)
+        {
+            _statisticsPage.Display(_profileStatistics.GetPresentation(), resetTotals: true);
+        }
+
+        _statisticsPage.gameObject.SetActive(showStatistics);
+    }
+
+    private void RecoverProfile()
+    {
+        _profileStatistics.RequestRecovery();
+        _statisticsPage.Display(_profileStatistics.GetPresentation());
     }
 
     private void SelectDifficulty(MatchDifficulty difficulty, Button button)

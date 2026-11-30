@@ -34,6 +34,8 @@ namespace Minesweeper.Persistence
         public static GuestProfileSession Current { get; private set; }
 
         public GuestSnapshot Snapshot { get; private set; }
+        public bool HasConfirmedSnapshot => _hasPersistedSnapshot;
+        public bool HasTemporaryProgress => _uncommittedMatchStatistics != null;
         /// <summary>Gets the live statistics, including in-memory changes during read-only recovery.</summary>
         public GuestSnapshot MatchStatisticsSnapshot => _uncommittedMatchStatistics ?? Snapshot;
         public GuestProfileStatus Status { get; private set; }
@@ -113,7 +115,7 @@ namespace Minesweeper.Persistence
                     }
 
                     Status = GuestProfileStatus.Created;
-                    return TrySave(Snapshot);
+                    return TrySave(MatchStatisticsSnapshot);
                 }
 
                 return CanSave;

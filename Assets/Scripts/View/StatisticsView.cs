@@ -3,6 +3,7 @@ using System.Globalization;
 using Minesweeper.Persistence;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 /// <summary>Displays the current read-only match statistics whenever the screen opens.</summary>
 public sealed class StatisticsView : MonoBehaviour
@@ -47,15 +48,65 @@ public sealed class StatisticsView : MonoBehaviour
     [SerializeField] private StatisticsColumn _medium;
     [SerializeField] private StatisticsColumn _hard;
     [SerializeField] private StatisticsColumn _custom;
+    [SerializeField] private TMP_Text _profileStatus;
+    [SerializeField] private Button _totalsButton;
+    [SerializeField] private TMP_Text _totalsButtonLabel;
+    [SerializeField] private Button _recoveryButton;
+    [SerializeField] private TMP_Text _recoveryButtonLabel;
 
-    private void OnEnable()
+    private ProfileStatisticsPresentation _presentation;
+    private bool _showConfirmed;
+
+    public event Action RecoveryRequested;
+
+    private void Awake()
     {
-        GuestSnapshot snapshot = GuestProfileSession.Current.MatchStatisticsSnapshot;
-        _overall.Display(snapshot.Overall);
-        _easy.Display(snapshot.GetStatistics(MatchDifficulty.Easy));
-        _medium.Display(snapshot.GetStatistics(MatchDifficulty.Medium));
-        _hard.Display(snapshot.GetStatistics(MatchDifficulty.Hard));
-        _custom.Display(snapshot.GetStatistics(MatchDifficulty.Custom));
+        _totalsButton.onClick.AddListener(ToggleTotals);
+        _recoveryButton.onClick.AddListener(() => RecoveryRequested?.Invoke());
+    }
+
+    internal void Display(ProfileStatisticsPresentation presentation, bool resetTotals = false)
+    {
+        _presentation = presentation;
+        if (resetTotals)
+        {
+            _showConfirmed = false;
+        }
+
+        Refresh();
+    }
+
+    private void ToggleTotals()
+    {
+        _showConfirmed = !_showConfirmed;
+        Refresh();
+    }
+
+    private void Refresh()
+    {
+        bool canCompare = _presentation.Confirmed != null && _presentation.HasTemporaryProgress;
+        _showConfirmed &= canCompare;
+        _totalsButton.gameObject.SetActive(canCompare);
+        if (canCompare)
+        {
+            _totalsButtonLabel.text = _showConfirmed
+                ? "View current totals" : $"View {_presentation.ConfirmedSource} totals";
+        }
+
+        bool canRecover = _presentation.RecoveryAction != null;
+        _recoveryButton.gameObject.SetActive(canRecover);
+        _recoveryButtonLabel.text = _presentation.RecoveryAction ?? string.Empty;
+        string detail = _showConfirmed
+            ? $"Showing {_presentation.ConfirmedSource} totals."
+            : _presentation.HasTemporaryProgress ? "Current totals include memory-only progress." : string.Empty;
+        _profileStatus.text = detail.Length == 0 ? _presentation.Status : $"{_presentation.Status}\n{detail}";
+
+        GuestSnapshot snapshot = _showConfirmed ? _presentation.Confirmed : _presentation.Current;
+        _overall.Display(snapshot?.Overall ?? default);
+        _easy.Display(snapshot?.GetStatistics(MatchDifficulty.Easy) ?? default);
+        _medium.Display(snapshot?.GetStatistics(MatchDifficulty.Medium) ?? default);
+        _hard.Display(snapshot?.GetStatistics(MatchDifficulty.Hard) ?? default);
+        _custom.Display(snapshot?.GetStatistics(MatchDifficulty.Custom) ?? default);
     }
 
     private static string FormatDuration(TimeSpan duration, bool showTenths = false)
