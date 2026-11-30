@@ -45,6 +45,7 @@ public class GameController : IDisposable
     /// <summary>Fires after a cell action, its expansion, and any result have been processed.</summary>
     public event Action BoardMutationCompleted;
     public GameState State => _gameState;
+    public bool HasAcceptedReveal => _hasAcceptedReveal;
 
     // Properties exposed to view/controllers
     public bool IsMarkMode => _interactionMode == CellInteractionMode.Flag;
@@ -93,7 +94,9 @@ public class GameController : IDisposable
     }
 
     /// <summary>Enables a restored match after views, statistics and input have been connected.</summary>
-    public void ActivateRestoredMatch()
+    public void ActivateRestoredMatch() => ActivateRestoredMatchCore(skipCurrentFrame: false);
+
+    internal void ActivateRestoredMatchCore(bool skipCurrentFrame)
     {
         if (_isDisposed || !_awaitingRestoreActivation)
         {
@@ -103,7 +106,7 @@ public class GameController : IDisposable
         _awaitingRestoreActivation = false;
         if (_hasAcceptedReveal)
         {
-            _timer.Resume();
+            _timer.Resume(skipCurrentFrame);
         }
     }
 

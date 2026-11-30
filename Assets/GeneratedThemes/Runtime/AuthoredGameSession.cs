@@ -16,6 +16,7 @@ namespace GeneratedThemes
 
         private MatchStatisticsRecorder _statistics;
         private bool _isSuspended;
+        private SavedMatchState _restoreRequest;
 
         public MatchConfiguration ActiveRequest { get; private set; }
 
@@ -32,6 +33,18 @@ namespace GeneratedThemes
             ActiveRequest = request ?? throw new ArgumentNullException(nameof(request));
         }
 
+        /// <summary>Supplies the original match before Unity starts the themed scene.</summary>
+        public void ConfigureResume(SavedMatchState snapshot)
+        {
+            if (snapshot == null)
+            {
+                throw new ArgumentNullException(nameof(snapshot));
+            }
+
+            ConfigureMatch(snapshot.Configuration);
+            _restoreRequest = snapshot;
+        }
+
         private void OnEnable()
         {
             _hud.OnRestartRequested += RestartGame;
@@ -39,9 +52,28 @@ namespace GeneratedThemes
             _hud.OnSettingsRequested += CloseMenu;
         }
 
-        private void Start() => RestartGame();
+        private void Start()
+        {
+            SavedMatchState snapshot = _restoreRequest;
+            _restoreRequest = null;
+            BeginMatch(snapshot);
+        }
+
+        private void Update()
+        {
+            if (!_isSuspended)
+            {
+                _statistics?.Tick();
+            }
+        }
 
         public void RestartGame()
+        {
+            _statistics?.Discard();
+            BeginMatch(null);
+        }
+
+        private void BeginMatch(SavedMatchState snapshot)
         {
             DisconnectMatch();
             if (ActiveRequest != null)
@@ -49,19 +81,34 @@ namespace GeneratedThemes
                 _initializer.ConfigureBoard(ActiveRequest.Columns, ActiveRequest.Rows, ActiveRequest.MineCount);
             }
 
-            _initializer.InitializeGame(_board, _hud);
+            if (snapshot == null)
+            {
+                _initializer.InitializeGame(_board, _hud);
+            }
+            else
+            {
+                _initializer.RestoreGame(_board, _hud, snapshot);
+            }
             GameController controller = _initializer.GameController;
             controller.SetSuspended(_isSuspended);
-            if (GuestProfileSession.Current != null)
+            GuestProfileSession profile = GuestProfileSession.Current;
+            if (profile != null)
             {
-                // Directly opened theme scenes use their authored, non-preset board.
-                _statistics = new MatchStatisticsRecorder(GuestProfileSession.Current, controller,
-                    ActiveRequest?.Difficulty ?? MatchDifficulty.Custom);
+                if (ActiveRequest != null)
+                {
+                    _statistics = new MatchStatisticsRecorder(profile, controller, ActiveRequest, snapshot);
+                }
+                else if (profile.PendingMatch == null)
+                {
+                    // Direct editor preview scenes retain their authored, non-preset board.
+                    _statistics = new MatchStatisticsRecorder(profile, controller, MatchDifficulty.Custom);
+                }
             }
 
             controller.OnGameStateChanged += HandleResult;
             _status.text = string.Empty;
             CloseMenu();
+            controller.ActivateRestoredMatchCore(skipCurrentFrame: true);
         }
 
         /// <summary>Releases the match before notifying the owner of scene navigation.</summary>

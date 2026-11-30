@@ -30,8 +30,9 @@ public class GameTimer
     }
 
     /// <summary>Starts accumulation from the current elapsed time.</summary>
-    public void Resume()
+    public void Resume(bool skipCurrentFrame = false)
     {
+        _skipResumeFrame |= skipCurrentFrame;
         _isRunning = true;
     }
 

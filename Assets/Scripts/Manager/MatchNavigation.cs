@@ -8,12 +8,14 @@ internal static class MatchNavigation
 {
     private const string MenuScene = "Assets/Scenes/MainScene.unity";
     private static MatchConfiguration _pendingRequest;
+    private static SavedMatchState _resumeRequest;
     private static bool _isLoading;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     private static void Initialize()
     {
         _pendingRequest = null;
+        _resumeRequest = null;
         _isLoading = false;
         SceneManager.sceneLoaded -= ConnectScene;
         SceneManager.sceneLoaded += ConnectScene;
@@ -49,7 +51,9 @@ internal static class MatchNavigation
         }
 
         MatchConfiguration request = _pendingRequest;
+        SavedMatchState snapshot = _resumeRequest;
         _pendingRequest = null;
+        _resumeRequest = null;
         _isLoading = false;
         if (scene.path == MenuScene)
         {
@@ -59,7 +63,15 @@ internal static class MatchNavigation
         {
             // Unity fires sceneLoaded before Start, so the default board never starts first.
             AuthoredGameSession session = UnityEngine.Object.FindFirstObjectByType<AuthoredGameSession>();
-            session.ConfigureMatch(request);
+            if (snapshot == null)
+            {
+                session.ConfigureMatch(request);
+            }
+            else
+            {
+                session.ConfigureResume(snapshot);
+            }
+
             session.ReturnToMainMenuRequested += ReturnToMenu;
         }
     }
@@ -68,6 +80,8 @@ internal static class MatchNavigation
     {
         menu.MatchRequested -= StartMatch;
         menu.MatchRequested += StartMatch;
+        menu.ResumeRequested -= ResumeMatch;
+        menu.ResumeRequested += ResumeMatch;
     }
 
     private static void StartMatch(MatchConfiguration request)
@@ -80,6 +94,14 @@ internal static class MatchNavigation
         LoadScene(SceneForTheme(request.Theme), request);
     }
 
+    private static void ResumeMatch(SavedMatchState snapshot)
+    {
+        if (!_isLoading)
+        {
+            LoadScene(SceneForTheme(snapshot.Configuration.Theme), snapshot.Configuration, snapshot);
+        }
+    }
+
     private static void ReturnToMenu()
     {
         if (!_isLoading)
@@ -88,7 +110,7 @@ internal static class MatchNavigation
         }
     }
 
-    private static void LoadScene(string scenePath, MatchConfiguration request)
+    private static void LoadScene(string scenePath, MatchConfiguration request, SavedMatchState snapshot = null)
     {
         int buildIndex = SceneUtility.GetBuildIndexByScenePath(scenePath);
         if (buildIndex < 0)
@@ -97,6 +119,7 @@ internal static class MatchNavigation
         }
 
         _pendingRequest = request;
+        _resumeRequest = snapshot;
         _isLoading = true;
         SceneManager.LoadSceneAsync(buildIndex, LoadSceneMode.Single);
     }

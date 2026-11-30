@@ -27,16 +27,23 @@ public class GameInitializer : MonoBehaviour
 
     public void InitializeGame(BoardView boardview, HudView hudview)
     {
-        InitializeGameCore(boardview, hudview, null);
+        InitializeGameCore(boardview, hudview, null, null);
     }
 
     /// <summary>Starts a separate match with a known seed for reproducing its board.</summary>
     public void InitializeSeededGame(BoardView boardview, HudView hudview, uint seed)
     {
-        InitializeGameCore(boardview, hudview, seed);
+        InitializeGameCore(boardview, hudview, seed, null);
     }
 
-    private void InitializeGameCore(BoardView boardview, HudView hudview, uint? seed)
+    /// <summary>Binds a saved board and clock while leaving input inactive until composition is complete.</summary>
+    public void RestoreGame(BoardView boardview, HudView hudview, SavedMatchState snapshot)
+    {
+        InitializeGameCore(boardview, hudview, null, snapshot ?? throw new ArgumentNullException(nameof(snapshot)));
+    }
+
+    private void InitializeGameCore(BoardView boardview, HudView hudview, uint? seed,
+        SavedMatchState snapshot)
     {
         if (!boardview)
         {
@@ -53,22 +60,10 @@ public class GameInitializer : MonoBehaviour
         _hudView = hudview;
         try
         {
-            Board board;
-            if (seed.HasValue)
-            {
-                board = new Board(_columns, _rows, _mines, seed.Value);
-            }
-            else
-            {
-                do
-                {
-                    board = new Board(_columns, _rows, _mines);
-                }
-                while (board.Seed == _previousSeed);
-            }
-
             GameTimer gameTimer = new GameTimer();
-            _gameController = new GameController(board, gameTimer);
+            _gameController = snapshot == null
+                ? new GameController(CreateBoard(seed), gameTimer)
+                : GameController.Restore(snapshot, gameTimer);
             _boardViewController = new BoardViewController(_gameController);
             _timerDriver.Initialize(gameTimer);
             CameraController cameraController = new CameraController(Camera.main, paddingX, paddingY);
@@ -76,13 +71,30 @@ public class GameInitializer : MonoBehaviour
             _boardView.SetDecorationSettings(_decorationSettings);
             _boardView.Init(_boardViewController, cameraController);
             _hudView.Init(_boardViewController);
-            _previousSeed = board.Seed;
+            _previousSeed = _gameController.Seed;
         }
         catch
         {
             Shutdown();
             throw;
         }
+    }
+
+    private Board CreateBoard(uint? seed)
+    {
+        if (seed.HasValue)
+        {
+            return new Board(_columns, _rows, _mines, seed.Value);
+        }
+
+        Board board;
+        do
+        {
+            board = new Board(_columns, _rows, _mines);
+        }
+        while (board.Seed == _previousSeed);
+
+        return board;
     }
 
     public void Shutdown()

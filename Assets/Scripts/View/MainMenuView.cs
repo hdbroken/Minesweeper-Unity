@@ -42,13 +42,14 @@ public class MainMenuView : MonoBehaviour
     private ProfileStatisticsCoordinator _profileStatistics;
 
     public event Action<MatchConfiguration> MatchRequested;
+    public event Action<SavedMatchState> ResumeRequested;
 
     private void Awake()
     {
         _profileStatistics = new ProfileStatisticsCoordinator(GuestProfileSession.Current);
         _statisticsPage.RecoveryRequested += RecoverProfile;
         _statisticsButton.onClick.AddListener(() => ShowPage(_statisticsPage.gameObject));
-        _playButton.onClick.AddListener(() => ShowPage(_setupPage));
+        _playButton.onClick.AddListener(Play);
         _settingsButton.onClick.AddListener(() => ShowPage(_settingsPage));
         _creditsButton.onClick.AddListener(() => ShowPage(_creditsPage));
         foreach (Button backButton in _backButtons)
@@ -120,6 +121,19 @@ public class MainMenuView : MonoBehaviour
         Vector2 size = screenSize;
         _safeArea.anchorMin = safeArea.min / size;
         _safeArea.anchorMax = safeArea.max / size;
+    }
+
+    private void Play()
+    {
+        SavedMatchState snapshot = GuestProfileSession.Current?.PendingMatch;
+        if (snapshot == null)
+        {
+            ShowPage(_setupPage);
+        }
+        else
+        {
+            ResumeRequested?.Invoke(snapshot);
+        }
     }
 
     private void ShowPage(GameObject page)

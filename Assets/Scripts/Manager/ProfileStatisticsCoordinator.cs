@@ -57,6 +57,25 @@ internal sealed class ProfileStatisticsCoordinator
             _ => ("Profile could not be read. Profile is temporary.", null)
         };
 
+        if (_profile.PendingMatch != null)
+        {
+            bool hasSavedBoard = _profile.Snapshot.PendingMatch?.MatchId == _profile.PendingMatch.MatchId;
+            if (ReferenceEquals(_profile.Snapshot.PendingMatch, _profile.PendingMatch))
+            {
+                status += " Match checkpoint saved.";
+            }
+            else
+            {
+                status += hasSavedBoard
+                    ? " New match progress is only in memory. The last saved checkpoint remains available."
+                    : " The pending match is only in memory.";
+            }
+        }
+        else if (_profile.Snapshot.PendingMatch != null && _profile.HasTemporaryProgress)
+        {
+            status += " The last saved checkpoint remains on disk.";
+        }
+
         GuestSnapshot confirmed = _profile.HasConfirmedSnapshot ? _profile.Snapshot : null;
         string source = _profile.PrimaryStatus != GuestFileStatus.Valid && _profile.BackupStatus == GuestFileStatus.Valid
             ? "backup" : "saved";

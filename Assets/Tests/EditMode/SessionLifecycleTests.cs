@@ -17,7 +17,7 @@ using UnityEngine.UI;
 public class SessionLifecycleTests : ProfilePlayModeTests
 {
     [UnityTest]
-    public IEnumerator ThemedMenuFlowRecordsOnlyStartedMatchesAndPreservesSuspendedTime()
+    public IEnumerator ThemedMenuFlowResumesTheSameMatchAndAbandonsOnlyOnRestart()
     {
         PrepareProfileRoot();
         yield return new EnterPlayMode();
@@ -70,15 +70,152 @@ public class SessionLifecycleTests : ProfilePlayModeTests
         ClickButton(hamburger, "_mainMenuButton");
         yield return WaitForScene("MainScene");
         MatchStatistics overall = profile.Snapshot.Overall;
-        Assert.That((overall.Starts, overall.Wins, overall.Losses, overall.Abandonments), Is.EqualTo((2L, 0L, 0L, 2L)));
-        Assert.That(profile.Snapshot.GetStatistics(MatchDifficulty.Easy).Abandonments, Is.EqualTo(2));
-        Assert.That(profile.Snapshot.ActiveMatchCheckpointJson, Is.Null);
-        Assert.That(GuestProfileSession.Open(ProfileRoot).Snapshot.Overall.Abandonments, Is.EqualTo(2));
+        Assert.That((overall.Starts, overall.Wins, overall.Losses, overall.Abandonments), Is.EqualTo((2L, 0L, 0L, 1L)));
+        SavedMatchState saved = GuestProfileSession.Open(ProfileRoot).PendingMatch;
+        Assert.That(saved.MatchId, Is.EqualTo(Read(replay, "MatchId")));
+        Assert.That(saved.Elapsed, Is.EqualTo(Call(replay, "GetTime")));
+
         MonoBehaviour menu = FindComponent("MainMenuView");
         ClickButton(menu, "_statisticsButton");
         var statistics = SerializedReference<MonoBehaviour>(menu, "_statisticsPage");
-        Assert.That(SerializedReference<TMP_Text>(statistics, "_profileStatus").text, Is.EqualTo("Profile saved."));
-        Assert.That(SerializedReference<TMP_Text>(statistics, "_overall._abandonments").text, Is.EqualTo("2"));
+        Assert.That(SerializedReference<TMP_Text>(statistics, "_profileStatus").text,
+            Is.EqualTo("Profile saved. Match checkpoint saved."));
+        Assert.That(SerializedReference<TMP_Text>(statistics, "_overall._abandonments").text, Is.EqualTo("1"));
+        ClickActiveBackButton(menu);
+
+        for (int attempt = 0; attempt < 2; attempt++)
+        {
+            ClickButton(FindComponent("MainMenuView"), "_playButton");
+            yield return WaitForScene("Beach");
+            session = FindComponent("AuthoredGameSession");
+            initializer = SerializedReference<MonoBehaviour>(session, "_initializer");
+            hud = SerializedReference<MonoBehaviour>(session, "_hud");
+            controller = Read(initializer, "GameController");
+            Assert.That(Read(controller, "MatchId"), Is.EqualTo(saved.MatchId));
+            Assert.That(Read(controller, "Seed"), Is.EqualTo(saved.Seed));
+            Assert.That(Read(controller, "FlagCount"), Is.EqualTo(saved.FlagIndices.Count));
+            Assert.That(Read(controller, "IsTimerRunning"), Is.True);
+            Assert.That(Call(controller, "GetTime"), Is.GreaterThanOrEqualTo(saved.Elapsed));
+            Assert.That(((Cell)Call(controller, "GetCell", 0, 0)).IsRevealed, Is.True);
+            Assert.That(profile.Snapshot.Overall.Starts, Is.EqualTo(2));
+            Assert.That(profile.Snapshot.Overall.Abandonments, Is.EqualTo(1));
+            ClickButton(hud, "_hamburgerButton");
+            ClickButton(SerializedReference<MonoBehaviour>(hud, "_hamburgerMenu"), "_mainMenuButton");
+            yield return WaitForScene("MainScene");
+        }
+
+        ClickButton(FindComponent("MainMenuView"), "_playButton");
+        yield return WaitForScene("Beach");
+        session = FindComponent("AuthoredGameSession");
+        initializer = SerializedReference<MonoBehaviour>(session, "_initializer");
+        hud = SerializedReference<MonoBehaviour>(session, "_hud");
+        controller = Read(initializer, "GameController");
+        PlayToResult(controller, saved.Configuration.Columns, saved.Configuration.Rows, win: false);
+        GuestProfileSession resolved = GuestProfileSession.Open(ProfileRoot);
+        Assert.That(resolved.PendingMatch, Is.Null);
+        Assert.That(resolved.Snapshot.Overall.Starts, Is.EqualTo(2));
+        Assert.That(resolved.Snapshot.Overall.Losses, Is.EqualTo(1));
+        Assert.That(resolved.Snapshot.Overall.Abandonments, Is.EqualTo(1));
+
+        ClickButton(SerializedReference<MonoBehaviour>(hud, "_hamburgerMenu"), "_restartButton");
+        AssertFreshMatch(controller, Read(initializer, "GameController"));
+        Assert.That(profile.Snapshot.PendingMatch.HasStarted, Is.False);
+        Assert.That(profile.Snapshot.Overall.Losses, Is.EqualTo(1));
+        Assert.That(profile.Snapshot.Overall.Abandonments, Is.EqualTo(1));
+        yield return new ExitPlayMode();
+    }
+
+    [UnityTest]
+    public IEnumerator PreRevealCheckpointRestoresModeAndMarksWithoutStartingClock()
+    {
+        PrepareProfileRoot();
+        yield return new EnterPlayMode();
+        yield return SceneManager.LoadSceneAsync(0);
+        StartFromSetup(MatchDifficulty.Easy, MatchTheme.Forest);
+        yield return WaitForScene("Forest");
+
+        GuestProfileSession profile = GuestProfileSession.Current;
+        MonoBehaviour session = FindComponent("AuthoredGameSession");
+        var initializer = SerializedReference<MonoBehaviour>(session, "_initializer");
+        object controller = Read(initializer, "GameController");
+        SavedMatchState initial = profile.Snapshot.PendingMatch;
+        Call(controller, "SetInteractionMode", CellInteractionMode.Question);
+        Call(controller, "HandleCellClick", 0, 0);
+        Assert.That(profile.Snapshot.PendingMatch, Is.SameAs(initial));
+
+        yield return new WaitForSecondsRealtime(5.4f);
+        SavedMatchState saved = GuestProfileSession.Open(ProfileRoot).PendingMatch;
+        Assert.That(saved.QuestionIndices, Is.EqualTo(new[] { 0 }));
+        Assert.That(saved.HasStarted, Is.False);
+        var hud = SerializedReference<MonoBehaviour>(session, "_hud");
+        ClickButton(hud, "_hamburgerButton");
+        ClickButton(SerializedReference<MonoBehaviour>(hud, "_hamburgerMenu"), "_mainMenuButton");
+        yield return WaitForScene("MainScene");
+
+        ClickButton(FindComponent("MainMenuView"), "_playButton");
+        yield return WaitForScene("Forest");
+        session = FindComponent("AuthoredGameSession");
+        initializer = SerializedReference<MonoBehaviour>(session, "_initializer");
+        controller = Read(initializer, "GameController");
+        Assert.That(Read(controller, "MatchId"), Is.EqualTo(saved.MatchId));
+        Assert.That(Read(controller, "InteractionMode"), Is.EqualTo(CellInteractionMode.Question));
+        Assert.That(((Cell)Call(controller, "GetCell", 0, 0)).MarkState, Is.EqualTo(CellMarkState.Question));
+        Assert.That(Read(controller, "IsTimerRunning"), Is.False);
+        Assert.That(Call(controller, "GetTime"), Is.EqualTo(TimeSpan.Zero));
+        Call(controller, "SetInteractionMode", CellInteractionMode.Reveal);
+        Call(controller, "HandleCellClick", 0, 0);
+        Assert.That(profile.Snapshot.Overall.Starts, Is.Zero);
+        Assert.That(Read(controller, "IsTimerRunning"), Is.False);
+
+        Call(controller, "SetInteractionMode", CellInteractionMode.Question);
+        Call(controller, "HandleCellClick", 0, 0);
+        StartWithoutWinning(controller);
+        Call(controller, "SetInteractionMode", CellInteractionMode.Question);
+        Assert.That(profile.Snapshot.PendingMatch.HasStarted, Is.True);
+        Assert.That(profile.Snapshot.Overall.Starts, Is.EqualTo(1));
+        Assert.That(Read(controller, "IsTimerRunning"), Is.True);
+        yield return new ExitPlayMode();
+    }
+
+    [UnityTest]
+    public IEnumerator InterruptedWriteKeepsLastSavedBoardAndResumesMemoryOnlyProgress()
+    {
+        PrepareProfileRoot();
+        yield return new EnterPlayMode();
+        yield return SceneManager.LoadSceneAsync(0);
+        StartFromSetup(MatchDifficulty.Easy, MatchTheme.Space);
+        yield return WaitForScene("Space");
+
+        MonoBehaviour session = FindComponent("AuthoredGameSession");
+        var initializer = SerializedReference<MonoBehaviour>(session, "_initializer");
+        object controller = Read(initializer, "GameController");
+        var hud = SerializedReference<MonoBehaviour>(session, "_hud");
+        File.WriteAllText(Path.Combine(ProfileRoot, "guest.json.pending"), "{");
+        Call(controller, "SetMarkMode", true);
+        Call(controller, "HandleCellClick", 1, 0);
+        ClickButton(hud, "_hamburgerButton");
+        ClickButton(SerializedReference<MonoBehaviour>(hud, "_hamburgerMenu"), "_mainMenuButton");
+        yield return WaitForScene("MainScene");
+
+        GuestProfileSession profile = GuestProfileSession.Current;
+        Assert.That(profile.HasTemporaryProgress, Is.True);
+        Assert.That(profile.PendingMatch.FlagIndices, Is.EqualTo(new[] { 1 }));
+        Assert.That(GuestProfileSession.Open(ProfileRoot).PendingMatch.FlagIndices, Is.Empty);
+        MonoBehaviour menu = FindComponent("MainMenuView");
+        ClickButton(menu, "_statisticsButton");
+        var statistics = SerializedReference<MonoBehaviour>(menu, "_statisticsPage");
+        Assert.That(SerializedReference<TMP_Text>(statistics, "_profileStatus").text,
+            Does.Contain("in memory").And.Contain("last saved checkpoint"));
+        ClickActiveBackButton(menu);
+
+        ClickButton(menu, "_playButton");
+        yield return WaitForScene("Space");
+        session = FindComponent("AuthoredGameSession");
+        initializer = SerializedReference<MonoBehaviour>(session, "_initializer");
+        controller = Read(initializer, "GameController");
+        Assert.That(Read(controller, "MatchId"), Is.EqualTo(profile.PendingMatch.MatchId));
+        Assert.That(Read(controller, "FlagCount"), Is.EqualTo(1));
+        Assert.That(profile.Snapshot.Overall.Starts, Is.Zero);
         yield return new ExitPlayMode();
     }
 
@@ -146,6 +283,9 @@ public class SessionLifecycleTests : ProfilePlayModeTests
         yield return WaitForScene("MainScene");
         Assert.That(FindComponents("AuthoredGameSession"), Is.Empty);
 
+        // Clear the slot explicitly to exercise the independent setup selections.
+        Assert.That(GuestProfileSession.Current.TryDiscardPendingMatch(
+            GuestProfileSession.Current.PendingMatch.MatchId), Is.True);
         StartFromSetup(MatchDifficulty.Medium, MatchTheme.Beach);
         yield return WaitForScene("Beach");
         beach = FindComponent("AuthoredGameSession");
@@ -159,6 +299,9 @@ public class SessionLifecycleTests : ProfilePlayModeTests
         ClickButton(SerializedReference<MonoBehaviour>(beachHud, "_hamburgerMenu"), "_mainMenuButton");
         yield return WaitForScene("MainScene");
 
+        // Clear the slot explicitly to exercise the independent setup selections.
+        Assert.That(GuestProfileSession.Current.TryDiscardPendingMatch(
+            GuestProfileSession.Current.PendingMatch.MatchId), Is.True);
         StartFromSetup(MatchDifficulty.Custom, MatchTheme.Forest, 6, 16, 18);
         yield return WaitForScene("Forest");
         MonoBehaviour forest = FindComponent("AuthoredGameSession");
@@ -168,6 +311,7 @@ public class SessionLifecycleTests : ProfilePlayModeTests
         yield return VerifyConfiguredTheme(request, returnsToMainMenu: true);
         yield return WaitForScene("MainScene");
 
+        Assert.That(GuestProfileSession.Current.PendingMatch, Is.Null);
         StartFromSetup(MatchDifficulty.Hard, MatchTheme.Space);
         yield return WaitForScene("Space");
         MonoBehaviour space = FindComponent("AuthoredGameSession");
@@ -206,6 +350,16 @@ public class SessionLifecycleTests : ProfilePlayModeTests
         }
 
         Press((Button)bindings.FindProperty("_startButton").objectReferenceValue);
+    }
+
+    private static void ClickActiveBackButton(MonoBehaviour menu)
+    {
+        using var bindings = new SerializedObject(menu);
+        SerializedProperty buttons = bindings.FindProperty("_backButtons");
+        Button back = Enumerable.Range(0, buttons.arraySize)
+            .Select(index => (Button)buttons.GetArrayElementAtIndex(index).objectReferenceValue)
+            .Single(button => button.isActiveAndEnabled);
+        Press(back);
     }
 
     private static void Press(Button button)
