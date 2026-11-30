@@ -17,6 +17,24 @@ public class GameTimer
         _skipResumeFrame = false;
     }
 
+    /// <summary>Restores accumulated time without starting the clock.</summary>
+    public void RestoreStopped(TimeSpan elapsed)
+    {
+        if (elapsed < TimeSpan.Zero)
+        {
+            throw new ArgumentOutOfRangeException(nameof(elapsed));
+        }
+
+        Reset();
+        _elapsed = elapsed;
+    }
+
+    /// <summary>Starts accumulation from the current elapsed time.</summary>
+    public void Resume()
+    {
+        _isRunning = true;
+    }
+
     public void Stop()
     {
         _isRunning = false;

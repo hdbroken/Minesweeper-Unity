@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 public enum GameState
@@ -23,13 +24,17 @@ public class GameController : IDisposable
     private CellInteractionMode _interactionMode = CellInteractionMode.Reveal;
     private bool _mineRevealed = false;
     private bool _isDisposed;
-    private bool _isRevealing;
+    private bool _isMutatingBoard;
+    private bool _awaitingRestoreActivation;
     private bool _hasAcceptedReveal;
     private bool _isSuspended;
     private readonly GameTimer _timer;
 
     /// <summary>Identifies this match independently of its reproducible board layout.</summary>
-    public Guid MatchId { get; } = Guid.NewGuid();
+    public Guid MatchId { get; }
+
+    /// <summary>Gets the saved statistics status for the restored identity.</summary>
+    public bool RestoredStatisticsStarted { get; }
 
     /// <summary>Gets the seed used to generate this match's board.</summary>
     public uint Seed => _board.Seed;
@@ -37,6 +42,8 @@ public class GameController : IDisposable
     public event Action<GameState> OnGameStateChanged;
     /// <summary>Fires once before the first accepted reveal can resolve the match.</summary>
     public event Action FirstRevealAccepted;
+    /// <summary>Fires after a cell action, its expansion, and any result have been processed.</summary>
+    public event Action BoardMutationCompleted;
     public GameState State => _gameState;
 
     // Properties exposed to view/controllers
@@ -52,10 +59,105 @@ public class GameController : IDisposable
     /// Creates a match with a stopped clock until an accepted reveal.
     /// </summary>
     public GameController(Board board, GameTimer timer)
+        : this(board, timer, Guid.NewGuid())
     {
+    }
+
+    private GameController(Board board, GameTimer timer, Guid matchId)
+    {
+        MatchId = matchId;
         _board = board ?? throw new ArgumentNullException(nameof(board));
         _timer = timer ?? throw new ArgumentNullException(nameof(timer));
         _timer.Reset();
+    }
+
+    /// <summary>Hydrates a pending match and leaves its input and clock stopped until activation.</summary>
+    public static GameController Restore(SavedMatchState snapshot, GameTimer timer)
+    {
+        if (timer == null)
+        {
+            throw new ArgumentNullException(nameof(timer));
+        }
+
+        return new GameController(snapshot, Board.Restore(snapshot), timer);
+    }
+
+    private GameController(SavedMatchState snapshot, Board board, GameTimer timer)
+        : this(board, timer, snapshot.MatchId)
+    {
+        _hasAcceptedReveal = snapshot.HasStarted;
+        _interactionMode = snapshot.InteractionMode;
+        _awaitingRestoreActivation = true;
+        RestoredStatisticsStarted = snapshot.StatisticsStarted;
+        _timer.RestoreStopped(snapshot.Elapsed);
+    }
+
+    /// <summary>Enables a restored match after views, statistics and input have been connected.</summary>
+    public void ActivateRestoredMatch()
+    {
+        if (_isDisposed || !_awaitingRestoreActivation)
+        {
+            return;
+        }
+
+        _awaitingRestoreActivation = false;
+        if (_hasAcceptedReveal)
+        {
+            _timer.Resume();
+        }
+    }
+
+    /// <summary>Captures the completed board and the profile's recorded-start status for this identity.</summary>
+    public SavedMatchState CaptureSavedMatch(MatchConfiguration configuration, bool statisticsStarted)
+    {
+        if (_isDisposed || _isMutatingBoard || _gameState != GameState.Playing)
+        {
+            throw new InvalidOperationException("Only a stable, unfinished match can be captured.");
+        }
+
+        if (configuration == null)
+        {
+            throw new ArgumentNullException(nameof(configuration));
+        }
+
+        if (configuration.Columns != _board.Columns || configuration.Rows != _board.Rows
+            || configuration.MineCount != _board.MineCount)
+        {
+            throw new ArgumentException("The configuration must describe the current board.", nameof(configuration));
+        }
+
+        if (_hasAcceptedReveal != _board.Opening.HasValue)
+        {
+            throw new InvalidOperationException("The accepted reveal and board generation must agree.");
+        }
+
+        var revealed = new List<int>();
+        var flags = new List<int>();
+        var questions = new List<int>();
+        for (int row = 0; row < _board.Rows; row++)
+        {
+            for (int column = 0; column < _board.Columns; column++)
+            {
+                Cell cell = _board.GetCell(column, row);
+                int index = row * _board.Columns + column;
+                if (cell.IsRevealed)
+                {
+                    revealed.Add(index);
+                }
+                else if (cell.MarkState == CellMarkState.Flag)
+                {
+                    flags.Add(index);
+                }
+                else if (cell.MarkState == CellMarkState.Question)
+                {
+                    questions.Add(index);
+                }
+            }
+        }
+
+        return new SavedMatchState(SavedMatchState.CurrentSchemaVersion, MatchId, configuration, Seed,
+            Board.GenerationVersion, _board.Opening, _timer.Elapsed.Ticks, _interactionMode, statisticsStarted,
+            revealed, flags, questions);
     }
 
     /// <summary>
@@ -125,11 +227,6 @@ public class GameController : IDisposable
         CheckVictory();
     }
 
-    private void ToggleCellMark(int column, int row, CellMarkState mark)
-    {
-        _board.ToggleCellMark(column, row, mark);
-    }
-
     /// <summary> 
     /// Evaluates win/lose conditions:
     /// - Mine revealed: defeat.
@@ -168,31 +265,26 @@ public class GameController : IDisposable
 
     public void HandleCellClick(int column, int row)
     {
-        if (_isDisposed || _isRevealing || _isSuspended || _gameState != GameState.Playing
+        if (_isDisposed || _isMutatingBoard || _awaitingRestoreActivation || _isSuspended
+            || _gameState != GameState.Playing
             || column < 0 || column >= _board.Columns || row < 0 || row >= _board.Rows)
         {
             return;
         }
 
-        if (_interactionMode == CellInteractionMode.Flag)
+        Cell cell = GetCell(column, row);
+        if (_interactionMode == CellInteractionMode.Reveal
+            && (cell.IsRevealed || cell.MarkState != CellMarkState.Empty))
         {
-            ToggleCellMark(column, row, CellMarkState.Flag);
+            return;
         }
-        else if (_interactionMode == CellInteractionMode.Question)
-        {
-            ToggleCellMark(column, row, CellMarkState.Question);
-        }
-        else
-        {
-            Cell cell = GetCell(column, row);
-            if (cell.IsRevealed || cell.MarkState != CellMarkState.Empty)
-            {
-                return;
-            }
 
-            // Board notifications are synchronous. Finish this reveal before accepting another click.
-            _isRevealing = true;
-            try
+        // Cell notifications are synchronous. Complete the action before allowing capture or another click.
+        _isMutatingBoard = true;
+        bool changed;
+        try
+        {
+            if (_interactionMode == CellInteractionMode.Reveal)
             {
                 if (!_hasAcceptedReveal)
                 {
@@ -206,15 +298,31 @@ public class GameController : IDisposable
                 }
 
                 RevealCell(column, row);
-                if (!_isDisposed && _gameState == GameState.Playing && !_timer.IsRunning)
+                if (!_isDisposed && _gameState == GameState.Playing)
                 {
-                    _timer.Start();
+                    _timer.Resume();
                 }
+
+                changed = true;
             }
-            finally
+            else
             {
-                _isRevealing = false;
+                CellMarkState previousMark = cell.MarkState;
+                CellMarkState mark = _interactionMode == CellInteractionMode.Flag
+                    ? CellMarkState.Flag
+                    : CellMarkState.Question;
+                _board.ToggleCellMark(column, row, mark);
+                changed = previousMark != cell.MarkState;
             }
+        }
+        finally
+        {
+            _isMutatingBoard = false;
+        }
+
+        if (changed && !_isDisposed)
+        {
+            BoardMutationCompleted?.Invoke();
         }
     }
 

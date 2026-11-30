@@ -19,7 +19,6 @@ public class Board
     private readonly int _mineCount;
 
     private readonly Cell[,] _grid;
-    private bool _isGenerated;
     private int _revealedCellsCount = 0;
     private int _totalCells = 0;
     private int _flagsCount = 0;
@@ -36,6 +35,9 @@ public class Board
 
     /// <summary>Gets the seed used to generate the layout after the first accepted reveal.</summary>
     public uint Seed { get; }
+
+    /// <summary>Gets the cell that generated the layout, if a reveal has been accepted.</summary>
+    public (int Column, int Row)? Opening { get; private set; }
 
     /// <summary>
     /// Events:
@@ -98,28 +100,40 @@ public class Board
         return (uint)bytes[0] | ((uint)bytes[1] << 8) | ((uint)bytes[2] << 16) | ((uint)bytes[3] << 24);
     }
 
-    private void PlaceMines(int openingColumn, int openingRow)
+    private void Generate(int column, int row)
     {
-        if (_mineCount == 0)
+        foreach (int index in SelectMineIndices(_columns, _rows, _mineCount, Seed, column, row))
         {
-            return;
+            _grid[index % _columns, index / _columns].SetMine(true);
         }
 
-        List<int> candidates = new List<int>();
-        for (int row = 0; row < _rows; row++)
+        CalculateProximity();
+        Opening = (column, row);
+    }
+
+    internal static IEnumerable<int> SelectMineIndices(int columns, int rows, int mineCount,
+        uint seed, int openingColumn, int openingRow)
+    {
+        if (mineCount == 0)
         {
-            for (int column = 0; column < _columns; column++)
-                {
+            yield break;
+        }
+
+        var candidates = new List<int>();
+        for (int row = 0; row < rows; row++)
+        {
+            for (int column = 0; column < columns; column++)
+            {
                 if (Math.Abs(column - openingColumn) > 1 || Math.Abs(row - openingRow) > 1)
                 {
-                    candidates.Add(row * _columns + column);
-                }
+                    candidates.Add(row * columns + column);
                 }
             }
+        }
 
-        ulong randomState = Seed;
+        ulong randomState = seed;
         // Partial Fisher-Yates uses one draw per mine and never selects a cell twice.
-        for (int index = 0; index < _mineCount; index++)
+        for (int index = 0; index < mineCount; index++)
         {
             ulong sample = NextSample(ref randomState);
             int offset = (int)((sample * (uint)(candidates.Count - index)) >> 32);
@@ -127,7 +141,38 @@ public class Board
             int position = candidates[selectedIndex];
             candidates[selectedIndex] = candidates[index];
             candidates[index] = position;
-            _grid[position % _columns, position / _columns].SetMine(true);
+            yield return position;
+        }
+    }
+
+    /// <summary>Rebuilds the layout and hydrates cells and counters without gameplay notifications.</summary>
+    public static Board Restore(SavedMatchState snapshot)
+    {
+        if (snapshot == null)
+        {
+            throw new ArgumentNullException(nameof(snapshot));
+        }
+
+        MatchConfiguration configuration = snapshot.Configuration;
+        var board = new Board(configuration.Columns, configuration.Rows, configuration.MineCount, snapshot.Seed);
+        if (snapshot.Opening is (int column, int row))
+        {
+            board.Generate(column, row);
+        }
+
+        board.HydrateCells(snapshot.RevealedIndices, revealed: true, mark: CellMarkState.Empty);
+        board.HydrateCells(snapshot.FlagIndices, revealed: false, mark: CellMarkState.Flag);
+        board.HydrateCells(snapshot.QuestionIndices, revealed: false, mark: CellMarkState.Question);
+        board._revealedCellsCount = snapshot.RevealedIndices.Count;
+        board._flagsCount = snapshot.FlagIndices.Count;
+        return board;
+    }
+
+    private void HydrateCells(IReadOnlyList<int> indices, bool revealed, CellMarkState mark)
+    {
+        foreach (int index in indices)
+        {
+            _grid[index % _columns, index / _columns].Hydrate(revealed, mark);
         }
     }
 
@@ -203,11 +248,9 @@ public class Board
             return;
         }
 
-        if (!_isGenerated)
+        if (!Opening.HasValue)
         {
-            PlaceMines(column, row);
-            CalculateProximity();
-            _isGenerated = true;
+            Generate(column, row);
         }
 
         cell.Reveal();
@@ -220,7 +263,7 @@ public class Board
     /// </summary>
     public void AutoRevealCells(Cell startCell, int column, int row)
     {
-        if (!_isGenerated || startCell.IsMine || startCell.ProximityCount != 0 || startCell.MarkState != CellMarkState.Empty)
+        if (!Opening.HasValue || startCell.IsMine || startCell.ProximityCount != 0 || startCell.MarkState != CellMarkState.Empty)
         {
             return;
         }

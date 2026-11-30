@@ -31,6 +31,13 @@ public class Cell
     public void Reveal() => _isRevealed = true;
     public void Interactable(bool isInteractable) => _isInteractable = isInteractable;
 
+    internal void Hydrate(bool revealed, CellMarkState mark)
+    {
+        _isRevealed = revealed;
+        _markState = mark;
+        _isInteractable = mark == CellMarkState.Empty;
+    }
+
     public void ToggleMark(CellMarkState mark = CellMarkState.Flag)
     {
         if (_isRevealed)
