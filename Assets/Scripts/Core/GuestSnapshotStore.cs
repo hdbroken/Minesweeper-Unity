@@ -23,12 +23,14 @@ namespace Minesweeper.Persistence
         private const int MaximumSnapshotBytes = 1024 * 1024;
         private static readonly Encoding Utf8 = new UTF8Encoding(false, true);
         private readonly string _primaryPath;
+        private readonly MatchHistoryJournal _history;
         private readonly string _backupPath;
         private readonly string _stagingPath;
 
         public GuestSnapshotStore(string directory)
         {
             _primaryPath = Path.Combine(Path.GetFullPath(directory), "guest.json");
+            _history = new MatchHistoryJournal(Path.GetDirectoryName(_primaryPath));
             _backupPath = _primaryPath + ".bak";
             _stagingPath = _primaryPath + ".pending";
         }
@@ -39,11 +41,11 @@ namespace Minesweeper.Persistence
             public (GuestFileStatus Status, GuestSnapshot Snapshot, string Content) Backup { get; }
             public (GuestFileStatus Status, GuestSnapshot Snapshot, string Content) Pending { get; }
 
-            public State(string primary, string backup, string pending)
+            public State(GuestSnapshotStore store)
             {
-                Primary = Read(primary);
-                Backup = Read(backup);
-                Pending = Read(pending);
+                Primary = store.Read(store._primaryPath);
+                Backup = store.Read(store._backupPath);
+                Pending = store.Read(store._stagingPath);
             }
 
             public bool IsUnavailable => Primary.Status == GuestFileStatus.Unavailable
@@ -78,12 +80,16 @@ namespace Minesweeper.Persistence
             }
         }
 
-        public State ReadState() => new State(_primaryPath, _backupPath, _stagingPath);
+        public State ReadState() => new State(this);
 
         private static bool CanBePredecessor(GuestSnapshot backup, GuestSnapshot primary)
         {
             if (backup.GuestId != primary.GuestId || backup.CreatedUtc != primary.CreatedUtc
                 || !Precedes(backup.Overall, primary.Overall)
+                || (backup.HistoryPrefix != null && (primary.HistoryPrefix == null
+                    || backup.HistoryPrefix.Id != primary.HistoryPrefix.Id
+                    || backup.ConfirmedHistoryCount > primary.ConfirmedHistoryCount
+                    || primary.HistoryPrefix.Rows.Get(backup.ConfirmedHistoryCount).Digest != backup.HistoryPrefix.Digest))
                 || (backup.RetainedLegacyCheckpointJson != null
                     && backup.RetainedLegacyCheckpointJson != primary.RetainedLegacyCheckpointJson)
                 || (backup.PendingMatch != null && primary.PendingMatch?.MatchId == backup.PendingMatch.MatchId
@@ -119,11 +125,12 @@ namespace Minesweeper.Persistence
         }
 
         /// <summary>Compares the committed base under an exclusive writer handle before creating a stage.</summary>
-        public GuestProfileStatus Commit(byte[] data, string expectedPrimary,
-            out State state, out string committedContent)
+        public GuestProfileStatus Commit(GuestSnapshot candidate, byte[] data, string expectedPrimary,
+            out State state, out string committedContent, out GuestSnapshot committedSnapshot)
         {
             state = null;
             committedContent = null;
+            committedSnapshot = null;
             try
             {
                 using FileStream writer = AcquireWriter();
@@ -150,6 +157,21 @@ namespace Minesweeper.Persistence
                     return GuestProfileStatus.PreservedHistory;
                 }
 
+                GuestSnapshot snapshot = candidate.WithConfirmedHistory(state.Primary.Snapshot?.HistoryPrefix);
+                if (candidate.UnpublishedHistory.Length > 0)
+                {
+                    snapshot = candidate.WithConfirmedHistory(_history.Append(snapshot.HistoryPrefix,
+                        candidate.UnpublishedHistory));
+                    if (!TryEncode(snapshot, out data))
+                    {
+                        return GuestProfileStatus.WriteFailed;
+                    }
+                }
+                else if (!JToken.DeepEquals(snapshot.HistoryPrefix?.Write(), candidate.HistoryPrefix?.Write()))
+                {
+                    return GuestProfileStatus.WriteConflict;
+                }
+
                 using (FileStream stream = new FileStream(_stagingPath, FileMode.CreateNew, FileAccess.Write, FileShare.None))
                 {
                     stream.Write(data, 0, data.Length);
@@ -163,29 +185,22 @@ namespace Minesweeper.Persistence
                     return GuestProfileStatus.WriteFailed;
                 }
 
-                if (expectedPrimary == null)
+                try
                 {
-                    File.Move(_stagingPath, _primaryPath);
+                    Publish(state, expectedPrimary, staged.Content);
                 }
-                else
+                catch (Exception exception) when (IsFileAccessFailure(exception))
                 {
-                    State before = state;
-                    AtomicFileReplacement.Publish(
-                        () => File.Replace(_stagingPath, _primaryPath, _backupPath),
-                        () =>
-                        {
-                            State current = ReadState();
-                            return !current.IsUnavailable
-                                && current.Primary.Status == before.Primary.Status
-                                && current.Primary.Content == before.Primary.Content
-                                && current.Backup.Status == before.Backup.Status
-                                && current.Backup.Content == before.Backup.Content
-                                && current.Pending.Status == GuestFileStatus.Valid
-                                && current.Pending.Content == staged.Content;
-                        });
+                    // Publication can report failure after the primary has already changed.
+                    state = ReadState();
+                    if (state.Primary.Content != staged.Content)
+                    {
+                        return GuestProfileStatus.StorageUnavailable;
+                    }
                 }
 
                 committedContent = staged.Content;
+                committedSnapshot = snapshot;
                 state = ReadState();
                 return expectedPrimary == null ? GuestProfileStatus.Created : GuestProfileStatus.Loaded;
             }
@@ -194,6 +209,29 @@ namespace Minesweeper.Persistence
                 state = ReadState();
                 return GuestProfileStatus.StorageUnavailable;
             }
+        }
+
+        private void Publish(State state, string expectedPrimary, string stagedContent)
+        {
+            if (expectedPrimary == null)
+            {
+                File.Move(_stagingPath, _primaryPath);
+                return;
+            }
+
+            AtomicFileReplacement.Publish(
+                () => File.Replace(_stagingPath, _primaryPath, _backupPath),
+                () =>
+                {
+                    State current = ReadState();
+                    return !current.IsUnavailable
+                        && current.Primary.Status == state.Primary.Status
+                        && current.Primary.Content == state.Primary.Content
+                        && current.Backup.Status == state.Backup.Status
+                        && current.Backup.Content == state.Backup.Content
+                        && current.Pending.Status == GuestFileStatus.Valid
+                        && current.Pending.Content == stagedContent;
+                });
         }
 
         /// <summary>Preserves ambiguous files under unique sibling names and returns the current disk base.</summary>
@@ -264,7 +302,8 @@ namespace Minesweeper.Persistence
         {
             JObject document = new JObject
             {
-                ["schemaVersion"] = GuestSnapshot.SchemaVersion,
+                ["schemaVersion"] = snapshot.HistoryPrefix == null
+                    ? GuestSnapshot.SchemaWithoutHistory : GuestSnapshot.SchemaVersion,
                 ["guestId"] = snapshot.GuestId.ToString("D"),
                 ["createdUtc"] = snapshot.CreatedUtc.ToString("O", CultureInfo.InvariantCulture),
                 ["statistics"] = new JObject
@@ -285,10 +324,15 @@ namespace Minesweeper.Persistence
                 document["legacyCheckpoint"] = ParseObject(snapshot.RetainedLegacyCheckpointJson);
             }
 
+            if (snapshot.HistoryPrefix != null)
+            {
+                document["history"] = snapshot.HistoryPrefix.Write();
+            }
+
             return Utf8.GetBytes(document.ToString(Formatting.None));
         }
 
-        private static (GuestFileStatus Status, GuestSnapshot Snapshot, string Content) Read(string path)
+        private (GuestFileStatus Status, GuestSnapshot Snapshot, string Content) Read(string path)
         {
             try
             {
@@ -312,7 +356,7 @@ namespace Minesweeper.Persistence
                     return (GuestFileStatus.Invalid, null, null);
                 }
 
-                if (version != 1 && version != GuestSnapshot.SchemaVersion)
+                if (version != 1 && version != GuestSnapshot.SchemaWithoutHistory && version != GuestSnapshot.SchemaVersion)
                 {
                     return (GuestFileStatus.IncompatibleVersion, null, null);
                 }
@@ -320,7 +364,8 @@ namespace Minesweeper.Persistence
                 JToken pending = document["pendingMatch"];
                 JToken retainedLegacy = document["legacyCheckpoint"];
                 if ((version == 1 && (pending != null || retainedLegacy != null))
-                    || (version == GuestSnapshot.SchemaVersion && pending == null)
+                    || (version >= GuestSnapshot.SchemaWithoutHistory && pending == null)
+                    || (version == GuestSnapshot.SchemaVersion) != (document["history"] != null)
                     || (retainedLegacy != null && !(retainedLegacy is JObject)))
                 {
                     return (GuestFileStatus.Invalid, null, null);
@@ -333,6 +378,15 @@ namespace Minesweeper.Persistence
                 }
 
                 GuestSnapshot snapshot = ReadSnapshot(document, savedMatch);
+                if (snapshot != null && version == GuestSnapshot.SchemaVersion)
+                {
+                    snapshot = snapshot.WithConfirmedHistory(_history.Read(document["history"]));
+                    if (!MatchStatisticsJson.IsValid(snapshot) || snapshot.ConfirmedHistoryCount > snapshot.Overall.Starts)
+                    {
+                        snapshot = null;
+                    }
+                }
+
                 return snapshot == null
                     ? (GuestFileStatus.Invalid, null, null)
                     : (GuestFileStatus.Valid, snapshot, content);
@@ -345,7 +399,8 @@ namespace Minesweeper.Persistence
             {
                 return (GuestFileStatus.Missing, null, null);
             }
-            catch (Exception exception) when (exception is JsonException || exception is DecoderFallbackException)
+            catch (Exception exception) when (exception is JsonException || exception is DecoderFallbackException
+                || exception is InvalidDataException)
             {
                 return (GuestFileStatus.Invalid, null, null);
             }
@@ -422,7 +477,8 @@ namespace Minesweeper.Persistence
 
         private static bool IsFileAccessFailure(Exception exception)
         {
-            return exception is IOException || exception is UnauthorizedAccessException || exception is SecurityException;
+            return exception is IOException || exception is UnauthorizedAccessException || exception is SecurityException
+                || exception is InvalidDataException;
         }
     }
 }

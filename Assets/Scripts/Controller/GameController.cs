@@ -46,6 +46,7 @@ public class GameController : IDisposable
 
     /// <summary>Gets the seed used to generate this match's board.</summary>
     public uint Seed => _board.Seed;
+    internal (int Column, int Row)? Opening => _board.Opening;
 
     public event Action<GameState> OnGameStateChanged;
     /// <summary>Fires once before the first accepted reveal can resolve the match.</summary>

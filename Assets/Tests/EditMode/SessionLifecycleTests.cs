@@ -173,6 +173,12 @@ public class SessionLifecycleTests : ProfilePlayModeTests
         Assert.That(resolved.Snapshot.Overall.Starts, Is.EqualTo(2));
         Assert.That(resolved.Snapshot.Overall.Losses, Is.EqualTo(1));
         Assert.That(resolved.Snapshot.Overall.Abandonments, Is.EqualTo(1));
+        MatchHistoryEntry[] history = resolved.Snapshot.ReadConfirmedHistory().ToArray();
+        Assert.That(history.Select(row => row.Outcome), Is.EqualTo(new[] { MatchOutcome.Abandoned, MatchOutcome.Loss }));
+        MatchHistoryEntry loss = history[1];
+        Assert.That((loss.MatchId, loss.Seed, loss.OpeningColumn, loss.OpeningRow),
+            Is.EqualTo((saved.MatchId, saved.Seed, saved.Opening.Value.Column, saved.Opening.Value.Row)));
+        Assert.That(loss.Elapsed, Is.GreaterThanOrEqualTo(saved.Elapsed));
 
         ClickButton(SerializedReference<MonoBehaviour>(hud, "_hamburgerMenu"), "_restartButton");
         AssertFreshMatch(controller, Read(initializer, "GameController"));

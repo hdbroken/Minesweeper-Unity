@@ -151,7 +151,7 @@ namespace Minesweeper.Persistence
             }
             else
             {
-                _profile.TryResolvePendingMatch(_controller.MatchId, outcome, _controller.GetTime());
+                _profile.TryResolvePendingMatch(_controller.MatchId, outcome, _controller.GetTime(), _controller.Opening);
             }
         }
 

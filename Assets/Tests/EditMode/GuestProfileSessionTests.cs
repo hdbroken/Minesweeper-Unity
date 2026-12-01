@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Linq;
 using Minesweeper.Persistence;
 using NUnit.Framework;
 
@@ -49,6 +50,14 @@ public sealed class GuestProfileSessionTests
         Assert.That(restored.Snapshot.Overall.Starts, Is.EqualTo(130));
         Assert.That(restored.Snapshot.Overall.Wins, Is.EqualTo(1));
         Assert.That(restored.Snapshot.Overall.ActivePlayTime.Ticks, Is.EqualTo(50));
+        MatchHistoryEntry row = restored.Snapshot.ReadConfirmedHistory().Single();
+        Assert.That((row.MatchId, row.Seed, row.GenerationVersion, row.OpeningColumn, row.OpeningRow),
+            Is.EqualTo((matchId, 0u, Board.GenerationVersion, 0, 0)));
+        Assert.That((row.Configuration.Rows, row.Configuration.Columns, row.Configuration.MineCount),
+            Is.EqualTo((6, 7, 12)));
+        Assert.That((row.Configuration.Difficulty, row.Configuration.Theme, row.Outcome, row.Elapsed.Ticks),
+            Is.EqualTo((MatchDifficulty.Custom, LegacyThemeIds.Space, MatchOutcome.Win, 50L)));
+        Assert.That(row.CompletedUtc.Kind, Is.EqualTo(DateTimeKind.Utc));
     }
 
     [TestCase(false)]
@@ -68,6 +77,7 @@ public sealed class GuestProfileSessionTests
         Assert.That(profile.TryDiscardPendingMatch(id), Is.False);
         Assert.That(profile.PendingMatch, Is.Null);
         Assert.That(profile.Snapshot.Overall.Abandonments, Is.EqualTo(started ? 1 : 0));
+        Assert.That(profile.Snapshot.ConfirmedHistoryCount, Is.EqualTo(started ? 1 : 0));
     }
 
     [Test]
@@ -76,11 +86,120 @@ public sealed class GuestProfileSessionTests
         GuestProfileSession profile = GuestProfileSession.Open(_directory);
         Guid id = Guid.NewGuid();
         Assert.That(profile.TryCreatePendingMatch(Pending(id)), Is.True);
-        Assert.That(profile.TryResolvePendingMatch(id, MatchOutcome.Win, TimeSpan.Zero), Is.True);
+        Assert.That(profile.TryResolvePendingMatch(id, MatchOutcome.Win, TimeSpan.Zero, (0, 0)), Is.True);
         profile = GuestProfileSession.Open(_directory);
         Assert.That(profile.PendingMatch, Is.Null);
         Assert.That(profile.Snapshot.Overall.Starts, Is.EqualTo(1));
         Assert.That(profile.Snapshot.Overall.Wins, Is.EqualTo(1));
+        Assert.That(profile.Snapshot.ReadConfirmedHistory().Single().MatchId, Is.EqualTo(id));
+    }
+
+    [Test]
+    public void PartialTailIsInvisibleAndPreservedBeforeReplacement()
+    {
+        GuestProfileSession profile = GuestProfileSession.Open(_directory);
+        Guid completed = Guid.NewGuid();
+        Assert.That(profile.TryCreatePendingMatch(Pending(completed)), Is.True);
+        Assert.That(profile.TryResolvePendingMatch(completed, MatchOutcome.Win, TimeSpan.Zero, (0, 0)), Is.True);
+        string journal = Directory.GetFiles(_directory, "guest.history-*").Single();
+        Guid active = Guid.NewGuid();
+        Assert.That(profile.TryCreatePendingMatch(Pending(active)), Is.True);
+        Assert.That(profile.TrySavePendingMatch(Pending(active, started: true)), Is.True);
+        byte[] partial = { 7, 12, 47 };
+        using (var tail = new FileStream(journal, FileMode.Append))
+        {
+            tail.Write(partial, 0, partial.Length);
+            tail.Flush(flushToDisk: true);
+        }
+
+        profile = GuestProfileSession.Open(_directory);
+        Assert.That(profile.Snapshot.ConfirmedHistoryCount, Is.EqualTo(1));
+        Assert.That(profile.PendingMatch.MatchId, Is.EqualTo(active));
+        SavedMatchState replacement = Pending(Guid.NewGuid());
+        Assert.That(profile.TryReplacePendingMatch(profile.PendingMatch, replacement), Is.True);
+        Assert.That(File.ReadAllBytes(Directory.GetFiles(_directory, "guest.history-*.tail-*").Single()),
+            Is.EqualTo(partial));
+        Assert.That(profile.Snapshot.ReadConfirmedHistory().Last().Outcome, Is.EqualTo(MatchOutcome.Abandoned));
+        Assert.That(profile.PendingMatch.MatchId, Is.EqualTo(replacement.MatchId));
+
+        File.WriteAllText(Primary, "{");
+        GuestProfileSession recovered = GuestProfileSession.Open(_directory);
+        Assert.That(recovered.Status, Is.EqualTo(GuestProfileStatus.RecoveredBackup));
+        Assert.That(recovered.Snapshot.ReadConfirmedHistory().Single().MatchId, Is.EqualTo(completed));
+        Assert.That(recovered.Snapshot.Overall.Abandonments, Is.Zero);
+        Assert.That(recovered.PendingMatch.MatchId, Is.EqualTo(active));
+    }
+
+    [Test]
+    [Platform("Win")]
+    public void FailureAfterJournalFlushKeepsPreviousBoardUntilRetry()
+    {
+        GuestProfileSession profile = GuestProfileSession.Open(_directory);
+        Guid completed = Guid.NewGuid();
+        Assert.That(profile.TryCreatePendingMatch(Pending(completed)), Is.True);
+        Assert.That(profile.TryResolvePendingMatch(completed, MatchOutcome.Win, TimeSpan.Zero, (0, 0)), Is.True);
+        Guid active = Guid.NewGuid();
+        Assert.That(profile.TryCreatePendingMatch(Pending(active)), Is.True);
+        Assert.That(profile.TrySavePendingMatch(Pending(active, started: true)), Is.True);
+        using (var hold = new FileStream(Primary, FileMode.Open, FileAccess.Read, FileShare.Read))
+        {
+            Assert.That(profile.TryResolvePendingMatch(active, MatchOutcome.Loss, TimeSpan.FromTicks(30)), Is.False);
+        }
+
+        Assert.That(profile.HasTemporaryProgress, Is.True);
+        Assert.That(profile.MatchStatisticsSnapshot.ConfirmedHistoryCount, Is.EqualTo(1));
+        Assert.That(profile.MatchStatisticsSnapshot.Overall.Losses, Is.EqualTo(1));
+        DateTime completion = profile.MatchStatisticsSnapshot.UnpublishedHistory.Single().CompletedUtc;
+        GuestProfileSession reopened = GuestProfileSession.Open(_directory);
+        Assert.That(reopened.Snapshot.ConfirmedHistoryCount, Is.EqualTo(1));
+        Assert.That(reopened.Snapshot.Overall.Losses, Is.Zero);
+        Assert.That(reopened.PendingMatch.MatchId, Is.EqualTo(active));
+        Assert.That(profile.TryRecover(), Is.True);
+        Assert.That(profile.TrySave(profile.MatchStatisticsSnapshot), Is.True);
+        MatchHistoryEntry row = GuestProfileSession.Open(_directory).Snapshot.ReadConfirmedHistory().Last();
+        Assert.That((row.MatchId, row.CompletedUtc, row.Elapsed.Ticks), Is.EqualTo((active, completion, 30L)));
+        Assert.That(profile.Snapshot.ConfirmedHistoryCount, Is.EqualTo(2));
+    }
+
+    [Test]
+    public void HistoryPreventsReusingAnIdentityBeyondTheStatisticsWindow()
+    {
+        GuestProfileSession profile = GuestProfileSession.Open(_directory);
+        Guid first = Guid.NewGuid();
+        Assert.That(profile.TryCreatePendingMatch(Pending(first)), Is.True);
+        Assert.That(profile.TryResolvePendingMatch(first, MatchOutcome.Win, TimeSpan.Zero, (0, 0)), Is.True);
+        for (int index = 0; index < GuestSnapshot.ResolvedMatchCapacity; index++)
+        {
+            Guid legacy = Guid.NewGuid();
+            profile.RecordMatchStart(legacy, MatchDifficulty.Custom);
+            profile.ResolveMatch(legacy, MatchOutcome.Loss, TimeSpan.Zero);
+        }
+
+        profile = GuestProfileSession.Open(_directory);
+        Assert.That(profile.Snapshot.Overall.Losses, Is.EqualTo(GuestSnapshot.ResolvedMatchCapacity));
+        Assert.That(profile.Snapshot.ReadConfirmedHistory().Single().MatchId, Is.EqualTo(first));
+        Assert.That(profile.TryCreatePendingMatch(Pending(first)), Is.False);
+    }
+
+    [Test]
+    [Platform("Win")]
+    public void FailedReplacementLeavesConfirmedHistoryAndPriorCheckpoint()
+    {
+        GuestProfileSession profile = GuestProfileSession.Open(_directory);
+        Guid started = Guid.NewGuid();
+        Assert.That(profile.TryCreatePendingMatch(Pending(started)), Is.True);
+        Assert.That(profile.TrySavePendingMatch(Pending(started, started: true)), Is.True);
+        using (var hold = new FileStream(Primary, FileMode.Open, FileAccess.Read, FileShare.Read))
+        {
+            Assert.That(profile.TryReplacePendingMatch(profile.PendingMatch, Pending(Guid.NewGuid())), Is.False);
+        }
+
+        Assert.That(profile.HasTemporaryProgress, Is.False);
+        Assert.That(profile.PendingMatch.MatchId, Is.EqualTo(started));
+        GuestProfileSession reopened = GuestProfileSession.Open(_directory);
+        Assert.That(reopened.PendingMatch.MatchId, Is.EqualTo(started));
+        Assert.That(reopened.Snapshot.ConfirmedHistoryCount, Is.Zero);
+        Assert.That(reopened.Snapshot.Overall.Abandonments, Is.Zero);
     }
 
     [Test]
@@ -290,7 +409,7 @@ public sealed class GuestProfileSessionTests
     }
 
     [TestCase("not json", GuestFileStatus.Invalid)]
-    [TestCase("{\"schemaVersion\":3}", GuestFileStatus.IncompatibleVersion)]
+    [TestCase("{\"schemaVersion\":99}", GuestFileStatus.IncompatibleVersion)]
     [TestCase("{\"schemaVersion\":1,\"guestId\":", GuestFileStatus.Invalid)]
     public void UnreadablePrimarySurvivesRepeatedAutosaveAttempts(string data, GuestFileStatus status)
     {
@@ -355,7 +474,7 @@ public sealed class GuestProfileSessionTests
         }
         else
         {
-            File.WriteAllText(Primary, "{\"schemaVersion\":3}");
+            File.WriteAllText(Primary, "{\"schemaVersion\":99}");
         }
 
         GuestProfileSession recovered = GuestProfileSession.Open(_directory);
@@ -372,7 +491,7 @@ public sealed class GuestProfileSessionTests
         Assert.That(File.Exists(Primary), Is.EqualTo(!deletePrimary));
         if (!deletePrimary)
         {
-            Assert.That(File.ReadAllText(Primary), Is.EqualTo("{\"schemaVersion\":3}"));
+            Assert.That(File.ReadAllText(Primary), Is.EqualTo("{\"schemaVersion\":99}"));
         }
     }
 
@@ -464,7 +583,7 @@ public sealed class GuestProfileSessionTests
         GuestProfileSession session = GuestProfileSession.Open(_directory);
         string original = File.ReadAllText(Primary);
         Assert.That(session.TrySave(GuestSnapshotRules.RecordCompletedMatch(session.Snapshot, true)), Is.True);
-        string divergent = validDivergentHistory ? File.ReadAllText(Primary) : "{\"schemaVersion\":3}";
+        string divergent = validDivergentHistory ? File.ReadAllText(Primary) : "{\"schemaVersion\":99}";
         File.WriteAllText(Primary, original);
         File.WriteAllText(Backup, divergent);
 

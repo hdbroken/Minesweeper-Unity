@@ -268,13 +268,21 @@ namespace Minesweeper.Persistence
         /// <summary>Clears the matching board and commits a terminal result once, including a win on the opening.</summary>
         public bool TryResolvePendingMatch(Guid matchId, MatchOutcome outcome, TimeSpan elapsed)
         {
-            return (outcome == MatchOutcome.Win || outcome == MatchOutcome.Loss) && elapsed >= TimeSpan.Zero
-                && ChangePendingOutcome(matchId, outcome, elapsed);
+            return TryResolvePendingMatch(matchId, outcome, elapsed, null);
         }
 
-        private bool ChangePendingOutcome(Guid matchId, MatchOutcome outcome, TimeSpan elapsed)
+        /// <summary>Includes the controller opening when a terminal move precedes its first checkpoint.</summary>
+        public bool TryResolvePendingMatch(Guid matchId, MatchOutcome outcome, TimeSpan elapsed,
+            (int Column, int Row)? opening)
         {
-            return ApplyMatchStatistics(snapshot => PendingOutcome(snapshot, matchId, outcome, elapsed));
+            return (outcome == MatchOutcome.Win || outcome == MatchOutcome.Loss) && elapsed >= TimeSpan.Zero
+                && ChangePendingOutcome(matchId, outcome, elapsed, opening);
+        }
+
+        private bool ChangePendingOutcome(Guid matchId, MatchOutcome outcome, TimeSpan elapsed,
+            (int Column, int Row)? opening = null)
+        {
+            return ApplyMatchStatistics(snapshot => PendingOutcome(snapshot, matchId, outcome, elapsed, opening));
         }
 
         /// <summary>Publishes the replacement and its abandonment accounting in one commit.</summary>
@@ -296,7 +304,7 @@ namespace Minesweeper.Persistence
         }
 
         private static GuestSnapshot PendingOutcome(GuestSnapshot snapshot, Guid matchId, MatchOutcome outcome,
-            TimeSpan elapsed)
+            TimeSpan elapsed, (int Column, int Row)? opening = null)
         {
             SavedMatchState pending = snapshot.PendingMatch;
             if (pending?.MatchId != matchId)
@@ -304,10 +312,25 @@ namespace Minesweeper.Persistence
                 return snapshot;
             }
 
+            if (opening.HasValue && ((pending.HasStarted && pending.Opening != opening)
+                || opening.Value.Column < 0 || opening.Value.Column >= pending.Configuration.Columns
+                || opening.Value.Row < 0 || opening.Value.Row >= pending.Configuration.Rows))
+            {
+                return snapshot;
+            }
+
+            elapsed = elapsed > pending.Elapsed ? elapsed : pending.Elapsed;
+            MatchHistoryEntry entry = null;
+            if ((pending.Opening ?? opening) is (int column, int row))
+            {
+                entry = new MatchHistoryEntry(matchId, pending.Seed, pending.GenerationVersion, (column, row),
+                    pending.Configuration, outcome, elapsed, DateTime.UtcNow);
+            }
+
             RecordedMatch recorded = snapshot.ActiveMatch;
             if (recorded != null)
             {
-                return Resolve(snapshot, recorded, outcome, elapsed);
+                return Resolve(snapshot, recorded, outcome, elapsed, entry);
             }
 
             if (!pending.HasStarted && outcome == MatchOutcome.Abandoned)
@@ -319,17 +342,18 @@ namespace Minesweeper.Persistence
             recorded = new RecordedMatch(matchId, difficulty, pending.Elapsed);
             GuestSnapshot started = snapshot.Update(snapshot.Overall.Start(), recorded, difficulty: difficulty,
                 totals: snapshot.GetStatistics(difficulty).Start());
-            return Resolve(started, recorded, outcome, elapsed);
+            return Resolve(started, recorded, outcome, elapsed, entry);
         }
 
-        private static GuestSnapshot Resolve(GuestSnapshot snapshot, RecordedMatch match, MatchOutcome outcome, TimeSpan elapsed)
+        private static GuestSnapshot Resolve(GuestSnapshot snapshot, RecordedMatch match, MatchOutcome outcome,
+            TimeSpan elapsed, MatchHistoryEntry entry = null)
         {
             TimeSpan activeTime = elapsed > match.Elapsed ? elapsed : match.Elapsed;
             MatchDifficulty difficulty = match.Difficulty;
             MatchStatistics totals = snapshot.GetStatistics(difficulty);
             return snapshot.Update(snapshot.Overall.Resolve(outcome, activeTime, tracksBestTime: false), null,
                 difficulty: difficulty, totals: totals.Resolve(outcome, activeTime, difficulty != MatchDifficulty.Custom),
-                resolvedMatchId: match.Id);
+                resolvedMatchId: match.Id, historyEntry: entry);
         }
 
         private bool ApplyMatchStatistics(Func<GuestSnapshot, GuestSnapshot> update, bool retainOnFailure = true)
@@ -415,8 +439,8 @@ namespace Minesweeper.Persistence
                 return false;
             }
 
-            GuestProfileStatus outcome = _store.Commit(data, _committedContent,
-                out GuestSnapshotStore.State state, out string content);
+            GuestProfileStatus outcome = _store.Commit(snapshot, data, _committedContent,
+                out GuestSnapshotStore.State state, out string content, out GuestSnapshot committed);
             if (state != null)
             {
                 UpdateFileStatuses(state);
@@ -429,7 +453,7 @@ namespace Minesweeper.Persistence
             }
 
             _committedContent = content;
-            Snapshot = snapshot;
+            Snapshot = committed;
             _hasPersistedSnapshot = true;
             _uncommittedMatchStatistics = null;
             return true;

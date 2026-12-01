@@ -1,11 +1,26 @@
 using System;
+using System.Collections.Generic;
 
 namespace Minesweeper.Persistence
 {
     /// <summary>Contains the guest identity and all locally committed match data.</summary>
     public sealed class GuestSnapshot
     {
-        public const int SchemaVersion = 2;
+        public const int SchemaVersion = 3;
+        internal const int SchemaWithoutHistory = 2;
+        internal MatchHistoryJournal.Prefix HistoryPrefix { get; }
+        internal MatchHistoryEntry[] UnpublishedHistory { get; }
+
+        public long ConfirmedHistoryCount => HistoryPrefix?.Count ?? 0;
+
+        /// <summary>Enumerates the history confirmed together with this snapshot.</summary>
+        public IEnumerable<MatchHistoryEntry> ReadConfirmedHistory()
+        {
+            for (long ordinal = 1; ordinal <= ConfirmedHistoryCount; ordinal++)
+            {
+                yield return HistoryPrefix.Rows.Get(ordinal).Entry;
+            }
+        }
         internal const int ResolvedMatchCapacity = 128;
         private readonly MatchStatistics[] _byDifficulty;
         private readonly Guid[] _resolvedMatches;
@@ -35,8 +50,11 @@ namespace Minesweeper.Persistence
         internal GuestSnapshot(Guid guestId, DateTime createdUtc, MatchStatistics overall,
             MatchStatistics[] byDifficulty, RecordedMatch activeMatch, string activeMatchCheckpointJson,
             object origin = null, Guid[] resolvedMatches = null, SavedMatchState pendingMatch = null,
-            string retainedLegacyCheckpointJson = null)
+            string retainedLegacyCheckpointJson = null, MatchHistoryJournal.Prefix historyPrefix = null,
+            MatchHistoryEntry[] unpublishedHistory = null)
         {
+            HistoryPrefix = historyPrefix;
+            UnpublishedHistory = unpublishedHistory ?? Array.Empty<MatchHistoryEntry>();
             GuestId = guestId;
             CreatedUtc = createdUtc;
             Overall = overall;
@@ -60,13 +78,22 @@ namespace Minesweeper.Persistence
             return _byDifficulty[(int)difficulty];
         }
 
-        internal bool WasResolved(Guid matchId) => Array.IndexOf(_resolvedMatches, matchId) >= 0;
+        internal bool WasResolved(Guid matchId) => Array.IndexOf(_resolvedMatches, matchId) >= 0
+            || (HistoryPrefix?.Rows.Contains(matchId, ConfirmedHistoryCount) ?? false)
+            || Array.Exists(UnpublishedHistory, entry => entry.MatchId == matchId);
+
+        internal GuestSnapshot WithConfirmedHistory(MatchHistoryJournal.Prefix prefix) =>
+            ReferenceEquals(prefix, HistoryPrefix) && UnpublishedHistory.Length == 0
+                ? this
+                : new GuestSnapshot(GuestId, CreatedUtc, Overall, _byDifficulty, ActiveMatch, ActiveMatchCheckpointJson,
+                    Origin, _resolvedMatches, PendingMatch, RetainedLegacyCheckpointJson, prefix);
 
         internal Guid GetResolvedMatchId(int index) => _resolvedMatches[index];
 
         internal GuestSnapshot Update(MatchStatistics overall, RecordedMatch activeMatch,
             string checkpointJson = null, MatchDifficulty? difficulty = null, MatchStatistics totals = default,
-            Guid? resolvedMatchId = null, SavedMatchState pendingMatch = null, bool retainOpaqueCheckpoint = false)
+            Guid? resolvedMatchId = null, SavedMatchState pendingMatch = null, bool retainOpaqueCheckpoint = false,
+            MatchHistoryEntry historyEntry = null)
         {
             MatchStatistics[] byDifficulty = _byDifficulty;
             if (difficulty.HasValue)
@@ -79,8 +106,16 @@ namespace Minesweeper.Persistence
             string retainedCheckpoint = retainOpaqueCheckpoint
                 ? ActiveMatchCheckpointJson ?? RetainedLegacyCheckpointJson
                 : RetainedLegacyCheckpointJson;
+            MatchHistoryEntry[] unpublished = UnpublishedHistory;
+            if (historyEntry != null)
+            {
+                unpublished = new MatchHistoryEntry[UnpublishedHistory.Length + 1];
+                Array.Copy(UnpublishedHistory, unpublished, UnpublishedHistory.Length);
+                unpublished[unpublished.Length - 1] = historyEntry;
+            }
+
             return new GuestSnapshot(GuestId, CreatedUtc, overall, byDifficulty, activeMatch, checkpointJson,
-                Origin, resolvedMatches, pendingMatch, retainedCheckpoint);
+                Origin, resolvedMatches, pendingMatch, retainedCheckpoint, HistoryPrefix, unpublished);
         }
 
         /// <summary>Keeps the most recent resolved identities in resolution order.</summary>
