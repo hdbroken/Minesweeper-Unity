@@ -20,10 +20,13 @@ public class HamburgerMenuView : MonoBehaviour
     [SerializeField] private Button _cancelRestartButton;
     [SerializeField] private Button _confirmRestartButton;
     [SerializeField] private SettingsController _pauseSettings;
+    [SerializeField] private Image _panelCrest;
+    [SerializeField] private Sprite _resultCrest;
 
     private string _optionsTitle;
     private string _restartLabel;
     private string _mainMenuLabel;
+    private Sprite _pauseCrest;
     private bool _showingResult;
 
     internal bool IsShowingResult => _showingResult;
@@ -91,6 +94,12 @@ public class HamburgerMenuView : MonoBehaviour
             _optionsTitle = title.text;
             _restartLabel = restart.text;
             _mainMenuLabel = mainMenu.text;
+            if (_panelCrest && _resultCrest)
+            {
+                _pauseCrest = _panelCrest.sprite;
+                _panelCrest.sprite = _resultCrest;
+            }
+
             _showingResult = true;
         }
 
@@ -111,6 +120,11 @@ public class HamburgerMenuView : MonoBehaviour
         _panel.GetComponentInChildren<TMP_Text>(true).text = _optionsTitle;
         _restartButton.GetComponentInChildren<TMP_Text>(true).text = _restartLabel;
         _mainMenuButton.GetComponentInChildren<TMP_Text>(true).text = _mainMenuLabel;
+        if (_panelCrest && _resultCrest)
+        {
+            _panelCrest.sprite = _pauseCrest;
+        }
+
         _settingsButton.gameObject.SetActive(true);
         _showingResult = false;
         Hide();

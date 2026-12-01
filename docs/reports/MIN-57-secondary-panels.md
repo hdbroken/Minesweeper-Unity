@@ -1,0 +1,25 @@
+# MIN-57 · Paneles secundarios y resultados
+
+Revisión de Codex del 1 de diciembre de 2026 en Unity 6000.3.5f2, sobre la base `0df0739`. Se revisó cada familia en concepto, recursos e implementación. La revisión visual se hizo sobre las escenas guardadas y los resultados con perfiles locales aislados durante las comprobaciones dirigidas.
+
+| Familia | Concepto aprobado | Recursos aprobados | Implementación revisada en Unity |
+| --- | --- | --- | --- |
+| Settings y ajustes en pausa | Agrupar audio, vibración y preferencias. Mantener el restablecimiento como confirmación separada. | Marco, controles y estados del kit de MIN-55 con etiquetas TMP. | Foco, Random, confirmación y retorno a los valores predeterminados en la vista compacta. Las pruebas de escena verifican Cancel, confirmación, guardado, error de escritura y Back. |
+| Statistics, Match History y Personal Records | Conservar las tres pestañas, el desplazamiento de Totals y cuatro filas reutilizables por página. | Marco compartido, fila del historial con márgenes propios y textos TMP. | Totals desplazado, historial y récords vacíos y con datos, segunda página y paginación deshabilitada en sus límites. Las pruebas verifican los enlaces de las filas, los filtros, Back, la comparación con guardado y la recuperación o conflicto de escritura. |
+| Account y Credits | Mantener las rutas independientes, con el estado de cuenta y una salida visible. | Marco y acción de regreso del kit con texto TMP activo. | Invitado con Sign In deshabilitado, mensaje largo de confirmación y Credits en la vista compacta. Las pruebas verifican el recorrido offline y la confirmación de borrado con un proveedor de prueba. |
+| Confirmaciones, errores y persistencia | Mantener un encabezado, mensaje de estado y acciones según el contexto. | Marcos y botones compartidos con mensajes TMP vivos. | Confirmación de Settings visible y cancelable. Las pruebas de escena recorren el reemplazo de partida, los errores de Settings y los estados temporales y de solo lectura de Statistics. En Beach se invocaron Restart y Cancel en el HUD de pausa y se comprobó que se restauraran sus controles. |
+| Victoria y derrota | Reusar el panel de opciones como plantilla de resultado. Mantener Jugar de nuevo y Menú principal en la misma posición en los tres temas. | Marco del kit, TMP y mascotas ya importadas de Beach, Forest y Space. | Victoria y derrota renderizadas en los tres temas. En Beach se ejecutaron los botones de resultado, se comprobó que Jugar de nuevo restaurara el panel de pausa y que Menú principal emitiera la solicitud de retorno. |
+
+## Evidencia de verificación
+
+- **53 de 53 pruebas dirigidas pasaron** en el Editor, según `Logs/MIN-57-EditMode.xml`. Incluyen las rutas de Main Menu, Settings y Account, las consultas de historial y estadísticas, las preferencias y el catálogo de temas. Las pruebas de escena aislaron sus datos de perfil y preferencias.
+- Las capturas locales de la sesión anterior están en `Assets/Logs/MIN-57/`. Se revisaron las vistas de referencia y compactas, incluidas `final-settings-focus-compact.png`, `final-settings-confirm-compact.png`, `final-totals-scrolled-compact.png`, `final-history-page-2.png`, `final-records-full.png` y `final-account-compact-long-text.png`. Los archivos `final-forest-*.png` y `final-space-*.png` cubren ambos desenlaces. El registro del Editor mostró que las dos capturas anteriores con «beach» en el nombre procedían de Forest. Beach se verificó de nuevo abriendo su escena explícitamente y capturando Game View a 390 × 844. Las capturas correctas son `Logs/MIN-57-Beach-Won.png` y `Logs/MIN-57-Beach-Lost.png`.
+- En Play Mode se comprobó que el HUD de Beach tuviera un área segura activa y que la función compartida de ajuste convirtiera un área con márgenes de una resolución simulada de 1170 × 2532 a 390 × 844. `Logs/MIN-57-beach-verification.json` registra ese chequeo, el enlace de la mascota de Beach, el título TMP y los controles de pausa y resultado. El chequeo de área segura se hizo en Unity con valores simulados.
+
+## Entrega y reversión
+
+[MainScene.unity](../../Assets/Scenes/MainScene.unity) guarda los paneles secundarios y sus referencias. [PauseSettings.prefab](../../Assets/GeneratedThemes/Prefabs/PauseSettings.prefab) guarda la variante de pausa. [StatisticsResultRow.prefab](../../Assets/Prefabs/StatisticsResultRow.prefab) guarda el estilo de fila reutilizado. Los HUD de [Beach](../../Assets/GeneratedThemes/Prefabs/Beach/HUD.prefab), [Forest](../../Assets/GeneratedThemes/Prefabs/Forest/HUD.prefab) y [Space](../../Assets/GeneratedThemes/Prefabs/Space/HUD.prefab) guardan las referencias de cada tema. [HamburgerMenuView.cs](../../Assets/Scripts/View/HamburgerMenuView.cs) selecciona la mascota de resultado y restaura la de pausa al limpiar el resultado.
+
+La búsqueda de rutas de autoría en el repositorio encontró generadores de arte y tablero. El sondeo de rendimiento genera su propia escena de prueba. Los paneles de esta entrega tienen como fuente los activos guardados en Unity.
+
+Para revertir la entrega, usar el flujo Git del proyecto sobre el commit de MIN-57.
