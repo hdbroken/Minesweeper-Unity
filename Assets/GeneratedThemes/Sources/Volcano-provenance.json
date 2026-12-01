@@ -1,0 +1,252 @@
+{
+  "generator": "OpenAI integrated image generation",
+  "sources": {
+    "Volcano-Background.png": {
+      "prompt": "Portrait 1:2 premium hand-painted casual Minesweeper game background, richly painted original environment, a distant volcanic caldera above the upper third, sparse warm amber lava streams and charcoal volcanic rock, rough dark quiet obsidian plateau occupying the middle 70 percent for board readability, tiny ember accents only at edges, subtle red atmospheric haze, framed in black basalt. No game board, UI, text, lettering, icons, characters or decorative border.",
+      "sha256": "efc3b8a8ffd61bd4b661b2ed2985854db9062366a2b533e3aa3f2f560484b772"
+    },
+    "Volcano-Atlas.png": {
+      "prompt": "Square 3 by 3 production sprite atlas, 9 equally spaced isolated items on genuinely transparent backdrop with huge gutters, fully fit one item in each equal cell, no text. Row 1: three front-on evenly squared flat-plan obsidian game tiles, same bevel silhouette and average muted dark charcoal brightness, upper-left reddish highlight, each with subtly different lava seam. Row 2: fourth matching obsidian square tile with different seam, flat pale warm gray ash square texture with straight edges and no bevel for numbers, red pennant on gold pole. Row 3: round black spiked mine with small molten glow, diagonal brass shovel, unique upright vermilion volcanic crystal crest. Clean silhouettes, premium painted video game sprites, no shadows beyond silhouette.",
+      "sha256": "fe641ba9ac18152fadb07104ed995459d6cecd742db8a791b19c141df41d918d"
+    }
+  },
+  "exports": {
+    "Background.png": {
+      "source": "Volcano-Background.png",
+      "sourceBox": [
+        0,
+        0,
+        887,
+        1774
+      ],
+      "transform": "Lanczos resize",
+      "size": [
+        768,
+        1536
+      ],
+      "alphaBounds": null,
+      "sha256": "274e4912d8b689b93b379a861d4f12d1de5342087a8eeb903d784419535ef8b0"
+    },
+    "SelectionPreview.png": {
+      "source": "Volcano-Background.png",
+      "sourceBox": [
+        0,
+        0,
+        887,
+        1774
+      ],
+      "transform": "Lanczos resize",
+      "size": [
+        128,
+        256
+      ],
+      "alphaBounds": null,
+      "sha256": "e15ed9832557abdc81052b510b299645f8ccd38ea26a698705ced2d7600ffbf2"
+    },
+    "Covered0.png": {
+      "source": "Volcano-Atlas.png",
+      "sourceBox": [
+        51,
+        46,
+        374,
+        373
+      ],
+      "transform": "Normalized square silhouette, restrained lava saturation",
+      "size": [
+        128,
+        128
+      ],
+      "alphaBounds": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "sha256": "491c4c566adcbbd54d8c95a48556f1f9b5a44d00b70be3703ae3c745eb4f0c77"
+    },
+    "Covered1.png": {
+      "source": "Volcano-Atlas.png",
+      "sourceBox": [
+        465,
+        46,
+        789,
+        373
+      ],
+      "transform": "Normalized square silhouette, restrained lava saturation",
+      "size": [
+        128,
+        128
+      ],
+      "alphaBounds": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "sha256": "8049c09c70a5cea04447c55e5f3b3e47f2eeffb9759eaf5837484947556a67b7"
+    },
+    "Covered2.png": {
+      "source": "Volcano-Atlas.png",
+      "sourceBox": [
+        880,
+        46,
+        1204,
+        373
+      ],
+      "transform": "Normalized square silhouette, restrained lava saturation",
+      "size": [
+        128,
+        128
+      ],
+      "alphaBounds": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "sha256": "6cb8137b86b348c594c9e79d582ce663d1749390201f5be1d74c36cc9b741200"
+    },
+    "Covered3.png": {
+      "source": "Volcano-Atlas.png",
+      "sourceBox": [
+        51,
+        462,
+        374,
+        789
+      ],
+      "transform": "Normalized square silhouette, restrained lava saturation",
+      "size": [
+        128,
+        128
+      ],
+      "alphaBounds": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "sha256": "2ef851170c17af9a00bfc38347d3d248a4b2573a7b444a2d0c54072a5b0b0824"
+    },
+    "Floor.png": {
+      "source": "Volcano-Atlas.png",
+      "sourceBox": [
+        490,
+        490,
+        764,
+        763
+      ],
+      "transform": "Flattened interior, softened and brightened for dark digits",
+      "size": [
+        128,
+        128
+      ],
+      "alphaBounds": null,
+      "sha256": "f4b9ba1ece9fa7e7f0062972419b5c1b82cd2cf6ab3fdaf91f20b0119a2d0e79"
+    },
+    "Flag.png": {
+      "source": "Volcano-Atlas.png",
+      "sourceBox": [
+        937,
+        447,
+        1205,
+        810
+      ],
+      "transform": "Centered, aspect preserved",
+      "size": [
+        96,
+        96
+      ],
+      "alphaBounds": [
+        16,
+        5,
+        79,
+        91
+      ],
+      "sha256": "2aa4044d0f5f87843edce3cb22e8c80d9869e840b4a9ff751a99ac5b3e10db56"
+    },
+    "Mine.png": {
+      "source": "Volcano-Atlas.png",
+      "sourceBox": [
+        31,
+        869,
+        393,
+        1221
+      ],
+      "transform": "Centered, aspect preserved",
+      "size": [
+        96,
+        96
+      ],
+      "alphaBounds": [
+        5,
+        6,
+        91,
+        90
+      ],
+      "sha256": "e42cb0627587372aa2849c36a9aff7d2153fc8e6c7547c143afeec1e8e6d3544"
+    },
+    "Shovel.png": {
+      "source": "Volcano-Atlas.png",
+      "sourceBox": [
+        460,
+        857,
+        790,
+        1226
+      ],
+      "transform": "Centered, aspect preserved",
+      "size": [
+        96,
+        96
+      ],
+      "alphaBounds": [
+        9,
+        5,
+        86,
+        91
+      ],
+      "sha256": "1bd711a3a199950cb1dfea12d153dca7a30a58ec62eb8bb0872d7718cc325433"
+    },
+    "Crest.png": {
+      "source": "Volcano-Atlas.png",
+      "sourceBox": [
+        876,
+        858,
+        1208,
+        1224
+      ],
+      "transform": "Centered, aspect preserved",
+      "size": [
+        96,
+        96
+      ],
+      "alphaBounds": [
+        9,
+        5,
+        87,
+        91
+      ],
+      "sha256": "6fe14b9918372cda82976475c555d62476ac7b36ddf2385421359fab43bf95d8"
+    },
+    "Decoration.png": {
+      "source": "Volcano-Atlas.png",
+      "sourceBox": [
+        876,
+        858,
+        1208,
+        1224
+      ],
+      "transform": "Muted in the local stone palette, alpha scaled to 78%",
+      "size": [
+        96,
+        96
+      ],
+      "alphaBounds": [
+        9,
+        5,
+        87,
+        91
+      ],
+      "sha256": "018f692d194a6fa17304eb9b29205d53cf23d7c237d7738f0e5d9d4af16cb9cf"
+    }
+  }
+}

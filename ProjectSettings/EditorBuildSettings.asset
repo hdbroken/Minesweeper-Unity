@@ -20,6 +20,12 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/GeneratedThemes/Scenes/Frozen.unity
     guid: b43582860cddb4340831d165a73c4f06
+  - enabled: 1
+    path: Assets/GeneratedThemes/Scenes/Volcano.unity
+    guid: 1ab8c1d655291ca41970908fe722cd11
+  - enabled: 1
+    path: Assets/GeneratedThemes/Scenes/Underwater.unity
+    guid: d784ebded131f594ead0393367519e84
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0

@@ -1,0 +1,252 @@
+{
+  "generator": "OpenAI integrated image generation",
+  "sources": {
+    "Underwater-Background.png": {
+      "prompt": "Portrait 1:2 premium hand-painted casual Minesweeper game background, richly painted submerged reef, deep teal open water and subtle soft descending light rays at top, distant reef ledges, elegant muted purple and rust coral with sea grass and kelp clustered at lower corners and side margins. Quiet shaded turquoise central 70 percent for game board, dense blue marine atmosphere, fully submerged, no beach, no sand, no land, no UI or text or game tiles.",
+      "sha256": "9323ba53d902146a1c11ad6bd26b1aee1a08c770816c33bd391d44c98f7f5e07"
+    },
+    "Underwater-Atlas.png": {
+      "prompt": "Square 3 by 3 production sprite atlas, 9 equally spaced isolated items on genuinely transparent backdrop with huge gutters, fully fit one item in each equal cell, no text. Row 1: three front-on evenly squared flat-plan bluish teal submerged reef slate game tiles, same bevel silhouette and average muted dark teal brightness, upper-left aqua highlight, subtly distinct slate veins, no sand. Row 2: fourth matching teal square tile with distinct slate vein, flat pale cool gray-blue stone square texture with straight edges and no bevel for numbers, bright red pennant on gold pole. Row 3: round black spiked submerged mine with subtle turquoise accent, diagonal brass shovel with blue grip, distinctive pink branched coral crest. Clean silhouettes, premium painted video game sprites, no shadows beyond silhouette.",
+      "sha256": "1c2e24297d7987f6bead2ee0b0ffea2f258bf48435ad8512ca652343393d60a2"
+    }
+  },
+  "exports": {
+    "Background.png": {
+      "source": "Underwater-Background.png",
+      "sourceBox": [
+        0,
+        0,
+        887,
+        1774
+      ],
+      "transform": "Lanczos resize",
+      "size": [
+        768,
+        1536
+      ],
+      "alphaBounds": null,
+      "sha256": "59910464c1ec28fd6871465f7a074df1477194dac182c174b287d44fbf858691"
+    },
+    "SelectionPreview.png": {
+      "source": "Underwater-Background.png",
+      "sourceBox": [
+        0,
+        0,
+        887,
+        1774
+      ],
+      "transform": "Lanczos resize",
+      "size": [
+        128,
+        256
+      ],
+      "alphaBounds": null,
+      "sha256": "76782b0de38533ed2d669679e9d7cec1e070b437652033f6fdca83e11b8c47b7"
+    },
+    "Covered0.png": {
+      "source": "Underwater-Atlas.png",
+      "sourceBox": [
+        59,
+        59,
+        366,
+        365
+      ],
+      "transform": "Normalized square silhouette",
+      "size": [
+        128,
+        128
+      ],
+      "alphaBounds": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "sha256": "8ca7305b0d8a624030b2aef4c82167cedb33e1c001794b7c47bc90c0e9eae65e"
+    },
+    "Covered1.png": {
+      "source": "Underwater-Atlas.png",
+      "sourceBox": [
+        473,
+        59,
+        782,
+        366
+      ],
+      "transform": "Normalized square silhouette",
+      "size": [
+        128,
+        128
+      ],
+      "alphaBounds": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "sha256": "1a74ee24aefc171bb0920f1cbaedbac9cc8ed1c1bf1ec19cf496e2524ec072ab"
+    },
+    "Covered2.png": {
+      "source": "Underwater-Atlas.png",
+      "sourceBox": [
+        888,
+        59,
+        1197,
+        366
+      ],
+      "transform": "Normalized square silhouette",
+      "size": [
+        128,
+        128
+      ],
+      "alphaBounds": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "sha256": "c507d30693f28f4cb15405889810d293ffe77b810ca142963f863c95efcda1ab"
+    },
+    "Covered3.png": {
+      "source": "Underwater-Atlas.png",
+      "sourceBox": [
+        59,
+        473,
+        367,
+        780
+      ],
+      "transform": "Normalized square silhouette",
+      "size": [
+        128,
+        128
+      ],
+      "alphaBounds": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "sha256": "1a5bb32284ee921f8c89b0dd0d7aa3566040af5d1729fbca979ae81025eb8b70"
+    },
+    "Floor.png": {
+      "source": "Underwater-Atlas.png",
+      "sourceBox": [
+        491,
+        491,
+        763,
+        762
+      ],
+      "transform": "Flattened interior, softened and brightened for dark digits",
+      "size": [
+        128,
+        128
+      ],
+      "alphaBounds": null,
+      "sha256": "e6565cc3613c37683d6aef8d709d8264bb2e32945afe5d0546131cc709b29a4b"
+    },
+    "Flag.png": {
+      "source": "Underwater-Atlas.png",
+      "sourceBox": [
+        917,
+        451,
+        1204,
+        795
+      ],
+      "transform": "Centered, aspect preserved",
+      "size": [
+        96,
+        96
+      ],
+      "alphaBounds": [
+        12,
+        5,
+        84,
+        91
+      ],
+      "sha256": "2b3abba4cfb3183c2cac95b3fee34d6f7d02fb93e734e472d46aca631064f459"
+    },
+    "Mine.png": {
+      "source": "Underwater-Atlas.png",
+      "sourceBox": [
+        41,
+        861,
+        386,
+        1202
+      ],
+      "transform": "Centered, aspect preserved",
+      "size": [
+        96,
+        96
+      ],
+      "alphaBounds": [
+        5,
+        5,
+        91,
+        90
+      ],
+      "sha256": "73f9402e53cf3ed2f02dea2a50132df5cc3d22e3d661f4ec4abf2de002501f3b"
+    },
+    "Shovel.png": {
+      "source": "Underwater-Atlas.png",
+      "sourceBox": [
+        475,
+        860,
+        782,
+        1212
+      ],
+      "transform": "Centered, aspect preserved",
+      "size": [
+        96,
+        96
+      ],
+      "alphaBounds": [
+        10,
+        5,
+        85,
+        91
+      ],
+      "sha256": "5325dce2ba8dc15b99d1c8a0be060f93955e97e0f53c41ea31769574702a8da2"
+    },
+    "Crest.png": {
+      "source": "Underwater-Atlas.png",
+      "sourceBox": [
+        853,
+        865,
+        1219,
+        1201
+      ],
+      "transform": "Centered, aspect preserved",
+      "size": [
+        96,
+        96
+      ],
+      "alphaBounds": [
+        5,
+        8,
+        91,
+        87
+      ],
+      "sha256": "f12e6cece87a1b7117bafb9ad74b9b53b66f5a680575c3cf321b13cd8b9368cc"
+    },
+    "Decoration.png": {
+      "source": "Underwater-Atlas.png",
+      "sourceBox": [
+        853,
+        865,
+        1219,
+        1201
+      ],
+      "transform": "Muted in the local stone palette, alpha scaled to 78%",
+      "size": [
+        96,
+        96
+      ],
+      "alphaBounds": [
+        5,
+        8,
+        91,
+        87
+      ],
+      "sha256": "239dbfeea17a6fd4c2523dbed3d2127d41628072497cda76491bdcfab33d32c7"
+    }
+  }
+}

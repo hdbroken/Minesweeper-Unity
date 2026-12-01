@@ -1,0 +1,988 @@
+fileFormatVersion: 2
+guid: 196eb1b6a4cff6d42af2e7fe1b0d6cf9
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5211842022355499643
+    second: Volcano-Atlas_0
+  - first:
+      213: -7480326871677136277
+    second: Volcano-Atlas_1
+  - first:
+      213: 4603477098191340093
+    second: Volcano-Atlas_2
+  - first:
+      213: -4521098417837813022
+    second: Volcano-Atlas_3
+  - first:
+      213: -5783773846419263812
+    second: Volcano-Atlas_4
+  - first:
+      213: 5223660991064822876
+    second: Volcano-Atlas_5
+  - first:
+      213: -4611538231086971261
+    second: Volcano-Atlas_6
+  - first:
+      213: -4986044690290863496
+    second: Volcano-Atlas_7
+  - first:
+      213: 1019683534250878750
+    second: Volcano-Atlas_8
+  - first:
+      213: 8251998164895347575
+    second: Volcano-Atlas_9
+  - first:
+      213: 3552436438270610620
+    second: Volcano-Atlas_10
+  - first:
+      213: 2976411762583350570
+    second: Volcano-Atlas_11
+  - first:
+      213: -8963163482781965690
+    second: Volcano-Atlas_12
+  - first:
+      213: 4942974259904869791
+    second: Volcano-Atlas_13
+  - first:
+      213: 6878688222676464270
+    second: Volcano-Atlas_14
+  - first:
+      213: -5925005878088099332
+    second: Volcano-Atlas_15
+  - first:
+      213: -8642681299562608039
+    second: Volcano-Atlas_16
+  - first:
+      213: 8481700493950043874
+    second: Volcano-Atlas_17
+  - first:
+      213: -389727356629102974
+    second: Volcano-Atlas_18
+  - first:
+      213: -1008482521826407280
+    second: Volcano-Atlas_19
+  - first:
+      213: -5331267779343062540
+    second: Volcano-Atlas_20
+  - first:
+      213: -6850239235492175955
+    second: Volcano-Atlas_21
+  - first:
+      213: 7099276179702933606
+    second: Volcano-Atlas_22
+  - first:
+      213: -5226105609260611042
+    second: Volcano-Atlas_23
+  - first:
+      213: -2190162095708631202
+    second: Volcano-Atlas_24
+  - first:
+      213: -658045635214298991
+    second: Volcano-Atlas_25
+  - first:
+      213: -6300497816733086481
+    second: Volcano-Atlas_26
+  - first:
+      213: 6721119513179336845
+    second: Volcano-Atlas_27
+  - first:
+      213: -4531673812758794927
+    second: Volcano-Atlas_28
+  - first:
+      213: -5799687657063064114
+    second: Volcano-Atlas_29
+  - first:
+      213: 8086413678133416722
+    second: Volcano-Atlas_30
+  - first:
+      213: -6627790688971832995
+    second: Volcano-Atlas_31
+  - first:
+      213: 4983904906504300993
+    second: Volcano-Atlas_32
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Volcano-Atlas_0
+      rect:
+        serializedVersion: 2
+        x: 193
+        y: 1237
+        width: 19
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5850c005b41dba7b0800000000000000
+      internalID: -5211842022355499643
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Volcano-Atlas_1
+      rect:
+        serializedVersion: 2
+        x: 211
+        y: 1245
+        width: 20
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6210e9b75a803890800000000000000
+      internalID: -7480326871677136277
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Volcano-Atlas_2
+      rect:
+        serializedVersion: 2
+        x: 236
+        y: 1237
+        width: 36
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d324751d706d2ef30800000000000000
+      internalID: 4603477098191340093
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Volcano-Atlas_3
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 379
+        width: 459
+        height: 847
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e2523a51f4d141c0800000000000000
+      internalID: -4521098417837813022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Volcano-Atlas_4
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 987
+        width: 11
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cbe2cf69458ebbfa0800000000000000
+      internalID: -5783773846419263812
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Volcano-Atlas_5
+      rect:
+        serializedVersion: 2
+        x: 458
+        y: 805
+        width: 351
+        height: 429
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c54db77cefb2e7840800000000000000
+      internalID: 5223660991064822876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Volcano-Atlas_6
+      rect:
+        serializedVersion: 2
+        x: 808
+        y: 801
+        width: 421
+        height: 429
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3868deb69668000c0800000000000000
+      internalID: -4611538231086971261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Volcano-Atlas_7
+      rect:
+        serializedVersion: 2
+        x: 826
+        y: 890
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8729df875c20ecab0800000000000000
+      internalID: -4986044690290863496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Volcano-Atlas_8
+      rect:
+        serializedVersion: 2
+        x: 948
+        y: 861
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e17a65a95c4a62e00800000000000000
+      internalID: 1019683534250878750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Volcano-Atlas_9
+      rect:
+        serializedVersion: 2
+        x: 394
+        y: 825
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77333c92c9cf48270800000000000000
+      internalID: 8251998164895347575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Volcano-Atlas_10
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 827
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cbc06467e1acc4130800000000000000
+      internalID: 3552436438270610620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Volcano-Atlas_11
+      rect:
+        serializedVersion: 2
+        x: 643
+        y: 827
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2d23167ab65e4920800000000000000
+      internalID: 2976411762583350570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Volcano-Atlas_12
+      rect:
+        serializedVersion: 2
+        x: 784
+        y: 803
+        width: 19
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68227012d427c9380800000000000000
+      internalID: -8963163482781965690
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Volcano-Atlas_13
+      rect:
+        serializedVersion: 2
+        x: 798
+        y: 787
+        width: 31
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f95778f76e8f89440800000000000000
+      internalID: 4942974259904869791
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Volcano-Atlas_14
+      rect:
+        serializedVersion: 2
+        x: 826
+        y: 821
+        width: 9
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e823b416e72067f50800000000000000
+      internalID: 6878688222676464270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Volcano-Atlas_15
+      rect:
+        serializedVersion: 2
+        x: 780
+        y: 809
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf91570cb8626cda0800000000000000
+      internalID: -5925005878088099332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Volcano-Atlas_16
+      rect:
+        serializedVersion: 2
+        x: 818
+        y: 793
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95ac8a026270f0880800000000000000
+      internalID: -8642681299562608039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Volcano-Atlas_17
+      rect:
+        serializedVersion: 2
+        x: 932
+        y: 423
+        width: 309
+        height: 385
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e6c52949ad05b570800000000000000
+      internalID: 8481700493950043874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Volcano-Atlas_18
+      rect:
+        serializedVersion: 2
+        x: 460
+        y: 389
+        width: 423
+        height: 403
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28eced4b809679af0800000000000000
+      internalID: -389727356629102974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Volcano-Atlas_19
+      rect:
+        serializedVersion: 2
+        x: 804
+        y: 636
+        width: 79
+        height: 136
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09cc8545d762102f0800000000000000
+      internalID: -1008482521826407280
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Volcano-Atlas_20
+      rect:
+        serializedVersion: 2
+        x: 482
+        y: 433
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f965c173388306b0800000000000000
+      internalID: -5331267779343062540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Volcano-Atlas_21
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 392
+        width: 16
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: daf9b0e95bf0fe0a0800000000000000
+      internalID: -6850239235492175955
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Volcano-Atlas_22
+      rect:
+        serializedVersion: 2
+        x: 142
+        y: 387
+        width: 22
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 668e5956212b58260800000000000000
+      internalID: 7099276179702933606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Volcano-Atlas_23
+      rect:
+        serializedVersion: 2
+        x: 301
+        y: 353
+        width: 46
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1a485133a42977b0800000000000000
+      internalID: -5226105609260611042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Volcano-Atlas_24
+      rect:
+        serializedVersion: 2
+        x: 424
+        y: 22
+        width: 393
+        height: 384
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5f03cc8d2bfa91e0800000000000000
+      internalID: -2190162095708631202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Volcano-Atlas_25
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 15
+        width: 405
+        height: 391
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1903e033bf62ed6f0800000000000000
+      internalID: -658045635214298991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Volcano-Atlas_26
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 31
+        width: 372
+        height: 356
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fec008dfd922098a0800000000000000
+      internalID: -6300497816733086481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Volcano-Atlas_27
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 375
+        width: 10
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8030045696364d50800000000000000
+      internalID: 6721119513179336845
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Volcano-Atlas_28
+      rect:
+        serializedVersion: 2
+        x: 426
+        y: 356
+        width: 19
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15d62985da24c11c0800000000000000
+      internalID: -4531673812758794927
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Volcano-Atlas_29
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 268
+        width: 11
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ecdd980ddce538fa0800000000000000
+      internalID: -5799687657063064114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Volcano-Atlas_30
+      rect:
+        serializedVersion: 2
+        x: 780
+        y: 224
+        width: 13
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21390088566b83070800000000000000
+      internalID: 8086413678133416722
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Volcano-Atlas_31
+      rect:
+        serializedVersion: 2
+        x: 804
+        y: 53
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d514132eb7b5504a0800000000000000
+      internalID: -6627790688971832995
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Volcano-Atlas_32
+      rect:
+        serializedVersion: 2
+        x: 802
+        y: 15
+        width: 21
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c9e38a4b136a2540800000000000000
+      internalID: 4983904906504300993
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Volcano-Atlas_0: -5211842022355499643
+      Volcano-Atlas_1: -7480326871677136277
+      Volcano-Atlas_10: 3552436438270610620
+      Volcano-Atlas_11: 2976411762583350570
+      Volcano-Atlas_12: -8963163482781965690
+      Volcano-Atlas_13: 4942974259904869791
+      Volcano-Atlas_14: 6878688222676464270
+      Volcano-Atlas_15: -5925005878088099332
+      Volcano-Atlas_16: -8642681299562608039
+      Volcano-Atlas_17: 8481700493950043874
+      Volcano-Atlas_18: -389727356629102974
+      Volcano-Atlas_19: -1008482521826407280
+      Volcano-Atlas_2: 4603477098191340093
+      Volcano-Atlas_20: -5331267779343062540
+      Volcano-Atlas_21: -6850239235492175955
+      Volcano-Atlas_22: 7099276179702933606
+      Volcano-Atlas_23: -5226105609260611042
+      Volcano-Atlas_24: -2190162095708631202
+      Volcano-Atlas_25: -658045635214298991
+      Volcano-Atlas_26: -6300497816733086481
+      Volcano-Atlas_27: 6721119513179336845
+      Volcano-Atlas_28: -4531673812758794927
+      Volcano-Atlas_29: -5799687657063064114
+      Volcano-Atlas_3: -4521098417837813022
+      Volcano-Atlas_30: 8086413678133416722
+      Volcano-Atlas_31: -6627790688971832995
+      Volcano-Atlas_32: 4983904906504300993
+      Volcano-Atlas_4: -5783773846419263812
+      Volcano-Atlas_5: 5223660991064822876
+      Volcano-Atlas_6: -4611538231086971261
+      Volcano-Atlas_7: -4986044690290863496
+      Volcano-Atlas_8: 1019683534250878750
+      Volcano-Atlas_9: 8251998164895347575
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,1846 @@
+fileFormatVersion: 2
+guid: f5d7780a7d8f8804fa120640b7a051e5
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3998015188694827811
+    second: Underwater-Atlas_0
+  - first:
+      213: -4764513203583073801
+    second: Underwater-Atlas_1
+  - first:
+      213: -4161355979864269536
+    second: Underwater-Atlas_2
+  - first:
+      213: -3206038227912057119
+    second: Underwater-Atlas_3
+  - first:
+      213: -6593820860808626791
+    second: Underwater-Atlas_4
+  - first:
+      213: -7984708275717157152
+    second: Underwater-Atlas_5
+  - first:
+      213: 1538157544791154275
+    second: Underwater-Atlas_6
+  - first:
+      213: -1123802517664855046
+    second: Underwater-Atlas_7
+  - first:
+      213: 8597439853661211425
+    second: Underwater-Atlas_8
+  - first:
+      213: 6857129766553022291
+    second: Underwater-Atlas_9
+  - first:
+      213: 9034277167910837607
+    second: Underwater-Atlas_10
+  - first:
+      213: -4913283933005092179
+    second: Underwater-Atlas_11
+  - first:
+      213: 1418076340310999789
+    second: Underwater-Atlas_12
+  - first:
+      213: 2216578137845730398
+    second: Underwater-Atlas_13
+  - first:
+      213: -3371783872173847861
+    second: Underwater-Atlas_14
+  - first:
+      213: -8361451090910817339
+    second: Underwater-Atlas_15
+  - first:
+      213: 5669693803586783057
+    second: Underwater-Atlas_16
+  - first:
+      213: 2915370576342204063
+    second: Underwater-Atlas_17
+  - first:
+      213: -8251702255510016275
+    second: Underwater-Atlas_18
+  - first:
+      213: -890668829676087943
+    second: Underwater-Atlas_19
+  - first:
+      213: 5024851011011968258
+    second: Underwater-Atlas_20
+  - first:
+      213: 4486842226432145842
+    second: Underwater-Atlas_21
+  - first:
+      213: 3924376344080407297
+    second: Underwater-Atlas_22
+  - first:
+      213: -9036187310611645848
+    second: Underwater-Atlas_23
+  - first:
+      213: -8745504016522478739
+    second: Underwater-Atlas_24
+  - first:
+      213: 1651324650174382224
+    second: Underwater-Atlas_25
+  - first:
+      213: 5852798556609347297
+    second: Underwater-Atlas_26
+  - first:
+      213: 1062832687054372528
+    second: Underwater-Atlas_27
+  - first:
+      213: 1811588457305749363
+    second: Underwater-Atlas_28
+  - first:
+      213: -779850968776841003
+    second: Underwater-Atlas_29
+  - first:
+      213: 2368029409727670185
+    second: Underwater-Atlas_30
+  - first:
+      213: 8098147476489481770
+    second: Underwater-Atlas_31
+  - first:
+      213: 7755735347027181232
+    second: Underwater-Atlas_32
+  - first:
+      213: -8867311011166539054
+    second: Underwater-Atlas_33
+  - first:
+      213: 1148787183608154270
+    second: Underwater-Atlas_34
+  - first:
+      213: -9128683635919288956
+    second: Underwater-Atlas_35
+  - first:
+      213: -4933011306635446207
+    second: Underwater-Atlas_36
+  - first:
+      213: 4470286093391389423
+    second: Underwater-Atlas_37
+  - first:
+      213: -2077081997802695286
+    second: Underwater-Atlas_38
+  - first:
+      213: 3698022187389687287
+    second: Underwater-Atlas_39
+  - first:
+      213: -9150221016805754756
+    second: Underwater-Atlas_40
+  - first:
+      213: -516649294321837836
+    second: Underwater-Atlas_41
+  - first:
+      213: 2481128988119161731
+    second: Underwater-Atlas_42
+  - first:
+      213: 1067687300668166922
+    second: Underwater-Atlas_43
+  - first:
+      213: 1128183429435295816
+    second: Underwater-Atlas_44
+  - first:
+      213: -8421031313060829544
+    second: Underwater-Atlas_45
+  - first:
+      213: -6914593487165227223
+    second: Underwater-Atlas_46
+  - first:
+      213: 8869949656069207403
+    second: Underwater-Atlas_47
+  - first:
+      213: 9005770213546392095
+    second: Underwater-Atlas_48
+  - first:
+      213: -7138860775573895057
+    second: Underwater-Atlas_49
+  - first:
+      213: -5517437497683812744
+    second: Underwater-Atlas_50
+  - first:
+      213: 2013702609272187926
+    second: Underwater-Atlas_51
+  - first:
+      213: 4060496551884784915
+    second: Underwater-Atlas_52
+  - first:
+      213: -6436703391672954798
+    second: Underwater-Atlas_53
+  - first:
+      213: 5396348602875142387
+    second: Underwater-Atlas_54
+  - first:
+      213: 6058875326756637678
+    second: Underwater-Atlas_55
+  - first:
+      213: 720544289181335966
+    second: Underwater-Atlas_56
+  - first:
+      213: -5438745171247486316
+    second: Underwater-Atlas_57
+  - first:
+      213: 5227356950527582360
+    second: Underwater-Atlas_58
+  - first:
+      213: 2513473762879210649
+    second: Underwater-Atlas_59
+  - first:
+      213: 1391387159274660329
+    second: Underwater-Atlas_60
+  - first:
+      213: 6216306813124035676
+    second: Underwater-Atlas_61
+  - first:
+      213: -2467158748687662362
+    second: Underwater-Atlas_62
+  - first:
+      213: 1190479643706668981
+    second: Underwater-Atlas_63
+  - first:
+      213: -2449358186511191089
+    second: Underwater-Atlas_64
+  - first:
+      213: -4881754141145106047
+    second: Underwater-Atlas_65
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Underwater-Atlas_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 433
+        width: 405
+        height: 805
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32385c8b1adcb7730800000000000000
+      internalID: 3998015188694827811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Underwater-Atlas_1
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1180
+        width: 24
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f1c5cc1c7c01edb0800000000000000
+      internalID: -4764513203583073801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Underwater-Atlas_2
+      rect:
+        serializedVersion: 2
+        x: 396
+        y: 385
+        width: 461
+        height: 858
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02d1e3cb8c4ef36c0800000000000000
+      internalID: -4161355979864269536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Underwater-Atlas_3
+      rect:
+        serializedVersion: 2
+        x: 852
+        y: 767
+        width: 402
+        height: 471
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ee9af0d73dd183d0800000000000000
+      internalID: -3206038227912057119
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Underwater-Atlas_4
+      rect:
+        serializedVersion: 2
+        x: 858
+        y: 1191
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99df0f6dcda0e74a0800000000000000
+      internalID: -6593820860808626791
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Underwater-Atlas_5
+      rect:
+        serializedVersion: 2
+        x: 826
+        y: 1110
+        width: 35
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0eec1c6c02e903190800000000000000
+      internalID: -7984708275717157152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Underwater-Atlas_6
+      rect:
+        serializedVersion: 2
+        x: 380
+        y: 1028
+        width: 37
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36e1dd13322a85510800000000000000
+      internalID: 1538157544791154275
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Underwater-Atlas_7
+      rect:
+        serializedVersion: 2
+        x: 394
+        y: 962
+        width: 17
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afb85e870937760f0800000000000000
+      internalID: -1123802517664855046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Underwater-Atlas_8
+      rect:
+        serializedVersion: 2
+        x: 404
+        y: 944
+        width: 21
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12b4347eefd305770800000000000000
+      internalID: 8597439853661211425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Underwater-Atlas_9
+      rect:
+        serializedVersion: 2
+        x: 852
+        y: 931
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35f662a213b692f50800000000000000
+      internalID: 6857129766553022291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Underwater-Atlas_10
+      rect:
+        serializedVersion: 2
+        x: 402
+        y: 917
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76d5fb3f733306d70800000000000000
+      internalID: 9034277167910837607
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Underwater-Atlas_11
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 889
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: daae89c6b4280dbb0800000000000000
+      internalID: -4913283933005092179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Underwater-Atlas_12
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 891
+        width: 15
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de28f901be40ea310800000000000000
+      internalID: 1418076340310999789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Underwater-Atlas_13
+      rect:
+        serializedVersion: 2
+        x: 989
+        y: 827
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5c013b821ed2ce10800000000000000
+      internalID: 2216578137845730398
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Underwater-Atlas_14
+      rect:
+        serializedVersion: 2
+        x: 1029
+        y: 817
+        width: 11
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bcacfa7ce640531d0800000000000000
+      internalID: -3371783872173847861
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Underwater-Atlas_15
+      rect:
+        serializedVersion: 2
+        x: 860
+        y: 425
+        width: 394
+        height: 385
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c3557f988826fb80800000000000000
+      internalID: -8361451090910817339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Underwater-Atlas_16
+      rect:
+        serializedVersion: 2
+        x: 1115
+        y: 803
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 157060c997cceae40800000000000000
+      internalID: 5669693803586783057
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Underwater-Atlas_17
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 728
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9eb087c71a757820800000000000000
+      internalID: 2915370576342204063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Underwater-Atlas_18
+      rect:
+        serializedVersion: 2
+        x: 402
+        y: 676
+        width: 25
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dee290c94801c7d80800000000000000
+      internalID: -8251702255510016275
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Underwater-Atlas_19
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 596
+        width: 11
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 975d4aa1b65b3a3f0800000000000000
+      internalID: -890668829676087943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Underwater-Atlas_20
+      rect:
+        serializedVersion: 2
+        x: 1216
+        y: 523
+        width: 21
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20d71a82f5bdbb540800000000000000
+      internalID: 5024851011011968258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Underwater-Atlas_21
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 27
+        width: 410
+        height: 421
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b9f5bd8b37744e30800000000000000
+      internalID: 4486842226432145842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Underwater-Atlas_22
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 439
+        width: 19
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10bdbd12e7f267630800000000000000
+      internalID: 3924376344080407297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Underwater-Atlas_23
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 441
+        width: 13
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86ab91b4483099280800000000000000
+      internalID: -9036187310611645848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Underwater-Atlas_24
+      rect:
+        serializedVersion: 2
+        x: 301
+        y: 443
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6bfc61ce6ab1a680800000000000000
+      internalID: -8745504016522478739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Underwater-Atlas_25
+      rect:
+        serializedVersion: 2
+        x: 364
+        y: 447
+        width: 17
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0908d7e250faae610800000000000000
+      internalID: 1651324650174382224
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Underwater-Atlas_26
+      rect:
+        serializedVersion: 2
+        x: 376
+        y: 417
+        width: 33
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ee7e9c1741593150800000000000000
+      internalID: 5852798556609347297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Underwater-Atlas_27
+      rect:
+        serializedVersion: 2
+        x: 741
+        y: 407
+        width: 40
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bebc8f92b0ffbe00800000000000000
+      internalID: 1062832687054372528
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Underwater-Atlas_28
+      rect:
+        serializedVersion: 2
+        x: 772
+        y: 443
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37738ec8a1e042910800000000000000
+      internalID: 1811588457305749363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Underwater-Atlas_29
+      rect:
+        serializedVersion: 2
+        x: 1035
+        y: 445
+        width: 19
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d8ef4cfca96d25f0800000000000000
+      internalID: -779850968776841003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Underwater-Atlas_30
+      rect:
+        serializedVersion: 2
+        x: 1091
+        y: 328
+        width: 150
+        height: 168
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a7ee78a33eecd020800000000000000
+      internalID: 2368029409727670185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Underwater-Atlas_31
+      rect:
+        serializedVersion: 2
+        x: 366
+        y: 431
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2ea1ea5936626070800000000000000
+      internalID: 8098147476489481770
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Underwater-Atlas_32
+      rect:
+        serializedVersion: 2
+        x: 713
+        y: 439
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0befe7bd438e1ab60800000000000000
+      internalID: 7755735347027181232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Underwater-Atlas_33
+      rect:
+        serializedVersion: 2
+        x: 695
+        y: 419
+        width: 13
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d2328acd9bf0f480800000000000000
+      internalID: -8867311011166539054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Underwater-Atlas_34
+      rect:
+        serializedVersion: 2
+        x: 404
+        y: 361
+        width: 31
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e984c716bdf41ff00800000000000000
+      internalID: 1148787183608154270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Underwater-Atlas_35
+      rect:
+        serializedVersion: 2
+        x: 446
+        y: 0
+        width: 355
+        height: 404
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4850c165996605180800000000000000
+      internalID: -9128683635919288956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Underwater-Atlas_36
+      rect:
+        serializedVersion: 2
+        x: 569
+        y: 385
+        width: 15
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14832035a5c6a8bb0800000000000000
+      internalID: -4933011306635446207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Underwater-Atlas_37
+      rect:
+        serializedVersion: 2
+        x: 593
+        y: 389
+        width: 9
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe266f07485a90e30800000000000000
+      internalID: 4470286093391389423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Underwater-Atlas_38
+      rect:
+        serializedVersion: 2
+        x: 599
+        y: 391
+        width: 27
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a859c978de8bc23e0800000000000000
+      internalID: -2077081997802695286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Underwater-Atlas_39
+      rect:
+        serializedVersion: 2
+        x: 737
+        y: 395
+        width: 20
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f510e22693025330800000000000000
+      internalID: 3698022187389687287
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Underwater-Atlas_40
+      rect:
+        serializedVersion: 2
+        x: 804
+        y: 0
+        width: 450
+        height: 402
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c78baf41772e30180800000000000000
+      internalID: -9150221016805754756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Underwater-Atlas_41
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 304
+        width: 25
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f89d72443e74d8f0800000000000000
+      internalID: -516649294321837836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Underwater-Atlas_42
+      rect:
+        serializedVersion: 2
+        x: 418
+        y: 341
+        width: 11
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38b54ca4badbe6220800000000000000
+      internalID: 2481128988119161731
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Underwater-Atlas_43
+      rect:
+        serializedVersion: 2
+        x: 426
+        y: 328
+        width: 27
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a03958f61ff21de00800000000000000
+      internalID: 1067687300668166922
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Underwater-Atlas_44
+      rect:
+        serializedVersion: 2
+        x: 447
+        y: 343
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84809f80adc18af00800000000000000
+      internalID: 1128183429435295816
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Underwater-Atlas_45
+      rect:
+        serializedVersion: 2
+        x: 450
+        y: 339
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 896619623ac722b80800000000000000
+      internalID: -8421031313060829544
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Underwater-Atlas_46
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 248
+        width: 62
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92f7947cbdd6a00a0800000000000000
+      internalID: -6914593487165227223
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Underwater-Atlas_47
+      rect:
+        serializedVersion: 2
+        x: 1220
+        y: 326
+        width: 11
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b657a999734681b70800000000000000
+      internalID: 8869949656069207403
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Underwater-Atlas_48
+      rect:
+        serializedVersion: 2
+        x: 1226
+        y: 324
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1af93b6b4ceafc70800000000000000
+      internalID: 9005770213546392095
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Underwater-Atlas_49
+      rect:
+        serializedVersion: 2
+        x: 1230
+        y: 316
+        width: 11
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f68c2faa2fbadec90800000000000000
+      internalID: -7138860775573895057
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Underwater-Atlas_50
+      rect:
+        serializedVersion: 2
+        x: 828
+        y: 280
+        width: 19
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87ed22814df1e63b0800000000000000
+      internalID: -5517437497683812744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Underwater-Atlas_51
+      rect:
+        serializedVersion: 2
+        x: 844
+        y: 285
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61c22f4aadb12fb10800000000000000
+      internalID: 2013702609272187926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Underwater-Atlas_52
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 260
+        width: 19
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3158acab918c95830800000000000000
+      internalID: 4060496551884784915
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Underwater-Atlas_53
+      rect:
+        serializedVersion: 2
+        x: 1238
+        y: 242
+        width: 11
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25018ce4e5c3ca6a0800000000000000
+      internalID: -6436703391672954798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Underwater-Atlas_54
+      rect:
+        serializedVersion: 2
+        x: 1248
+        y: 243
+        width: 6
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f06c86967ea3ea40800000000000000
+      internalID: 5396348602875142387
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Underwater-Atlas_55
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 227
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eeb45b52203751450800000000000000
+      internalID: 6058875326756637678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Underwater-Atlas_56
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 133
+        width: 10
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e910791a633eff900800000000000000
+      internalID: 720544289181335966
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Underwater-Atlas_57
+      rect:
+        serializedVersion: 2
+        x: 394
+        y: 136
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49a2ceb1512b584b0800000000000000
+      internalID: -5438745171247486316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Underwater-Atlas_58
+      rect:
+        serializedVersion: 2
+        x: 434
+        y: 147
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 890ad56637d4b8840800000000000000
+      internalID: 5227356950527582360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Underwater-Atlas_59
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 0
+        width: 78
+        height: 105
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9940ea40217a1e220800000000000000
+      internalID: 2513473762879210649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Underwater-Atlas_60
+      rect:
+        serializedVersion: 2
+        x: 394
+        y: 96
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e12b9ddf333f4310800000000000000
+      internalID: 1391387159274660329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Underwater-Atlas_61
+      rect:
+        serializedVersion: 2
+        x: 635
+        y: 34
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5449137c12c44650800000000000000
+      internalID: 6216306813124035676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Underwater-Atlas_62
+      rect:
+        serializedVersion: 2
+        x: 661
+        y: 17
+        width: 29
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e289fb8034e2cdd0800000000000000
+      internalID: -2467158748687662362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Underwater-Atlas_63
+      rect:
+        serializedVersion: 2
+        x: 687
+        y: 21
+        width: 15
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b73873bdee658010800000000000000
+      internalID: 1190479643706668981
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Underwater-Atlas_64
+      rect:
+        serializedVersion: 2
+        x: 201
+        y: 15
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc33e45e4b1220ed0800000000000000
+      internalID: -2449358186511191089
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Underwater-Atlas_65
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 15
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 189f0482976804cb0800000000000000
+      internalID: -4881754141145106047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Underwater-Atlas_0: 3998015188694827811
+      Underwater-Atlas_1: -4764513203583073801
+      Underwater-Atlas_10: 9034277167910837607
+      Underwater-Atlas_11: -4913283933005092179
+      Underwater-Atlas_12: 1418076340310999789
+      Underwater-Atlas_13: 2216578137845730398
+      Underwater-Atlas_14: -3371783872173847861
+      Underwater-Atlas_15: -8361451090910817339
+      Underwater-Atlas_16: 5669693803586783057
+      Underwater-Atlas_17: 2915370576342204063
+      Underwater-Atlas_18: -8251702255510016275
+      Underwater-Atlas_19: -890668829676087943
+      Underwater-Atlas_2: -4161355979864269536
+      Underwater-Atlas_20: 5024851011011968258
+      Underwater-Atlas_21: 4486842226432145842
+      Underwater-Atlas_22: 3924376344080407297
+      Underwater-Atlas_23: -9036187310611645848
+      Underwater-Atlas_24: -8745504016522478739
+      Underwater-Atlas_25: 1651324650174382224
+      Underwater-Atlas_26: 5852798556609347297
+      Underwater-Atlas_27: 1062832687054372528
+      Underwater-Atlas_28: 1811588457305749363
+      Underwater-Atlas_29: -779850968776841003
+      Underwater-Atlas_3: -3206038227912057119
+      Underwater-Atlas_30: 2368029409727670185
+      Underwater-Atlas_31: 8098147476489481770
+      Underwater-Atlas_32: 7755735347027181232
+      Underwater-Atlas_33: -8867311011166539054
+      Underwater-Atlas_34: 1148787183608154270
+      Underwater-Atlas_35: -9128683635919288956
+      Underwater-Atlas_36: -4933011306635446207
+      Underwater-Atlas_37: 4470286093391389423
+      Underwater-Atlas_38: -2077081997802695286
+      Underwater-Atlas_39: 3698022187389687287
+      Underwater-Atlas_4: -6593820860808626791
+      Underwater-Atlas_40: -9150221016805754756
+      Underwater-Atlas_41: -516649294321837836
+      Underwater-Atlas_42: 2481128988119161731
+      Underwater-Atlas_43: 1067687300668166922
+      Underwater-Atlas_44: 1128183429435295816
+      Underwater-Atlas_45: -8421031313060829544
+      Underwater-Atlas_46: -6914593487165227223
+      Underwater-Atlas_47: 8869949656069207403
+      Underwater-Atlas_48: 9005770213546392095
+      Underwater-Atlas_49: -7138860775573895057
+      Underwater-Atlas_5: -7984708275717157152
+      Underwater-Atlas_50: -5517437497683812744
+      Underwater-Atlas_51: 2013702609272187926
+      Underwater-Atlas_52: 4060496551884784915
+      Underwater-Atlas_53: -6436703391672954798
+      Underwater-Atlas_54: 5396348602875142387
+      Underwater-Atlas_55: 6058875326756637678
+      Underwater-Atlas_56: 720544289181335966
+      Underwater-Atlas_57: -5438745171247486316
+      Underwater-Atlas_58: 5227356950527582360
+      Underwater-Atlas_59: 2513473762879210649
+      Underwater-Atlas_6: 1538157544791154275
+      Underwater-Atlas_60: 1391387159274660329
+      Underwater-Atlas_61: 6216306813124035676
+      Underwater-Atlas_62: -2467158748687662362
+      Underwater-Atlas_63: 1190479643706668981
+      Underwater-Atlas_64: -2449358186511191089
+      Underwater-Atlas_65: -4881754141145106047
+      Underwater-Atlas_7: -1123802517664855046
+      Underwater-Atlas_8: 8597439853661211425
+      Underwater-Atlas_9: 6857129766553022291
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

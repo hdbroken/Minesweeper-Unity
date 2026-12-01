@@ -37,3 +37,15 @@ MonoBehaviour:
     _previewArt: {fileID: 21300000, guid: 138afa268949b7047addfff42cb2c0b0, type: 3}
     _scene: {fileID: 102900000, guid: b43582860cddb4340831d165a73c4f06, type: 3}
     _scenePath: Assets/GeneratedThemes/Scenes/Frozen.unity
+  - _id: 4
+    _label: Volcano
+    _enabled: 1
+    _previewArt: {fileID: 21300000, guid: 16b2f777b4849a64ba57fb8c37a096b4, type: 3}
+    _scene: {fileID: 102900000, guid: 1ab8c1d655291ca41970908fe722cd11, type: 3}
+    _scenePath: Assets/GeneratedThemes/Scenes/Volcano.unity
+  - _id: 5
+    _label: Underwater
+    _enabled: 1
+    _previewArt: {fileID: 21300000, guid: cab58440a49aee942923855713c866bb, type: 3}
+    _scene: {fileID: 102900000, guid: d784ebded131f594ead0393367519e84, type: 3}
+    _scenePath: Assets/GeneratedThemes/Scenes/Underwater.unity
