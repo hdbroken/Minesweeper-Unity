@@ -32,6 +32,17 @@ public class HudView : MonoBehaviour
     public event Action OnRestartRequested;
     public event Action OnReturnToMainMenuRequested;
     public event Action OnSettingsRequested;
+    public event Action<bool> OnPauseChanged;
+
+    internal void BindPauseSettings(SceneFeedback feedback)
+    {
+        _hamburgerMenu?.BindPauseSettings(feedback);
+    }
+
+    internal void ResetPause()
+    {
+        _hamburgerMenu?.ResetPause();
+    }
 
     /// <summary>
     /// Initializes the view with the board controller.
@@ -78,6 +89,7 @@ public class HudView : MonoBehaviour
             _hamburgerMenu.OnRestartSelected += HandleRestartSelected; 
             _hamburgerMenu.OnMainMenuSelected += HandleMainMenuSelected;
             _hamburgerMenu.OnSettingsSelected += HandleSettingsSelected;
+            _hamburgerMenu.OnResumeSelected += Resume;
         }
     }
 
@@ -104,6 +116,7 @@ public class HudView : MonoBehaviour
             _hamburgerMenu.OnRestartSelected -= HandleRestartSelected;
             _hamburgerMenu.OnMainMenuSelected -= HandleMainMenuSelected;
             _hamburgerMenu.OnSettingsSelected -= HandleSettingsSelected;
+            _hamburgerMenu.OnResumeSelected -= Resume;
         }
     }
 
@@ -151,15 +164,49 @@ public class HudView : MonoBehaviour
         _hamburgerMenu.Hide();
         OnReturnToMainMenuRequested?.Invoke();
     }
-    private void HandleSettingsSelected() => OnSettingsRequested?.Invoke();
+    private void HandleSettingsSelected()
+    {
+        if (!_hamburgerMenu.OpenPauseSettings())
+        {
+            OnSettingsRequested?.Invoke();
+        }
+    }
 
     private void ToggleHamburgerMenu()
     {
-        if (_hamburgerMenu == null) return;
-        bool isActive = _hamburgerMenu.gameObject.activeSelf;
+        if (_hamburgerMenu == null)
+        {
+            return;
+        }
 
-        if (isActive) _hamburgerMenu.Hide();
-        else _hamburgerMenu.Show();
+        if (_hamburgerMenu.IsShowingResult)
+        {
+            if (_hamburgerMenu.gameObject.activeSelf)
+            {
+                _hamburgerMenu.Hide();
+            }
+            else
+            {
+                _hamburgerMenu.Show();
+            }
+
+            return;
+        }
+
+        if (_hamburgerMenu.gameObject.activeSelf)
+        {
+            Resume();
+        }
+        else if (_hamburgerMenu.OpenPause())
+        {
+            OnPauseChanged?.Invoke(true);
+        }
+    }
+
+    private void Resume()
+    {
+        _hamburgerMenu.ResetPause();
+        OnPauseChanged?.Invoke(false);
     }
 
     private void OnToggleModeClicked()

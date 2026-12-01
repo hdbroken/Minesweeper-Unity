@@ -11,6 +11,7 @@ public class GameInitializer : MonoBehaviour
 
     [SerializeField] private TimerDriver _timerDriver;
     [SerializeField] private SceneFeedback _feedback;
+
     [SerializeField, Min(1)] private int _columns = 10;
     [SerializeField, Min(1)] private int _rows = 10;
     [SerializeField, Min(0)] private int _mines = 5;
@@ -20,6 +21,7 @@ public class GameInitializer : MonoBehaviour
     [SerializeField] private float paddingY;
 
     public GameController GameController => _gameController;
+    internal SceneFeedback Feedback => _feedback;
 
     private void OnEnable()
     {

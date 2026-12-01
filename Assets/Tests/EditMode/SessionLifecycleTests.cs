@@ -17,6 +17,118 @@ using UnityEngine.UI;
 public class SessionLifecycleTests : ProfilePlayModeTests
 {
     [UnityTest]
+    public IEnumerator GameplayPauseComposesWithSuspensionAndReturnsFromSettingsInEveryTheme()
+    {
+        PrepareProfileRoot();
+        yield return new EnterPlayMode();
+        yield return SceneManager.LoadSceneAsync(0);
+        foreach (var (theme, scene) in new[]
+        {
+            (LegacyThemeIds.Beach, "Beach"),
+            (LegacyThemeIds.Forest, "Forest"),
+            (LegacyThemeIds.Space, "Space")
+        })
+        {
+            StartFromSetup(MatchDifficulty.Easy, theme);
+            yield return WaitForScene(scene);
+
+            MonoBehaviour session = FindComponent("AuthoredGameSession");
+            var initializer = SerializedReference<MonoBehaviour>(session, "_initializer");
+            var hud = SerializedReference<MonoBehaviour>(session, "_hud");
+            var menu = SerializedReference<MonoBehaviour>(hud, "_hamburgerMenu");
+            var blocker = SerializedReference<GameObject>(menu, "_pauseBlocker");
+            var confirmation = SerializedReference<GameObject>(menu, "_restartConfirmation");
+            var settings = SerializedReference<MonoBehaviour>(menu, "_pauseSettings");
+            var controller = Read(initializer, "GameController");
+            StartWithoutWinning(controller);
+            Call(controller, "SetMarkMode", true);
+            var marked = (Cell)Call(controller, "GetCell", 1, 0);
+            var initialMark = marked.MarkState;
+            Assert.That(blocker.activeSelf, Is.False);
+
+            ClickButton(hud, "_hamburgerButton");
+            Assert.That(blocker.activeInHierarchy, Is.True, scene);
+            var image = blocker.GetComponent<Image>();
+            Assert.That(image.color.a, Is.EqualTo(1f), scene);
+            Assert.That(image.raycastTarget, Is.True, scene);
+            Assert.That(image.rectTransform.anchorMin, Is.EqualTo(Vector2.zero), scene);
+            Assert.That(image.rectTransform.anchorMax, Is.EqualTo(Vector2.one), scene);
+            Assert.That(image.rectTransform.offsetMin, Is.EqualTo(Vector2.zero), scene);
+            Assert.That(image.rectTransform.offsetMax, Is.EqualTo(Vector2.zero), scene);
+            var pausedTime = (TimeSpan)Call(controller, "GetTime");
+            Call(controller, "HandleCellClick", 1, 0);
+            Assert.That(marked.MarkState, Is.EqualTo(initialMark));
+
+            ClickButton(menu, "_settingsButton");
+            Assert.That(settings.gameObject.activeInHierarchy, Is.True, scene);
+            Assert.That(menu.gameObject.activeSelf, Is.False, scene);
+            var settingsView = SerializedReference<MonoBehaviour>(settings, "_view");
+            var vibration = SerializedReference<Toggle>(settingsView, "_vibration");
+            bool expectedVibration = !vibration.isOn;
+            vibration.isOn = expectedVibration;
+            ClickButton(settingsView, "_back");
+            Assert.That(settings.gameObject.activeSelf, Is.False, scene);
+            Assert.That(menu.gameObject.activeInHierarchy, Is.True, scene);
+            Assert.That(blocker.activeInHierarchy, Is.True, scene);
+            ClickButton(menu, "_settingsButton");
+            Assert.That(vibration.isOn, Is.EqualTo(expectedVibration), scene);
+            ClickButton(settingsView, "_back");
+
+            ClickButton(menu, "_restartButton");
+            Assert.That(confirmation.activeInHierarchy, Is.True, scene);
+            Assert.That(Read(initializer, "GameController"), Is.SameAs(controller));
+            ClickButton(menu, "_cancelRestartButton");
+            Assert.That(confirmation.activeSelf, Is.False, scene);
+            Assert.That(Read(initializer, "GameController"), Is.SameAs(controller));
+            Assert.That(marked.MarkState, Is.EqualTo(initialMark));
+
+            session.SendMessage("OnApplicationPause", true);
+            session.SendMessage("OnApplicationPause", false);
+            yield return null;
+            Assert.That(Call(controller, "GetTime"), Is.EqualTo(pausedTime), scene);
+            Call(controller, "HandleCellClick", 1, 0);
+            Assert.That(marked.MarkState, Is.EqualTo(initialMark));
+
+            session.SendMessage("OnApplicationPause", true);
+            ClickButton(menu, "_resumeButton");
+            Assert.That(blocker.activeSelf, Is.False, scene);
+            yield return null;
+            Assert.That(Call(controller, "GetTime"), Is.EqualTo(pausedTime), scene);
+            Call(controller, "HandleCellClick", 1, 0);
+            Assert.That(marked.MarkState, Is.EqualTo(initialMark));
+
+            session.SendMessage("OnApplicationPause", false);
+            yield return null;
+            yield return null;
+            Assert.That((TimeSpan)Call(controller, "GetTime"), Is.GreaterThan(pausedTime), scene);
+            Call(controller, "HandleCellClick", 1, 0);
+            Assert.That(marked.MarkState, Is.Not.EqualTo(initialMark));
+
+            ClickButton(hud, "_hamburgerButton");
+            ClickButton(menu, "_mainMenuButton");
+            yield return WaitForScene("MainScene");
+            SavedMatchState saved = GuestProfileSession.Open(ProfileRoot).PendingMatch;
+            Assert.That(saved.MatchId, Is.EqualTo(Read(controller, "MatchId")), scene);
+
+            // Clear the current checkpoint through the normal replacement flow on the next loop.
+            if (scene != "Space")
+            {
+                ClickButton(FindComponent("MainMenuView"), "_continueButton");
+                yield return WaitForScene(scene);
+                session = FindComponent("AuthoredGameSession");
+                initializer = SerializedReference<MonoBehaviour>(session, "_initializer");
+                PlayToResult(Read(initializer, "GameController"), saved.Configuration.Columns,
+                    saved.Configuration.Rows, win: false);
+                hud = SerializedReference<MonoBehaviour>(session, "_hud");
+                ClickButton(SerializedReference<MonoBehaviour>(hud, "_hamburgerMenu"), "_mainMenuButton");
+                yield return WaitForScene("MainScene");
+            }
+        }
+
+        yield return new ExitPlayMode();
+    }
+
+    [UnityTest]
     public IEnumerator ReplacementRequiresConfirmationAndPreservesTheCheckpointOnSaveFailure()
     {
         PrepareProfileRoot();
@@ -94,6 +206,7 @@ public class SessionLifecycleTests : ProfilePlayModeTests
         Call(controller, "HandleCellClick", 1, 0);
         ClickButton(hud, "_hamburgerButton");
         ClickButton(hamburger, "_restartButton");
+        ClickButton(hamburger, "_confirmRestartButton");
         Assert.That(profile.Snapshot.Overall.Starts, Is.Zero);
 
         controller = Read(initializer, "GameController");
@@ -117,6 +230,7 @@ public class SessionLifecycleTests : ProfilePlayModeTests
 
         ClickButton(hud, "_hamburgerButton");
         ClickButton(hamburger, "_restartButton");
+        ClickButton(hamburger, "_confirmRestartButton");
         object replay = Read(initializer, "GameController");
         AssertFreshMatch(controller, replay);
         Assert.That(profile.Snapshot.Overall.Abandonments, Is.EqualTo(1));
@@ -635,6 +749,7 @@ public class SessionLifecycleTests : ProfilePlayModeTests
                 ClickButton(hud, "_hamburgerButton");
                 Assert.That(hamburger.gameObject.activeInHierarchy, Is.True);
                 ClickButton(hamburger, "_restartButton");
+                ClickButton(hamburger, "_confirmRestartButton");
             }
 
             Assert.That(Read(session, "IsTimerRunning"), Is.False);

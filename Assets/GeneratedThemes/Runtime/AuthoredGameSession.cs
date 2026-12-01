@@ -16,6 +16,7 @@ namespace GeneratedThemes
 
         private MatchStatisticsRecorder _statistics;
         private bool _isSuspended;
+        private bool _isPaused;
         private SavedMatchState _restoreRequest;
 
         public MatchConfiguration ActiveRequest { get; private set; }
@@ -49,7 +50,8 @@ namespace GeneratedThemes
         {
             _hud.OnRestartRequested += RestartGame;
             _hud.OnReturnToMainMenuRequested += ReturnToMainMenu;
-            _hud.OnSettingsRequested += CloseMenu;
+            _hud.OnPauseChanged += SetPaused;
+            _hud.BindPauseSettings(_initializer.Feedback);
         }
 
         private void Start()
@@ -61,7 +63,7 @@ namespace GeneratedThemes
 
         private void Update()
         {
-            if (!_isSuspended)
+            if (!_isSuspended && !_isPaused)
             {
                 _statistics?.Tick();
             }
@@ -76,6 +78,7 @@ namespace GeneratedThemes
         private void BeginMatch(SavedMatchState snapshot)
         {
             DisconnectMatch();
+            CloseMenu();
             if (ActiveRequest != null)
             {
                 _initializer.ConfigureBoard(ActiveRequest.Columns, ActiveRequest.Rows, ActiveRequest.MineCount);
@@ -107,7 +110,6 @@ namespace GeneratedThemes
 
             controller.OnGameStateChanged += HandleResult;
             _status.text = string.Empty;
-            CloseMenu();
             controller.ActivateRestoredMatchCore(skipCurrentFrame: true);
         }
 
@@ -138,7 +140,11 @@ namespace GeneratedThemes
             }
         }
 
-        public void CloseMenu() => _menu.SetActive(false);
+        public void CloseMenu()
+        {
+            _hud.ResetPause();
+            SetPaused(false);
+        }
 
         private void HandleResult(GameState state)
         {
@@ -160,14 +166,25 @@ namespace GeneratedThemes
         private void OnApplicationPause(bool suspended)
         {
             _isSuspended = suspended;
-            if (_initializer)
-            {
-                _initializer.GameController?.SetSuspended(suspended);
-            }
+            UpdateSuspension();
 
             if (suspended)
             {
                 _statistics?.Checkpoint();
+            }
+        }
+
+        private void SetPaused(bool paused)
+        {
+            _isPaused = paused;
+            UpdateSuspension();
+        }
+
+        private void UpdateSuspension()
+        {
+            if (_initializer)
+            {
+                _initializer.GameController?.SetSuspended(_isSuspended || _isPaused);
             }
         }
 
@@ -179,7 +196,7 @@ namespace GeneratedThemes
             {
                 _hud.OnRestartRequested -= RestartGame;
                 _hud.OnReturnToMainMenuRequested -= ReturnToMainMenu;
-                _hud.OnSettingsRequested -= CloseMenu;
+                _hud.OnPauseChanged -= SetPaused;
             }
 
             Shutdown();

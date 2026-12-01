@@ -1,3 +1,4 @@
+using System;
 using Minesweeper.Persistence;
 using UnityEngine;
 
@@ -10,6 +11,13 @@ public sealed class SettingsController : MonoBehaviour
 
     private PlayerPreferencesSession _preferences;
     private bool _allowUnsavedExit;
+    private Action _returnToPause;
+
+    internal void BindPause(SceneFeedback feedback, Action returnToPause)
+    {
+        _feedback = feedback;
+        _returnToPause = returnToPause;
+    }
 
     private void OnEnable()
     {
@@ -52,7 +60,14 @@ public sealed class SettingsController : MonoBehaviour
     {
         if (_allowUnsavedExit || _preferences.TryCommit())
         {
-            _menu.CloseSettings();
+            if (_returnToPause != null)
+            {
+                _returnToPause();
+            }
+            else
+            {
+                _menu.CloseSettings();
+            }
             return;
         }
 
