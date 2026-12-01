@@ -85,7 +85,14 @@ public sealed class NewMatchDefaultsTests : ProfilePlayModeTests
         menu = Find("MainMenuView");
         Click(menu, "_settingsButton");
         var settings = Find("SettingsView");
-        Click(settings, "_theme");
+        var themeLabel = Reference<TMP_Text>(settings, "_themeLabel");
+        Assert.That(themeLabel.text, Is.EqualTo("Space"));
+        foreach (string theme in new[] { "Frozen", "Volcano", "Underwater", "Desert", "Crystal Cave", "Ancient Ruins", "Random" })
+        {
+            Click(settings, "_theme");
+            Assert.That(themeLabel.text, Is.EqualTo(theme));
+        }
+
         Click(settings, "_difficulty");
         Click(settings, "_back");
         Assert.That(PlayerPreferencesSession.Open(PreferencesRoot).Current.DefaultTheme, Is.EqualTo(PlayerPreferences.RandomTheme));

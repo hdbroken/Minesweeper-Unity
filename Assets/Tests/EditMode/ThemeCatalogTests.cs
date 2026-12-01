@@ -46,7 +46,19 @@ public sealed class ThemeCatalogTests : ProfilePlayModeTests
         SetCatalog(settings, catalog);
         using var asset = new SerializedObject(catalog);
         var entries = asset.FindProperty("_entries");
-        Assert.That(entries.arraySize, Is.EqualTo(3));
+        string[] expectedLabels =
+        {
+            "Beach", "Forest", "Space", "Frozen", "Volcano", "Underwater", "Desert", "Crystal Cave", "Ancient Ruins"
+        };
+        Assert.That(entries.arraySize, Is.EqualTo(expectedLabels.Length));
+        for (int index = 0; index < expectedLabels.Length; index++)
+        {
+            var label = entries.GetArrayElementAtIndex(index).FindPropertyRelative("_label");
+            Assert.That(label.stringValue, Is.EqualTo(expectedLabels[index]), $"Theme at index {index}");
+        }
+
+        entries.arraySize = 3;
+        asset.ApplyModifiedPropertiesWithoutUndo();
         Assert.That(GuestProfileSession.Current.PendingMatch.MatchId, Is.EqualTo(expectedId));
         Assert.That(GuestProfileSession.Current.PendingMatch.Configuration.Theme, Is.EqualTo(ExtraTheme));
         Assert.That(PlayerPreferencesSession.Open(PreferencesRoot).Current.DefaultTheme, Is.EqualTo(ExtraTheme));
@@ -170,6 +182,7 @@ public sealed class ThemeCatalogTests : ProfilePlayModeTests
         var catalog = Object.Instantiate(Reference<ScriptableObject>(menu, "_themeCatalog"));
         using var serialized = new SerializedObject(catalog);
         var entries = serialized.FindProperty("_entries");
+        entries.arraySize = 3;
         Configure(entries, 0, LegacyThemeIds.Beach, "Beach", "Beach", false);
         Configure(entries, 1, LegacyThemeIds.Forest, "Forest", "Forest", true);
         Configure(entries, 2, LegacyThemeIds.Space, "Space", "Space", false);

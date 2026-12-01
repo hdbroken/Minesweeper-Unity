@@ -20,17 +20,20 @@ public sealed class SceneFeedbackTests : ProfilePlayModeTests
     {
         PrepareProfileRoot();
         yield return new EnterPlayMode();
-        yield return SceneManager.LoadSceneAsync(1);
+        yield return SceneManager.LoadSceneAsync("Beach");
         yield return null;
 
         MonoBehaviour owner = UnityEngine.Object.FindObjectsByType<MonoBehaviour>(FindObjectsSortMode.None)
             .Single(item => item.GetType().Name == "SceneFeedback");
         using var bindings = new SerializedObject(owner);
         var visual = (MonoBehaviour)bindings.FindProperty("_visual").objectReferenceValue;
+        Assert.That(visual, Is.Not.Null);
         using var authored = new SerializedObject(visual);
         var target = (Transform)authored.FindProperty("_target").objectReferenceValue;
+        Assert.That(target, Is.Not.Null);
+        Assert.That(target.name, Is.EqualTo("Coastal Shell"));
+        Assert.That(target.gameObject.scene, Is.EqualTo(SceneManager.GetActiveScene()));
         Vector3 rest = target.localScale;
-        Assert.That(target.name, Is.EqualTo("Mascot"));
         Assert.That(Pulse(visual), Is.Null);
 
         var board = new Board(5, 1, 2, seed: 3);
