@@ -54,6 +54,8 @@ public sealed class StatisticsView : MonoBehaviour
     [SerializeField] private Button _recoveryButton;
     [SerializeField] private TMP_Text _recoveryButtonLabel;
 
+    [SerializeField] private MatchHistoryView _matchHistory;
+
     private ProfileStatisticsPresentation _presentation;
     private bool _showConfirmed;
 
@@ -73,7 +75,7 @@ public sealed class StatisticsView : MonoBehaviour
             _showConfirmed = false;
         }
 
-        Refresh();
+        Refresh(resetTotals);
     }
 
     private void ToggleTotals()
@@ -82,7 +84,7 @@ public sealed class StatisticsView : MonoBehaviour
         Refresh();
     }
 
-    private void Refresh()
+    private void Refresh(bool resetHistory = false)
     {
         bool canCompare = _presentation.Confirmed != null && _presentation.HasTemporaryProgress;
         _showConfirmed &= canCompare;
@@ -102,6 +104,7 @@ public sealed class StatisticsView : MonoBehaviour
         _profileStatus.text = detail.Length == 0 ? _presentation.Status : $"{_presentation.Status}\n{detail}";
 
         GuestSnapshot snapshot = _showConfirmed ? _presentation.Confirmed : _presentation.Current;
+        _matchHistory.Display(snapshot, resetHistory);
         _overall.Display(snapshot?.Overall ?? default);
         _easy.Display(snapshot?.GetStatistics(MatchDifficulty.Easy) ?? default);
         _medium.Display(snapshot?.GetStatistics(MatchDifficulty.Medium) ?? default);

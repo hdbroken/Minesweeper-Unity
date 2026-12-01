@@ -148,6 +148,161 @@ public class MainMenuViewTests : ProfilePlayModeTests
         yield return new ExitPlayMode();
     }
 
+    [Test]
+    public void StatisticsHistorySlotsLinkToTheSavedPrefab()
+    {
+        Scene preview = EditorSceneManager.OpenPreviewScene("Assets/Scenes/MainScene.unity");
+        try
+        {
+            Type type = Type.GetType("MatchHistoryView, Assembly-CSharp", throwOnError: true);
+            MonoBehaviour historyView = null;
+            foreach (GameObject root in preview.GetRootGameObjects())
+            {
+                historyView = root.GetComponentInChildren(type, includeInactive: true) as MonoBehaviour;
+                if (historyView != null)
+                {
+                    break;
+                }
+            }
+
+            Assert.That(historyView, Is.Not.Null);
+            using var history = new SerializedObject(historyView);
+            TMP_Text[] rows = References<TMP_Text>(history, "_rows");
+            Assert.That(rows, Has.Length.EqualTo(4));
+            foreach (TMP_Text row in rows)
+            {
+                TMP_Text source = PrefabUtility.GetCorrespondingObjectFromSource(row);
+                Assert.That(source, Is.Not.Null);
+                Assert.That(AssetDatabase.GetAssetPath(source), Is.EqualTo("Assets/Prefabs/StatisticsResultRow.prefab"));
+                Assert.That(source.font, Is.Not.Null);
+                Assert.That(source.fontSharedMaterial, Is.Not.Null);
+            }
+        }
+        finally
+        {
+            EditorSceneManager.ClosePreviewScene(preview);
+        }
+    }
+
+    [UnityTest]
+    public IEnumerator StatisticsHistoryAndRecordsUseSavedSlotsAndPreserveBack()
+    {
+        PrepareProfileRoot();
+        yield return new EnterPlayMode();
+        yield return EditorSceneManager.LoadSceneAsyncInPlayMode(
+            "Assets/Scenes/MainScene.unity", new LoadSceneParameters(LoadSceneMode.Single));
+        yield return null;
+        ReopenStatistics();
+
+        using SerializedObject statistics = FindStatistics();
+        using var history = new SerializedObject(Reference<MonoBehaviour>(statistics, "_matchHistory"));
+        TMP_Text[] rows = References<TMP_Text>(history, "_rows");
+        Assert.That(rows, Has.Length.EqualTo(4));
+        foreach (TMP_Text row in rows)
+        {
+            Assert.That(row.font, Is.Not.Null);
+        }
+
+        Button historyTab = Reference<Button>(history, "_historyTab");
+        Button recordsTab = Reference<Button>(history, "_recordsTab");
+        Button nextPage = Reference<Button>(history, "_nextPage");
+        TMP_Text empty = Reference<TMP_Text>(history, "_empty");
+        TMP_Text page = Reference<TMP_Text>(history, "_pageLabel");
+        Click(historyTab);
+        Assert.That(empty.gameObject.activeInHierarchy, Is.True);
+        Assert.That(empty.text, Is.EqualTo("No match history yet."));
+        Assert.That(nextPage.gameObject.activeInHierarchy, Is.False);
+        yield return CaptureHistory("history-empty", history);
+
+        GuestProfileSession profile = GuestProfileSession.Current;
+        var easy = MatchConfiguration.ForPreset(MatchDifficulty.Easy, LegacyThemeIds.Beach);
+        var custom = new MatchConfiguration(MatchDifficulty.Custom, LegacyThemeIds.Space, 9, 9, 10);
+        var onlyDefeats = MatchConfiguration.ForPreset(MatchDifficulty.Hard, LegacyThemeIds.Forest);
+        for (int index = 0; index < 4; index++)
+        {
+            AddHistoryResult(profile, easy, MatchOutcome.Win, TimeSpan.FromSeconds(20 + index));
+        }
+        AddHistoryResult(profile, custom, MatchOutcome.Win, TimeSpan.FromSeconds(9));
+        AddHistoryResult(profile, onlyDefeats, MatchOutcome.Loss, TimeSpan.FromSeconds(5));
+
+        ReopenStatistics();
+        Assert.That(DisplayedWins(statistics), Is.EqualTo("5"));
+        Click(historyTab);
+        Assert.That(page.text, Is.EqualTo("1 / 2"));
+        Assert.That(rows[0].text, Does.Contain("Defeat").And.Contain("Hard").And.Contain("16 x 16")
+            .And.Contain("55 mines").And.Contain("00:05.000").And.Contain("UTC"));
+        yield return CaptureHistory("history-full", history);
+        Click(nextPage);
+        Assert.That(page.text, Is.EqualTo("2 / 2"));
+        Assert.That(rows[2].transform.parent.gameObject.activeInHierarchy, Is.False);
+        Assert.That(nextPage.interactable, Is.False);
+        Click(Reference<Button>(history, "_outcome"));
+        Click(Reference<Button>(history, "_outcome"));
+        Assert.That(rows[0].text, Does.Contain("Defeat"));
+        Assert.That(rows[1].transform.parent.gameObject.activeInHierarchy, Is.False);
+        Click(Reference<Button>(history, "_difficulty"));
+        Assert.That(empty.text, Is.EqualTo("No results match these filters."));
+        Assert.That(empty.gameObject.activeInHierarchy, Is.True);
+
+        Click(recordsTab);
+        Assert.That(rows[0].text, Does.StartWith("#1").And.Contain("00:09.000").And.Contain("9 x 9"));
+        yield return CaptureHistory("records-full", history);
+        Click(nextPage);
+        Assert.That(rows[0].text, Does.StartWith("#5"));
+        Click(Reference<Button>(history, "_nextConfiguration"));
+        Assert.That(Reference<TMP_Text>(history, "_configurationLabel").text, Does.Contain("16 x 16"));
+        Assert.That(empty.text, Is.EqualTo("No victories for this configuration."));
+        Assert.That(empty.gameObject.activeInHierarchy, Is.True);
+        yield return CaptureHistory("records-empty", history);
+
+        SavedMatchState temporary = SavedMatchState.CreateUnstarted(easy);
+        Assert.That(profile.TryCreatePendingMatch(temporary), Is.True);
+        File.WriteAllText(Path.Combine(ProfileRoot, "guest.json.pending"), "{");
+        Assert.That(profile.TryResolvePendingMatch(temporary.MatchId, MatchOutcome.Win, TimeSpan.FromSeconds(1),
+            (0, 0)), Is.False);
+        ReopenStatistics();
+        Click(historyTab);
+        Assert.That(rows[0].text, Does.Contain("Temporary"));
+        Assert.That(Reference<TMP_Text>(statistics, "_profileStatus").text,
+            Does.Contain("Interrupted profile write").And.Contain("memory-only"));
+        yield return CaptureHistory("history-temporary", history);
+        Click(Reference<Button>(statistics, "_totalsButton"));
+        Assert.That(rows[0].text, Does.Not.Contain("Temporary"));
+        Click(Reference<Button>(history, "_summaryTab"));
+        Assert.That(DisplayedWins(statistics), Is.EqualTo("5"));
+        Click(((MonoBehaviour)statistics.targetObject).transform.Find("Back(Clone)").GetComponent<Button>());
+        Assert.That(((MonoBehaviour)statistics.targetObject).gameObject.activeInHierarchy, Is.False);
+        yield return new ExitPlayMode();
+    }
+
+    private static IEnumerator CaptureHistory(string state, SerializedObject history)
+    {
+        yield return null;
+        Canvas.ForceUpdateCanvases();
+        var view = (MonoBehaviour)history.targetObject;
+        foreach (TMP_Text text in view.GetComponentsInChildren<TMP_Text>())
+        {
+            text.ForceMeshUpdate();
+            Assert.That(text.isTextOverflowing, Is.False, $"{state}: {text.transform.parent.name}/{text.name}");
+        }
+
+        string output = Environment.GetEnvironmentVariable("MINESWEEPER_HISTORY_CAPTURE");
+        if (!string.IsNullOrEmpty(output))
+        {
+            RenderScene(Path.Combine(output, state + "-portrait.png"), 390, 844);
+            RenderScene(Path.Combine(output, state + "-landscape.png"), 960, 600);
+            RenderScene(Path.Combine(output, state + "-small.png"), 320, 568);
+        }
+    }
+
+    private static void AddHistoryResult(GuestProfileSession profile, MatchConfiguration configuration,
+        MatchOutcome outcome, TimeSpan elapsed)
+    {
+        SavedMatchState pending = SavedMatchState.CreateUnstarted(configuration);
+        Assert.That(profile.TryCreatePendingMatch(pending), Is.True);
+        Assert.That(profile.TryResolvePendingMatch(pending.MatchId, outcome, elapsed, (0, 0)), Is.True);
+    }
+
     private static void AddWin(GuestProfileSession profile)
     {
         Guid matchId = Guid.NewGuid();
