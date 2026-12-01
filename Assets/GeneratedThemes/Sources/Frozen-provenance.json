@@ -1,0 +1,267 @@
+{
+  "reference": {
+    "file": "Buscaminas helado bajo la aurora.png",
+    "sha256": "29d101d1381fa5db1fe02aea264c87c6b9f355d4f1b1df380f2de886ece42f3e"
+  },
+  "generator": "OpenAI integrated image generation",
+  "sources": {
+    "Frozen-Background.png": {
+      "prompt": "A portrait 1:2 painted premium casual fantasy game environment plate, no UI, no symbols, no frame, no game pieces, no text. Dark navy frozen alpine valley under sweeping emerald turquoise and faint purple aurora borealis. Sharp white snow-covered mountain peaks across upper third, fir trees near edges, frozen matte blue lake through center, bright tall faceted cyan crystals embedded in foreground snow on lower right, small crystal outcrop and warm lantern low on the left, keep central 80 percent quiet low-contrast to support gameplay overlay. Upper-left light, richly painted original game illustration, dark blue corners. Reference is a snowy blue ice Minesweeper composition, use only its atmosphere and scenery.",
+      "sha256": "f907d745a7c5d2245683fc86419ea953b49bd27168d6b4a1f8349e7be4bfd1e3"
+    },
+    "Frozen-SurfaceAtlas.png": {
+      "prompt": "Production game sprite sheet on genuinely transparent background, 2x2 evenly spaced equal rows/columns, exactly four separate isolated dark-blue ice square tiles with large transparent gutters and equal perfect square outlines, centered and same size. Orthographic front-on (no projection), slight rounded chamfer, bright upper-left top-facing bevel and white snow dust on upper edge, dark marine blue ice interior, varied natural diagonal fracture patterns (one sparse, one forked, one layered, one star), matched brightness and silhouette. Premium hand-painted casual fantasy puzzle game, crisp edge silhouette at 24px. NO symbols, letters, shadows outside tile, no other content, no floor, no typography.",
+      "sha256": "6e92584c04c85e3235453d3380976ae70b8f1b0cb8b2f33f7bba9c0de1f2aa1e"
+    },
+    "Frozen-IconAtlas.png": {
+      "prompt": "Transparent production sprite sheet of exactly 4 equally spaced isolated readable hand painted fantasy casual game UI tokens in a 2x2 grid with wide clean alpha gutters. Top-left: bright scarlet triangular flag facing right on short warm golden upright pole and tiny gold base. Top-right: round very dark navy sea mine with thick short spikes, visible frosted ice cap and crystalline cyan edges, readable black silhouette. Bottom-left: diagonal golden shovel with blue wrapped handle and frost edge. Bottom-right: compact striking cyan crystal cluster, 3 pointed blades with dark blue facets. Center each within its quadrant, no extra fragments or snow particles, no cast shadows, no backdrop, no panels or text. Crisp small-size game icons.",
+      "sha256": "d535738d3c903089af84aee2f8979dd47b0c1adc1f033872954310dd710a385d"
+    },
+    "Frozen-Floor.png": {
+      "prompt": "Seamless square texture for a single flat revealed Minesweeper square. Pale powder blue matte frosted lake ice with subtle fine low-contrast diagonal crystalline lines, bright even luminance for dark stencil digits, gently varied tone and texture. Orthographic directly above flat surface, edges same brightness as center, full bleed opaque square, no raised bevel, no frame, no objects, no numbers. High quality painterly casual game art.",
+      "sha256": "bc3819e5348e03b6006c3dc6383fd58d819b57df8054ed99bda5537b3e713d45"
+    }
+  },
+  "exports": {
+    "Background.png": {
+      "source": "Frozen-Background.png",
+      "sourceBox": [
+        0,
+        0,
+        887,
+        1774
+      ],
+      "size": [
+        768,
+        1536
+      ],
+      "alphaExtent": null,
+      "alphaBounds": null,
+      "sha256": "07f4238e87b43c20b534f6701974e4385d6e4a241a14b496ebbb39481caf5546"
+    },
+    "SelectionPreview.png": {
+      "source": "Frozen-Background.png",
+      "sourceBox": [
+        0,
+        0,
+        887,
+        1774
+      ],
+      "size": [
+        128,
+        256
+      ],
+      "alphaExtent": null,
+      "alphaBounds": null,
+      "sha256": "3d3936da7300a381460ad435819d708cdbbcfd4dcfadfd9c67317e87ed52ad9d"
+    },
+    "Covered0.png": {
+      "source": "Frozen-SurfaceAtlas.png",
+      "sourceBox": [
+        125,
+        131,
+        578,
+        574
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "alphaExtent": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        2,
+        2,
+        126,
+        126
+      ],
+      "sha256": "8d28c87dcf7109dfd6abf0c7daba09e5b737e8138821fc173546185c56e880f6"
+    },
+    "Covered1.png": {
+      "source": "Frozen-SurfaceAtlas.png",
+      "sourceBox": [
+        675,
+        130,
+        1129,
+        574
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "alphaExtent": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        2,
+        2,
+        126,
+        126
+      ],
+      "sha256": "f4e04f5994688132ef354b51ef0c090d7f447ef5fb30a9cc63e3eb983901cd15"
+    },
+    "Covered2.png": {
+      "source": "Frozen-SurfaceAtlas.png",
+      "sourceBox": [
+        125,
+        679,
+        578,
+        1123
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "alphaExtent": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        2,
+        2,
+        126,
+        126
+      ],
+      "sha256": "b6392c0e326e485eff5485440d55385f0c0ced34b416fd9121b1e580317608c0"
+    },
+    "Covered3.png": {
+      "source": "Frozen-SurfaceAtlas.png",
+      "sourceBox": [
+        675,
+        679,
+        1129,
+        1123
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "alphaExtent": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        2,
+        2,
+        126,
+        126
+      ],
+      "sha256": "bca483fa2ac7a55f39ddff0059d85eab6c994acc2aaa83343fef052b54b3eb88"
+    },
+    "Flag.png": {
+      "source": "Frozen-IconAtlas.png",
+      "sourceBox": [
+        111,
+        49,
+        536,
+        548
+      ],
+      "size": [
+        96,
+        96
+      ],
+      "alphaExtent": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        9,
+        2,
+        87,
+        94
+      ],
+      "sha256": "2ebe10a403f99a3cec4aaa79c45175245718430d3bcb3aa73218c0ebe7545c5d"
+    },
+    "Mine.png": {
+      "source": "Frozen-IconAtlas.png",
+      "sourceBox": [
+        672,
+        57,
+        1179,
+        549
+      ],
+      "size": [
+        96,
+        96
+      ],
+      "alphaExtent": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        2,
+        3,
+        94,
+        92
+      ],
+      "sha256": "f36c3220a4fe8542aef01580f9510f19bd9a6205e5ae42afb281f52178fa28d2"
+    },
+    "Shovel.png": {
+      "source": "Frozen-IconAtlas.png",
+      "sourceBox": [
+        96,
+        644,
+        539,
+        1207
+      ],
+      "size": [
+        96,
+        96
+      ],
+      "alphaExtent": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        12,
+        2,
+        84,
+        94
+      ],
+      "sha256": "1e866ad632d62e8bc04275ce9e12bf6846440e4d0668c32acfd83924ba4a2c61"
+    },
+    "Crystal.png": {
+      "source": "Frozen-IconAtlas.png",
+      "sourceBox": [
+        705,
+        669,
+        1135,
+        1185
+      ],
+      "size": [
+        96,
+        96
+      ],
+      "alphaExtent": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        9,
+        2,
+        86,
+        94
+      ],
+      "sha256": "fa17d57d7ae181856e6127aa7498dd094348a97a331c9b73b6a299d1aecb8721"
+    },
+    "Floor.png": {
+      "source": "Frozen-Floor.png",
+      "sourceBox": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "alphaExtent": null,
+      "alphaBounds": null,
+      "sha256": "ab83be641adb061e19e0642097df66517faca9c9e0e1d0858a6a7211db25915d"
+    }
+  }
+}

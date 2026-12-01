@@ -98,3 +98,12 @@ Se eliminaron los cinco sprites cubiertos anteriores sin referencias: Art/Forest
 6. En un perfil de prueba, comprobar descubrimiento en New Game y Settings, inicio, guardado, reapertura y Continue con el mismo ID. Al reemplazar arte, revisar las referencias y su importación en Unity antes de editar el origen o retirar recursos compartidos. Comparar en render números, marcas, minas, fondo, encuadre, audio y resultado. Verificar también la selección vacía, los destinos ausentes y la navegación de vuelta al menú.
 
 La [prueba de un cuarto tema](../../docs/agents/visual-theme-architecture.md#cuarto-tema-y-verificación-windows--min-40) documenta el recorrido reversible y la verificación posterior de los tres temas de producción.
+
+### Revisar un tema antes de publicarlo
+
+1. Comparar el concepto con su referencia e identificar el contraste necesario en las celdas más pequeñas. Guardar la procedencia de cada fuente y exportar fondo, miniatura, superficies y símbolos por separado.
+2. Revisar cada exportación sobre fondos claros y oscuros. Comprobar transparencia, recorte, pivote y escala en Unity. Mantener las cubiertas distinguibles por su patrón y coherentes en luminosidad. Capturar el tablero más denso con números, marcas y minas.
+3. Usar un perfil de prueba aislado. Comprobar ambos selectores, Random, los tres presets y un Custom rectangular. Guardar una partida con marcas, salir y confirmar la descarga de la escena. Reanudar y verificar la identidad de la partida y las marcas. Completar victoria y derrota, probar Play Again y revisar las entradas de historial.
+4. Inspeccionar la escena guardada y el prefab de origen del pool, y capturar la partida en vertical y horizontal. Registrar quién revisó concepto, arte e integración, junto con las correcciones, los resultados y las evidencias de cada etapa.
+
+El [piloto Frozen](../../docs/reports/MIN-59-frozen.md) documenta esta revisión con la hoja visual, los ajustes de importación y la matriz de ejecución.

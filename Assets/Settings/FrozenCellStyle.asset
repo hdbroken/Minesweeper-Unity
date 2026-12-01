@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa04ddcb57b1a1540be274e2ed2530d5, type: 3}
+  m_Name: FrozenCellStyle
+  m_EditorClassIdentifier: Assembly-CSharp::GeneratedThemes.CellStyle
+  _covered: {fileID: 21300000, guid: 4bbb79dfc1b8ae944bf39c956e1aed66, type: 3}
+  _open: {fileID: 21300000, guid: e7f3b26fbb4966940ad9c0435e67618e, type: 3}
+  _flag: {fileID: 21300000, guid: c7c68d1606e81b549ba57b41ba8ec79e, type: 3}
+  _mine: {fileID: 21300000, guid: 4ef975a85c1783a4ab7b72e11e41e341, type: 3}
+  _question: {fileID: 0}
+  _coveredVariants:
+  - {fileID: 21300000, guid: 4bbb79dfc1b8ae944bf39c956e1aed66, type: 3}
+  - {fileID: 21300000, guid: d3d4a16667836e74cbe886de98c6b50f, type: 3}
+  - {fileID: 21300000, guid: fd9d1d764330929448eb904f9fe51343, type: 3}
+  - {fileID: 21300000, guid: 769282736a1f99d4d8a92e84eb8f6827, type: 3}
+  _bottomCoveredVariants: []
+  _openVariants:
+  - {fileID: 21300000, guid: e7f3b26fbb4966940ad9c0435e67618e, type: 3}
+  _decorationSprites:
+  - {fileID: 21300000, guid: c82d9046e72c10c4489f8cb6e20995e1, type: 3}
+  _decorations: []
+  _decorationPercentage: 12
+  _surfaceSize: 1.03
+  _openSurfaceSize: 1.05
+  _floorNormalization:
+  - {r: 1, g: 1, b: 1, a: 1}
+  _openTint: {r: 1, g: 1, b: 1, a: 1}
+  _detonationTint: {r: 1, g: 0.48, b: 0.38, a: 1}
+  _variationSeed: 103
+  _numberColors:
+  - {r: 0.08627451, g: 0.28627452, b: 0.5372549, a: 1}
+  - {r: 0.14901961, g: 0.34509805, b: 0.09411765, a: 1}
+  - {r: 0.57254905, g: 0.16862746, b: 0.09019608, a: 1}
+  - {r: 0.31764707, g: 0.15294118, b: 0.47058824, a: 1}
+  - {r: 0.54901963, g: 0.15294118, b: 0.24313726, a: 1}
+  - {r: 0.07450981, g: 0.3372549, b: 0.3647059, a: 1}
+  - {r: 0.14509805, g: 0.14509805, b: 0.16470589, a: 1}
+  - {r: 0.35686275, g: 0.28627452, b: 0.19607843, a: 1}
+  _surfaceMaterial: {fileID: 2100000, guid: 242064a30f721504694cd52000161e8d, type: 2}
+  _symbolMaterial: {fileID: 2100000, guid: 242064a30f721504694cd52000161e8d, type: 2}
+  _decorationMaterial: {fileID: 2100000, guid: 242064a30f721504694cd52000161e8d, type: 2}
+  _numberFont: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  _numberMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}

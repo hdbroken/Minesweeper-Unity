@@ -1,0 +1,962 @@
+fileFormatVersion: 2
+guid: 7809f6f440b5fd44eac6eddb852a4fac
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2653003935612980751
+    second: Frozen-SurfaceAtlas_0
+  - first:
+      213: 2446438178323192448
+    second: Frozen-SurfaceAtlas_1
+  - first:
+      213: 8487503693892290001
+    second: Frozen-SurfaceAtlas_2
+  - first:
+      213: -8321463728789966564
+    second: Frozen-SurfaceAtlas_3
+  - first:
+      213: 1541757731999543048
+    second: Frozen-SurfaceAtlas_4
+  - first:
+      213: -4952832534949775500
+    second: Frozen-SurfaceAtlas_5
+  - first:
+      213: -3565605445533628824
+    second: Frozen-SurfaceAtlas_6
+  - first:
+      213: 1620667012113312351
+    second: Frozen-SurfaceAtlas_7
+  - first:
+      213: 3921100202942260516
+    second: Frozen-SurfaceAtlas_8
+  - first:
+      213: 1342799332817743012
+    second: Frozen-SurfaceAtlas_9
+  - first:
+      213: -5972977201879039274
+    second: Frozen-SurfaceAtlas_10
+  - first:
+      213: 1128347511826425627
+    second: Frozen-SurfaceAtlas_11
+  - first:
+      213: -874957776550410793
+    second: Frozen-SurfaceAtlas_12
+  - first:
+      213: 2298750850834103553
+    second: Frozen-SurfaceAtlas_13
+  - first:
+      213: 7782083135594526598
+    second: Frozen-SurfaceAtlas_14
+  - first:
+      213: -6429315470760050809
+    second: Frozen-SurfaceAtlas_15
+  - first:
+      213: -6372505159705541232
+    second: Frozen-SurfaceAtlas_16
+  - first:
+      213: 632688945770611127
+    second: Frozen-SurfaceAtlas_17
+  - first:
+      213: -8831668328523409857
+    second: Frozen-SurfaceAtlas_18
+  - first:
+      213: 1375976219257946664
+    second: Frozen-SurfaceAtlas_19
+  - first:
+      213: -2106439565700310285
+    second: Frozen-SurfaceAtlas_20
+  - first:
+      213: -9191385020697280879
+    second: Frozen-SurfaceAtlas_21
+  - first:
+      213: -2769335754513385658
+    second: Frozen-SurfaceAtlas_22
+  - first:
+      213: 3874874809689287743
+    second: Frozen-SurfaceAtlas_23
+  - first:
+      213: 1923102725599451772
+    second: Frozen-SurfaceAtlas_24
+  - first:
+      213: -4758772989217555665
+    second: Frozen-SurfaceAtlas_25
+  - first:
+      213: 2749701904008071503
+    second: Frozen-SurfaceAtlas_26
+  - first:
+      213: -6046528506777491214
+    second: Frozen-SurfaceAtlas_27
+  - first:
+      213: 618106348335941369
+    second: Frozen-SurfaceAtlas_28
+  - first:
+      213: 6469783050281615231
+    second: Frozen-SurfaceAtlas_29
+  - first:
+      213: -3542659449469967739
+    second: Frozen-SurfaceAtlas_30
+  - first:
+      213: 2010867015045800871
+    second: Frozen-SurfaceAtlas_31
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Frozen-SurfaceAtlas_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 598
+        width: 640
+        height: 639
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0ecce1f50d51d420800000000000000
+      internalID: 2653003935612980751
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-SurfaceAtlas_1
+      rect:
+        serializedVersion: 2
+        x: 311
+        y: 1140
+        width: 22
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08a58e7bf8e73f120800000000000000
+      internalID: 2446438178323192448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-SurfaceAtlas_2
+      rect:
+        serializedVersion: 2
+        x: 452
+        y: 1195
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d5044014aba9c570800000000000000
+      internalID: 8487503693892290001
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-SurfaceAtlas_3
+      rect:
+        serializedVersion: 2
+        x: 522
+        y: 1199
+        width: 10
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c113d22e3d8348c80800000000000000
+      internalID: -8321463728789966564
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-SurfaceAtlas_4
+      rect:
+        serializedVersion: 2
+        x: 641
+        y: 570
+        width: 598
+        height: 680
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80f6b891d7c656510800000000000000
+      internalID: 1541757731999543048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-SurfaceAtlas_5
+      rect:
+        serializedVersion: 2
+        x: 581
+        y: 1157
+        width: 9
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 477325afc01044bb0800000000000000
+      internalID: -4952832534949775500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-SurfaceAtlas_6
+      rect:
+        serializedVersion: 2
+        x: 866
+        y: 1161
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86605c91dbc648ec0800000000000000
+      internalID: -3565605445533628824
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-SurfaceAtlas_7
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 666
+        width: 5
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5a25349f04cd7610800000000000000
+      internalID: 1620667012113312351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-SurfaceAtlas_8
+      rect:
+        serializedVersion: 2
+        x: 329
+        y: 586
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 425e5151cdb8a6630800000000000000
+      internalID: 3921100202942260516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-SurfaceAtlas_9
+      rect:
+        serializedVersion: 2
+        x: 334
+        y: 581
+        width: 19
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4acab35f0e492a210800000000000000
+      internalID: 1342799332817743012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-SurfaceAtlas_10
+      rect:
+        serializedVersion: 2
+        x: 588
+        y: 586
+        width: 24
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d24e7e81e8bb1da0800000000000000
+      internalID: -5972977201879039274
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-SurfaceAtlas_11
+      rect:
+        serializedVersion: 2
+        x: 649
+        y: 0
+        width: 590
+        height: 589
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b172c917512b8af00800000000000000
+      internalID: 1128347511826425627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-SurfaceAtlas_12
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 0
+        width: 584
+        height: 585
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d54f37b9868bd3f0800000000000000
+      internalID: -874957776550410793
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-SurfaceAtlas_13
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 339
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10df71338bdc6ef10800000000000000
+      internalID: 2298750850834103553
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-SurfaceAtlas_14
+      rect:
+        serializedVersion: 2
+        x: 1153
+        y: 132
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6877bad61638ffb60800000000000000
+      internalID: 7782083135594526598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-SurfaceAtlas_15
+      rect:
+        serializedVersion: 2
+        x: 1163
+        y: 126
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78f7c60b4ab76c6a0800000000000000
+      internalID: -6429315470760050809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-SurfaceAtlas_16
+      rect:
+        serializedVersion: 2
+        x: 1164
+        y: 132
+        width: 25
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 095486af1505097a0800000000000000
+      internalID: -6372505159705541232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-SurfaceAtlas_17
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 101
+        width: 20
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b149f97e33c7c800800000000000000
+      internalID: 632688945770611127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-SurfaceAtlas_18
+      rect:
+        serializedVersion: 2
+        x: 1172
+        y: 95
+        width: 17
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f365b48827c9f6580800000000000000
+      internalID: -8831668328523409857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-SurfaceAtlas_19
+      rect:
+        serializedVersion: 2
+        x: 1174
+        y: 116
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8224148c413781310800000000000000
+      internalID: 1375976219257946664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-SurfaceAtlas_20
+      rect:
+        serializedVersion: 2
+        x: 311
+        y: 79
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3fada99106c64c2e0800000000000000
+      internalID: -2106439565700310285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-SurfaceAtlas_21
+      rect:
+        serializedVersion: 2
+        x: 924
+        y: 79
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19efd7f8504a17080800000000000000
+      internalID: -9191385020697280879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-SurfaceAtlas_22
+      rect:
+        serializedVersion: 2
+        x: 1139
+        y: 59
+        width: 24
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 647f078cdc75199d0800000000000000
+      internalID: -2769335754513385658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-SurfaceAtlas_23
+      rect:
+        serializedVersion: 2
+        x: 209
+        y: 47
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3ca3a40c1256c530800000000000000
+      internalID: 3874874809689287743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-SurfaceAtlas_24
+      rect:
+        serializedVersion: 2
+        x: 852
+        y: 55
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7ad0f96dbb30ba10800000000000000
+      internalID: 1923102725599451772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-SurfaceAtlas_25
+      rect:
+        serializedVersion: 2
+        x: 858
+        y: 47
+        width: 9
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2bb6faed2175fdb0800000000000000
+      internalID: -4758772989217555665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-SurfaceAtlas_26
+      rect:
+        serializedVersion: 2
+        x: 884
+        y: 56
+        width: 7
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f49cd9a2057e82620800000000000000
+      internalID: 2749701904008071503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-SurfaceAtlas_27
+      rect:
+        serializedVersion: 2
+        x: 884
+        y: 51
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f82145eb5a661ca0800000000000000
+      internalID: -6046528506777491214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-SurfaceAtlas_28
+      rect:
+        serializedVersion: 2
+        x: 886
+        y: 41
+        width: 9
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f64afde274f39800800000000000000
+      internalID: 618106348335941369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-SurfaceAtlas_29
+      rect:
+        serializedVersion: 2
+        x: 891
+        y: 41
+        width: 24
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7ff0e5e76949c950800000000000000
+      internalID: 6469783050281615231
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-SurfaceAtlas_30
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 39
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58269222002f5dec0800000000000000
+      internalID: -3542659449469967739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-SurfaceAtlas_31
+      rect:
+        serializedVersion: 2
+        x: 979
+        y: 33
+        width: 13
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a3ea5a65e808eb10800000000000000
+      internalID: 2010867015045800871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Frozen-SurfaceAtlas_0: 2653003935612980751
+      Frozen-SurfaceAtlas_1: 2446438178323192448
+      Frozen-SurfaceAtlas_10: -5972977201879039274
+      Frozen-SurfaceAtlas_11: 1128347511826425627
+      Frozen-SurfaceAtlas_12: -874957776550410793
+      Frozen-SurfaceAtlas_13: 2298750850834103553
+      Frozen-SurfaceAtlas_14: 7782083135594526598
+      Frozen-SurfaceAtlas_15: -6429315470760050809
+      Frozen-SurfaceAtlas_16: -6372505159705541232
+      Frozen-SurfaceAtlas_17: 632688945770611127
+      Frozen-SurfaceAtlas_18: -8831668328523409857
+      Frozen-SurfaceAtlas_19: 1375976219257946664
+      Frozen-SurfaceAtlas_2: 8487503693892290001
+      Frozen-SurfaceAtlas_20: -2106439565700310285
+      Frozen-SurfaceAtlas_21: -9191385020697280879
+      Frozen-SurfaceAtlas_22: -2769335754513385658
+      Frozen-SurfaceAtlas_23: 3874874809689287743
+      Frozen-SurfaceAtlas_24: 1923102725599451772
+      Frozen-SurfaceAtlas_25: -4758772989217555665
+      Frozen-SurfaceAtlas_26: 2749701904008071503
+      Frozen-SurfaceAtlas_27: -6046528506777491214
+      Frozen-SurfaceAtlas_28: 618106348335941369
+      Frozen-SurfaceAtlas_29: 6469783050281615231
+      Frozen-SurfaceAtlas_3: -8321463728789966564
+      Frozen-SurfaceAtlas_30: -3542659449469967739
+      Frozen-SurfaceAtlas_31: 2010867015045800871
+      Frozen-SurfaceAtlas_4: 1541757731999543048
+      Frozen-SurfaceAtlas_5: -4952832534949775500
+      Frozen-SurfaceAtlas_6: -3565605445533628824
+      Frozen-SurfaceAtlas_7: 1620667012113312351
+      Frozen-SurfaceAtlas_8: 3921100202942260516
+      Frozen-SurfaceAtlas_9: 1342799332817743012
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

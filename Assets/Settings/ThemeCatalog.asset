@@ -31,3 +31,9 @@ MonoBehaviour:
     _previewArt: {fileID: 21300000, guid: 2b421ed787f308b47ad6843bba89dac1, type: 3}
     _scene: {fileID: 102900000, guid: a1a2ad0b099739542b9f278ddb0ff1ee, type: 3}
     _scenePath: Assets/GeneratedThemes/Scenes/Space.unity
+  - _id: 3
+    _label: Frozen
+    _enabled: 1
+    _previewArt: {fileID: 21300000, guid: 138afa268949b7047addfff42cb2c0b0, type: 3}
+    _scene: {fileID: 102900000, guid: b43582860cddb4340831d165a73c4f06, type: 3}
+    _scenePath: Assets/GeneratedThemes/Scenes/Frozen.unity

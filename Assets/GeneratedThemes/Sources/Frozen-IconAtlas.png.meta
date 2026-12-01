@@ -1,0 +1,2054 @@
+fileFormatVersion: 2
+guid: 9d4d780d364f2e54fbbe3b17e6f488ae
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1544458589516644585
+    second: Frozen-IconAtlas_0
+  - first:
+      213: -6220256105318575983
+    second: Frozen-IconAtlas_1
+  - first:
+      213: -5849731606757120676
+    second: Frozen-IconAtlas_2
+  - first:
+      213: 792146903561055205
+    second: Frozen-IconAtlas_3
+  - first:
+      213: -1792392724813198927
+    second: Frozen-IconAtlas_4
+  - first:
+      213: 5325333072009253798
+    second: Frozen-IconAtlas_5
+  - first:
+      213: 410103772140740063
+    second: Frozen-IconAtlas_6
+  - first:
+      213: -1588833478893049231
+    second: Frozen-IconAtlas_7
+  - first:
+      213: -4599442042275198521
+    second: Frozen-IconAtlas_8
+  - first:
+      213: 7692287884937599767
+    second: Frozen-IconAtlas_9
+  - first:
+      213: 2685785936182947609
+    second: Frozen-IconAtlas_10
+  - first:
+      213: 6970371703842384482
+    second: Frozen-IconAtlas_11
+  - first:
+      213: 2888987768171102646
+    second: Frozen-IconAtlas_12
+  - first:
+      213: -3318263452180709437
+    second: Frozen-IconAtlas_13
+  - first:
+      213: 6549221761047413466
+    second: Frozen-IconAtlas_14
+  - first:
+      213: 1164364756226957210
+    second: Frozen-IconAtlas_15
+  - first:
+      213: -7273424102716225726
+    second: Frozen-IconAtlas_16
+  - first:
+      213: 5568281737819479173
+    second: Frozen-IconAtlas_17
+  - first:
+      213: -6770298069692015772
+    second: Frozen-IconAtlas_18
+  - first:
+      213: 8756454109440549022
+    second: Frozen-IconAtlas_19
+  - first:
+      213: 1956137888091264182
+    second: Frozen-IconAtlas_20
+  - first:
+      213: -2970416133119005696
+    second: Frozen-IconAtlas_21
+  - first:
+      213: -9072067274958434386
+    second: Frozen-IconAtlas_22
+  - first:
+      213: 702005227384291368
+    second: Frozen-IconAtlas_23
+  - first:
+      213: -4244063244890521396
+    second: Frozen-IconAtlas_24
+  - first:
+      213: -7848006514919915446
+    second: Frozen-IconAtlas_25
+  - first:
+      213: 5742757646619331464
+    second: Frozen-IconAtlas_26
+  - first:
+      213: -206737438452382299
+    second: Frozen-IconAtlas_27
+  - first:
+      213: 5352265806147742969
+    second: Frozen-IconAtlas_28
+  - first:
+      213: 8422942974309890405
+    second: Frozen-IconAtlas_29
+  - first:
+      213: 1091060803403182720
+    second: Frozen-IconAtlas_30
+  - first:
+      213: -1575113035314868448
+    second: Frozen-IconAtlas_31
+  - first:
+      213: 203384104444407123
+    second: Frozen-IconAtlas_32
+  - first:
+      213: 6077245175847285710
+    second: Frozen-IconAtlas_33
+  - first:
+      213: -2839591927103220404
+    second: Frozen-IconAtlas_34
+  - first:
+      213: -6960952255740861878
+    second: Frozen-IconAtlas_35
+  - first:
+      213: 6928530643966076951
+    second: Frozen-IconAtlas_36
+  - first:
+      213: -29958460481495813
+    second: Frozen-IconAtlas_37
+  - first:
+      213: -6688440159450799015
+    second: Frozen-IconAtlas_38
+  - first:
+      213: -2966994083394492520
+    second: Frozen-IconAtlas_39
+  - first:
+      213: 1096679613941884044
+    second: Frozen-IconAtlas_40
+  - first:
+      213: -4739376941830357537
+    second: Frozen-IconAtlas_41
+  - first:
+      213: 3836192800632100852
+    second: Frozen-IconAtlas_42
+  - first:
+      213: 1902481912727564337
+    second: Frozen-IconAtlas_43
+  - first:
+      213: 1839409498616146834
+    second: Frozen-IconAtlas_44
+  - first:
+      213: 5693525756071830050
+    second: Frozen-IconAtlas_45
+  - first:
+      213: -4674845586811415621
+    second: Frozen-IconAtlas_46
+  - first:
+      213: 5596591971716274700
+    second: Frozen-IconAtlas_47
+  - first:
+      213: 7518905228932340267
+    second: Frozen-IconAtlas_48
+  - first:
+      213: 7360110649892845878
+    second: Frozen-IconAtlas_49
+  - first:
+      213: 1175692274351403224
+    second: Frozen-IconAtlas_50
+  - first:
+      213: 3264342144835361716
+    second: Frozen-IconAtlas_51
+  - first:
+      213: -6770043493471187953
+    second: Frozen-IconAtlas_52
+  - first:
+      213: 6059765681316455525
+    second: Frozen-IconAtlas_53
+  - first:
+      213: -3900692859605467358
+    second: Frozen-IconAtlas_54
+  - first:
+      213: 8185108432925330004
+    second: Frozen-IconAtlas_55
+  - first:
+      213: 1841370194279169553
+    second: Frozen-IconAtlas_56
+  - first:
+      213: -4253571484549756337
+    second: Frozen-IconAtlas_57
+  - first:
+      213: 2049787982876212678
+    second: Frozen-IconAtlas_58
+  - first:
+      213: 4756798701689735027
+    second: Frozen-IconAtlas_59
+  - first:
+      213: -1997334079583467880
+    second: Frozen-IconAtlas_60
+  - first:
+      213: -5054831562107181389
+    second: Frozen-IconAtlas_61
+  - first:
+      213: 2225173218561726436
+    second: Frozen-IconAtlas_62
+  - first:
+      213: 2364102350263812295
+    second: Frozen-IconAtlas_63
+  - first:
+      213: 6144836799962177752
+    second: Frozen-IconAtlas_64
+  - first:
+      213: 5445340919819425996
+    second: Frozen-IconAtlas_65
+  - first:
+      213: -2696633275335310501
+    second: Frozen-IconAtlas_66
+  - first:
+      213: -2314869645944507096
+    second: Frozen-IconAtlas_67
+  - first:
+      213: -2097866880993455020
+    second: Frozen-IconAtlas_68
+  - first:
+      213: -3786042899835519096
+    second: Frozen-IconAtlas_69
+  - first:
+      213: -5409550367224651423
+    second: Frozen-IconAtlas_70
+  - first:
+      213: -2668818651062895039
+    second: Frozen-IconAtlas_71
+  - first:
+      213: 4830923258214346784
+    second: Frozen-IconAtlas_72
+  - first:
+      213: -4864050397948257733
+    second: Frozen-IconAtlas_73
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Frozen-IconAtlas_0
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 1159
+        width: 46
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e0c07e77e40f6510800000000000000
+      internalID: 1544458589516644585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-IconAtlas_1
+      rect:
+        serializedVersion: 2
+        x: 596
+        y: 1197
+        width: 54
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 190188e47063da9a0800000000000000
+      internalID: -6220256105318575983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-IconAtlas_2
+      rect:
+        serializedVersion: 2
+        x: 632
+        y: 584
+        width: 616
+        height: 657
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c55eddbc81491dea0800000000000000
+      internalID: -5849731606757120676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-IconAtlas_3
+      rect:
+        serializedVersion: 2
+        x: 758
+        y: 1212
+        width: 33
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ebaeac69654efa00800000000000000
+      internalID: 792146903561055205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-IconAtlas_4
+      rect:
+        serializedVersion: 2
+        x: 812
+        y: 1178
+        width: 60
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b9c38330542027e0800000000000000
+      internalID: -1792392724813198927
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-IconAtlas_5
+      rect:
+        serializedVersion: 2
+        x: 889
+        y: 1231
+        width: 23
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a350c3d63267e940800000000000000
+      internalID: 5325333072009253798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-IconAtlas_6
+      rect:
+        serializedVersion: 2
+        x: 984
+        y: 1221
+        width: 15
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fdd1f7b353bf0b500800000000000000
+      internalID: 410103772140740063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-IconAtlas_7
+      rect:
+        serializedVersion: 2
+        x: 1018
+        y: 1203
+        width: 22
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17ae4537e5453f9e0800000000000000
+      internalID: -1588833478893049231
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-IconAtlas_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 618
+        width: 617
+        height: 611
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c98039d4df7b20c0800000000000000
+      internalID: -4599442042275198521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-IconAtlas_9
+      rect:
+        serializedVersion: 2
+        x: 721
+        y: 1171
+        width: 38
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71b1fbb631f70ca60800000000000000
+      internalID: 7692287884937599767
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-IconAtlas_10
+      rect:
+        serializedVersion: 2
+        x: 808
+        y: 1214
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91facec3414d54520800000000000000
+      internalID: 2685785936182947609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-IconAtlas_11
+      rect:
+        serializedVersion: 2
+        x: 893
+        y: 1199
+        width: 13
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26aa5ff422cbbb060800000000000000
+      internalID: 6970371703842384482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-IconAtlas_12
+      rect:
+        serializedVersion: 2
+        x: 1113
+        y: 1207
+        width: 10
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b18942911fb71820800000000000000
+      internalID: 2888987768171102646
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-IconAtlas_13
+      rect:
+        serializedVersion: 2
+        x: 1120
+        y: 1214
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3cf7b9d98f823f1d0800000000000000
+      internalID: -3318263452180709437
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-IconAtlas_14
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 1185
+        width: 18
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad24d7e0e7283ea50800000000000000
+      internalID: 6549221761047413466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-IconAtlas_15
+      rect:
+        serializedVersion: 2
+        x: 606
+        y: 1197
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9f54e3a397a82010800000000000000
+      internalID: 1164364756226957210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-IconAtlas_16
+      rect:
+        serializedVersion: 2
+        x: 622
+        y: 1151
+        width: 26
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 247c5d8905b9f0b90800000000000000
+      internalID: -7273424102716225726
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-IconAtlas_17
+      rect:
+        serializedVersion: 2
+        x: 643
+        y: 1149
+        width: 42
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58c56001db2864d40800000000000000
+      internalID: 5568281737819479173
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-IconAtlas_18
+      rect:
+        serializedVersion: 2
+        x: 649
+        y: 1155
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46b9e74b6c11b02a0800000000000000
+      internalID: -6770298069692015772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-IconAtlas_19
+      rect:
+        serializedVersion: 2
+        x: 653
+        y: 1133
+        width: 11
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e90a63d6e9c258970800000000000000
+      internalID: 8756454109440549022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-IconAtlas_20
+      rect:
+        serializedVersion: 2
+        x: 1216
+        y: 1149
+        width: 28
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b4dc5f8b09952b10800000000000000
+      internalID: 1956137888091264182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-IconAtlas_21
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 1090
+        width: 20
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00c2a5ec346f6c6d0800000000000000
+      internalID: -2970416133119005696
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-IconAtlas_22
+      rect:
+        serializedVersion: 2
+        x: 580
+        y: 979
+        width: 92
+        height: 167
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eaf08a911ea891280800000000000000
+      internalID: -9072067274958434386
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-IconAtlas_23
+      rect:
+        serializedVersion: 2
+        x: 659
+        y: 1133
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82045b0f8060eb900800000000000000
+      internalID: 702005227384291368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-IconAtlas_24
+      rect:
+        serializedVersion: 2
+        x: 612
+        y: 946
+        width: 18
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc0420cf6fe0a15c0800000000000000
+      internalID: -4244063244890521396
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-IconAtlas_25
+      rect:
+        serializedVersion: 2
+        x: 596
+        y: 882
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a404f3bb7a7461390800000000000000
+      internalID: -7848006514919915446
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-IconAtlas_26
+      rect:
+        serializedVersion: 2
+        x: 604
+        y: 873
+        width: 28
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88b47e537af52bf40800000000000000
+      internalID: 5742757646619331464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-IconAtlas_27
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 812
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a585432565812df0800000000000000
+      internalID: -206737438452382299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-IconAtlas_28
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 782
+        width: 15
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9fce7e6a461174a40800000000000000
+      internalID: 5352265806147742969
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-IconAtlas_29
+      rect:
+        serializedVersion: 2
+        x: 590
+        y: 802
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 569fc1b220e44e470800000000000000
+      internalID: 8422942974309890405
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-IconAtlas_30
+      rect:
+        serializedVersion: 2
+        x: 596
+        y: 801
+        width: 46
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 082f23f150a342f00800000000000000
+      internalID: 1091060803403182720
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-IconAtlas_31
+      rect:
+        serializedVersion: 2
+        x: 622
+        y: 793
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02f48f82a03142ae0800000000000000
+      internalID: -1575113035314868448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-IconAtlas_32
+      rect:
+        serializedVersion: 2
+        x: 636
+        y: 815
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35dae52f3c092d200800000000000000
+      internalID: 203384104444407123
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-IconAtlas_33
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 768
+        width: 20
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec3755fe946b65450800000000000000
+      internalID: 6077245175847285710
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-IconAtlas_34
+      rect:
+        serializedVersion: 2
+        x: 1204
+        y: 760
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4512f5ef2eb798d0800000000000000
+      internalID: -2839591927103220404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-IconAtlas_35
+      rect:
+        serializedVersion: 2
+        x: 386
+        y: 665
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a42ac1addcab56f90800000000000000
+      internalID: -6960952255740861878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-IconAtlas_36
+      rect:
+        serializedVersion: 2
+        x: 418
+        y: 679
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 718a10969e5172060800000000000000
+      internalID: 6928530643966076951
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-IconAtlas_37
+      rect:
+        serializedVersion: 2
+        x: 366
+        y: 649
+        width: 31
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bfc9bfc50f0959ff0800000000000000
+      internalID: -29958460481495813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-IconAtlas_38
+      rect:
+        serializedVersion: 2
+        x: 531
+        y: 661
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9546a72ac13ed23a0800000000000000
+      internalID: -6688440159450799015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-IconAtlas_39
+      rect:
+        serializedVersion: 2
+        x: 475
+        y: 625
+        width: 9
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 897e598d99e13d6d0800000000000000
+      internalID: -2966994083394492520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-IconAtlas_40
+      rect:
+        serializedVersion: 2
+        x: 606
+        y: 622
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c842b656c40383f00800000000000000
+      internalID: 1096679613941884044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-IconAtlas_41
+      rect:
+        serializedVersion: 2
+        x: 620
+        y: 631
+        width: 10
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fdd368d18c95a3eb0800000000000000
+      internalID: -4739376941830357537
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-IconAtlas_42
+      rect:
+        serializedVersion: 2
+        x: 681
+        y: 631
+        width: 9
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f75693f605ec3530800000000000000
+      internalID: 3836192800632100852
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-IconAtlas_43
+      rect:
+        serializedVersion: 2
+        x: 594
+        y: 501
+        width: 70
+        height: 121
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1307bb74839f66a10800000000000000
+      internalID: 1902481912727564337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-IconAtlas_44
+      rect:
+        serializedVersion: 2
+        x: 620
+        y: 620
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29bae718135e68910800000000000000
+      internalID: 1839409498616146834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-IconAtlas_45
+      rect:
+        serializedVersion: 2
+        x: 917
+        y: 618
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 222e2327287730f40800000000000000
+      internalID: 5693525756071830050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-IconAtlas_46
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 583
+        height: 613
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb39d4a05bc9f1fb0800000000000000
+      internalID: -4674845586811415621
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-IconAtlas_47
+      rect:
+        serializedVersion: 2
+        x: 709
+        y: 604
+        width: 16
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0a93fa0fb61bad40800000000000000
+      internalID: 5596591971716274700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-IconAtlas_48
+      rect:
+        serializedVersion: 2
+        x: 859
+        y: 598
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2ad6560874885860800000000000000
+      internalID: 7518905228932340267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-IconAtlas_49
+      rect:
+        serializedVersion: 2
+        x: 865
+        y: 598
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 639be6af3ad542660800000000000000
+      internalID: 7360110649892845878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-IconAtlas_50
+      rect:
+        serializedVersion: 2
+        x: 837
+        y: 580
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d0f2e9f4e5e05010800000000000000
+      internalID: 1175692274351403224
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-IconAtlas_51
+      rect:
+        serializedVersion: 2
+        x: 847
+        y: 588
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4bb9f30b2e54d4d20800000000000000
+      internalID: 3264342144835361716
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-IconAtlas_52
+      rect:
+        serializedVersion: 2
+        x: 564
+        y: 556
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0c84b9df49fb02a0800000000000000
+      internalID: -6770043493471187953
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-IconAtlas_53
+      rect:
+        serializedVersion: 2
+        x: 626
+        y: 0
+        width: 608
+        height: 586
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56468f8f7cc981450800000000000000
+      internalID: 6059765681316455525
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-IconAtlas_54
+      rect:
+        serializedVersion: 2
+        x: 830
+        y: 562
+        width: 20
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22f305dc284fdd9c0800000000000000
+      internalID: -3900692859605467358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-IconAtlas_55
+      rect:
+        serializedVersion: 2
+        x: 636
+        y: 542
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45a8190d0c8579170800000000000000
+      internalID: 8185108432925330004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-IconAtlas_56
+      rect:
+        serializedVersion: 2
+        x: 568
+        y: 452
+        width: 15
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11e700a8f6cdd8910800000000000000
+      internalID: 1841370194279169553
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-IconAtlas_57
+      rect:
+        serializedVersion: 2
+        x: 598
+        y: 469
+        width: 42
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4a4eac654748f4c0800000000000000
+      internalID: -4253571484549756337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-IconAtlas_58
+      rect:
+        serializedVersion: 2
+        x: 1186
+        y: 475
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6cd73386f4f427c10800000000000000
+      internalID: 2049787982876212678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-IconAtlas_59
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 436
+        width: 13
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3778142773b830240800000000000000
+      internalID: 4756798701689735027
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-IconAtlas_60
+      rect:
+        serializedVersion: 2
+        x: 582
+        y: 412
+        width: 46
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89645a8ac3b0844e0800000000000000
+      internalID: -1997334079583467880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-IconAtlas_61
+      rect:
+        serializedVersion: 2
+        x: 594
+        y: 449
+        width: 21
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b62b25d971a9d9b0800000000000000
+      internalID: -5054831562107181389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-IconAtlas_62
+      rect:
+        serializedVersion: 2
+        x: 649
+        y: 404
+        width: 45
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e79518b04761ee10800000000000000
+      internalID: 2225173218561726436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-IconAtlas_63
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 347
+        width: 11
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c00420ef8afec020800000000000000
+      internalID: 2364102350263812295
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-IconAtlas_64
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 354
+        width: 19
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d06e784388d64550800000000000000
+      internalID: 6144836799962177752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-IconAtlas_65
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 329
+        width: 19
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc85cb647bcb19b40800000000000000
+      internalID: 5445340919819425996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-IconAtlas_66
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 330
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b53042ec252a39ad0800000000000000
+      internalID: -2696633275335310501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-IconAtlas_67
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 309
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 825b42c525eefdfd0800000000000000
+      internalID: -2314869645944507096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-IconAtlas_68
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 207
+        width: 20
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 454145ccf21e2e2e0800000000000000
+      internalID: -2097866880993455020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-IconAtlas_69
+      rect:
+        serializedVersion: 2
+        x: 612
+        y: 169
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88ff9eaba06457bc0800000000000000
+      internalID: -3786042899835519096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-IconAtlas_70
+      rect:
+        serializedVersion: 2
+        x: 628
+        y: 168
+        width: 10
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 161adfe1a9a6de4b0800000000000000
+      internalID: -5409550367224651423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-IconAtlas_71
+      rect:
+        serializedVersion: 2
+        x: 636
+        y: 168
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14e757da39376fad0800000000000000
+      internalID: -2668818651062895039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-IconAtlas_72
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 39
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 020f907ab13ea0340800000000000000
+      internalID: 4830923258214346784
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Frozen-IconAtlas_73
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 17
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3a52b41feb6f7cb0800000000000000
+      internalID: -4864050397948257733
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Frozen-IconAtlas_0: 1544458589516644585
+      Frozen-IconAtlas_1: -6220256105318575983
+      Frozen-IconAtlas_10: 2685785936182947609
+      Frozen-IconAtlas_11: 6970371703842384482
+      Frozen-IconAtlas_12: 2888987768171102646
+      Frozen-IconAtlas_13: -3318263452180709437
+      Frozen-IconAtlas_14: 6549221761047413466
+      Frozen-IconAtlas_15: 1164364756226957210
+      Frozen-IconAtlas_16: -7273424102716225726
+      Frozen-IconAtlas_17: 5568281737819479173
+      Frozen-IconAtlas_18: -6770298069692015772
+      Frozen-IconAtlas_19: 8756454109440549022
+      Frozen-IconAtlas_2: -5849731606757120676
+      Frozen-IconAtlas_20: 1956137888091264182
+      Frozen-IconAtlas_21: -2970416133119005696
+      Frozen-IconAtlas_22: -9072067274958434386
+      Frozen-IconAtlas_23: 702005227384291368
+      Frozen-IconAtlas_24: -4244063244890521396
+      Frozen-IconAtlas_25: -7848006514919915446
+      Frozen-IconAtlas_26: 5742757646619331464
+      Frozen-IconAtlas_27: -206737438452382299
+      Frozen-IconAtlas_28: 5352265806147742969
+      Frozen-IconAtlas_29: 8422942974309890405
+      Frozen-IconAtlas_3: 792146903561055205
+      Frozen-IconAtlas_30: 1091060803403182720
+      Frozen-IconAtlas_31: -1575113035314868448
+      Frozen-IconAtlas_32: 203384104444407123
+      Frozen-IconAtlas_33: 6077245175847285710
+      Frozen-IconAtlas_34: -2839591927103220404
+      Frozen-IconAtlas_35: -6960952255740861878
+      Frozen-IconAtlas_36: 6928530643966076951
+      Frozen-IconAtlas_37: -29958460481495813
+      Frozen-IconAtlas_38: -6688440159450799015
+      Frozen-IconAtlas_39: -2966994083394492520
+      Frozen-IconAtlas_4: -1792392724813198927
+      Frozen-IconAtlas_40: 1096679613941884044
+      Frozen-IconAtlas_41: -4739376941830357537
+      Frozen-IconAtlas_42: 3836192800632100852
+      Frozen-IconAtlas_43: 1902481912727564337
+      Frozen-IconAtlas_44: 1839409498616146834
+      Frozen-IconAtlas_45: 5693525756071830050
+      Frozen-IconAtlas_46: -4674845586811415621
+      Frozen-IconAtlas_47: 5596591971716274700
+      Frozen-IconAtlas_48: 7518905228932340267
+      Frozen-IconAtlas_49: 7360110649892845878
+      Frozen-IconAtlas_5: 5325333072009253798
+      Frozen-IconAtlas_50: 1175692274351403224
+      Frozen-IconAtlas_51: 3264342144835361716
+      Frozen-IconAtlas_52: -6770043493471187953
+      Frozen-IconAtlas_53: 6059765681316455525
+      Frozen-IconAtlas_54: -3900692859605467358
+      Frozen-IconAtlas_55: 8185108432925330004
+      Frozen-IconAtlas_56: 1841370194279169553
+      Frozen-IconAtlas_57: -4253571484549756337
+      Frozen-IconAtlas_58: 2049787982876212678
+      Frozen-IconAtlas_59: 4756798701689735027
+      Frozen-IconAtlas_6: 410103772140740063
+      Frozen-IconAtlas_60: -1997334079583467880
+      Frozen-IconAtlas_61: -5054831562107181389
+      Frozen-IconAtlas_62: 2225173218561726436
+      Frozen-IconAtlas_63: 2364102350263812295
+      Frozen-IconAtlas_64: 6144836799962177752
+      Frozen-IconAtlas_65: 5445340919819425996
+      Frozen-IconAtlas_66: -2696633275335310501
+      Frozen-IconAtlas_67: -2314869645944507096
+      Frozen-IconAtlas_68: -2097866880993455020
+      Frozen-IconAtlas_69: -3786042899835519096
+      Frozen-IconAtlas_7: -1588833478893049231
+      Frozen-IconAtlas_70: -5409550367224651423
+      Frozen-IconAtlas_71: -2668818651062895039
+      Frozen-IconAtlas_72: 4830923258214346784
+      Frozen-IconAtlas_73: -4864050397948257733
+      Frozen-IconAtlas_8: -4599442042275198521
+      Frozen-IconAtlas_9: 7692287884937599767
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

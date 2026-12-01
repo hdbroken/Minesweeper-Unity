@@ -17,6 +17,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/GeneratedThemes/Scenes/Space.unity
     guid: a1a2ad0b099739542b9f278ddb0ff1ee
+  - enabled: 1
+    path: Assets/GeneratedThemes/Scenes/Frozen.unity
+    guid: b43582860cddb4340831d165a73c4f06
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0
