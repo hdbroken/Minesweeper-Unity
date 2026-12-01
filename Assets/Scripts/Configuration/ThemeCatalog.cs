@@ -13,6 +13,7 @@ public sealed class ThemeCatalog : ScriptableObject
         [SerializeField, Min(0)] private int _id;
         [SerializeField] private string _label;
         [SerializeField] private bool _enabled = true;
+        [SerializeField] private Sprite _previewArt;
 #if UNITY_EDITOR
         [SerializeField] private UnityEditor.SceneAsset _scene;
 #endif
@@ -20,6 +21,7 @@ public sealed class ThemeCatalog : ScriptableObject
 
         public int Id => _id;
         public string Label => _label;
+        public Sprite PreviewArt => _previewArt;
         internal int BuildIndex => string.IsNullOrEmpty(_scenePath)
             ? -1 : SceneUtility.GetBuildIndexByScenePath(_scenePath);
 

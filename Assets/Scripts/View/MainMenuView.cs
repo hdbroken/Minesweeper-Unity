@@ -21,6 +21,8 @@ public class MainMenuView : MonoBehaviour
     [SerializeField] private Button _statisticsButton;
     [SerializeField] private Button _playButton;
     [SerializeField] private Button _continueButton;
+    [SerializeField] private Image _continueArt;
+    [SerializeField] private AspectRatioFitter _continueArtFitter;
     [SerializeField] private TMP_Text _pendingDetails;
     [SerializeField] private TMP_Text _profileStatus;
     [SerializeField] private Button _recoverButton;
@@ -194,6 +196,17 @@ public class MainMenuView : MonoBehaviour
         ThemeCatalog.Entry pendingTheme = snapshot == null ? null :
             _themeCatalog?.GetAvailable().Find(entry => entry.Id == snapshot.Configuration.Theme);
         _continueButton.interactable = pendingTheme != null;
+        if (_continueArt)
+        {
+            Sprite preview = pendingTheme?.PreviewArt;
+            _continueArt.sprite = preview;
+            _continueArt.enabled = preview != null;
+            if (preview != null && _continueArtFitter)
+            {
+                _continueArtFitter.aspectRatio = preview.rect.width / preview.rect.height;
+            }
+        }
+
         if (snapshot == null)
         {
             _pendingDetails.text = "No unfinished match";
