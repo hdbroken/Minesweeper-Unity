@@ -34,6 +34,7 @@ public class BoardViewController
         _gameController.SetInteractionMode(mode);
     }
     // Access to board dimensions (without exposing the Board directly).
+    public Guid MatchId => _gameController.MatchId;
     public int Rows => _gameController.GetBoardDimensions().Rows; 
     public int Columns => _gameController.GetBoardDimensions().Columns;
     // Access to the cell controller (for clicks).

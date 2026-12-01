@@ -18,10 +18,11 @@ namespace GeneratedThemes
 
         private int _variant;
         private int _bottomVariant;
+        private DecorationState _decorationStates;
+        private DecorationState _displayState;
         private bool _isBottomRow;
         private bool _showDecoration;
         private bool _hasState;
-        private bool _wasRevealed;
         private CellMarkState _lastMark;
         private Vector3 _symbolScale;
         private Vector3 _numberScale;
@@ -61,7 +62,12 @@ namespace GeneratedThemes
             RememberAuthoredState();
             StopTweens();
             ApplySharedResources();
-            ApplySurface(ChooseCovered());
+            _variant = 0;
+            _bottomVariant = 0;
+            _isBottomRow = false;
+            _decorationStates = 0;
+            _displayState = DecorationState.Covered;
+            ApplySurface(_style.Covered);
             ClearForeground();
             if (_decoration)
             {
@@ -73,7 +79,6 @@ namespace GeneratedThemes
 
             _showDecoration = false;
             _hasState = false;
-            _wasRevealed = false;
             _lastMark = CellMarkState.Empty;
             _surface.enabled = true;
             if (_depth)
@@ -92,43 +97,51 @@ namespace GeneratedThemes
 
         public override bool IsSurfaceExposed(Cell cell) => cell.IsRevealed;
 
-        public override void ConfigureCoordinates(int column, int row, bool isBottomRow = false)
+        public override void ConfigureCoordinates(int column, int row, bool isBottomRow = false, uint matchSeed = 0)
         {
+            ResetVisual();
             _isBottomRow = isBottomRow;
-            uint hash = unchecked((uint)((column + 1) * 73856093 ^ (row + 1) * 19349663 ^ _style.VariationSeed));
-            hash ^= hash >> 13;
-            _variant = (int)(hash & 0x7fffffff);
+            uint styleSalt = unchecked((uint)_style.VariationSeed);
+            _variant = (int)(DecorationDistribution.Sample(matchSeed, column, row, styleSalt) & 0x7fffffff);
             int bottomCount = _style.BottomCoveredVariants?.Length ?? 0;
             if (bottomCount > 0)
             {
-                // Shuffle each group so every soil variant appears without a fixed grid size.
-                uint groupHash = unchecked((uint)((column / bottomCount + 1) * 73856093 ^
-                    (row + 1) * 19349663 ^ _style.VariationSeed));
+                // Rotate each group so every soil variant appears without a fixed grid size.
+                uint groupHash = DecorationDistribution.Sample(matchSeed, column / bottomCount, row,
+                    styleSalt ^ 0x534F494Cu);
                 int start = (int)(groupHash % (uint)bottomCount);
                 int direction = (groupHash & 1) == 0 ? 1 : bottomCount - 1;
                 _bottomVariant = (start + column % bottomCount * direction) % bottomCount;
             }
 
-            ResetVisual();
+            ApplySurface(ChooseCovered());
             if (_decoration)
             {
-                Sprite[] decorations = _style.DecorationSprites;
-                _decoration.sprite = decorations != null && decorations.Length > 0
-                    ? decorations[(int)((hash >> 8) % (uint)decorations.Length)] : null;
+                uint sample = DecorationDistribution.Sample(matchSeed, column, row, styleSalt ^ 0xA7742EDBu);
+                _decoration.sprite = _style.ChooseDecoration(sample, out _decorationStates);
                 FitDecorationInsideCell();
             }
         }
 
+        public override float GetDecorationPercentage(float fallback) => _style.GetDecorationPercentage(fallback);
+
         public override void ConfigureDecoration(bool visible, float size)
         {
-            _decorationSize = size;
-            _showDecoration = visible && _decoration && _decoration.sprite;
             if (_decoration)
             {
+                _decorationSize = size;
+                _showDecoration = visible && _decoration.sprite;
                 RememberAuthoredState();
                 FitDecorationInsideCell();
-                _decoration.enabled = _showDecoration &&
-                    (!_hasState || (!_wasRevealed && _lastMark == CellMarkState.Empty));
+                RefreshDecorationVisibility();
+            }
+        }
+
+        private void RefreshDecorationVisibility()
+        {
+            if (_decoration)
+            {
+                _decoration.enabled = _showDecoration && (_decorationStates & _displayState) != 0;
             }
         }
 
@@ -212,10 +225,16 @@ namespace GeneratedThemes
             ClearForeground();
             bool revealed = cell.IsRevealed;
             ApplySurface(revealed ? Choose(_style.OpenVariants, _style.Open) : ChooseCovered(), revealed);
-            if (_decoration)
+            if (revealed)
             {
-                _decoration.enabled = _showDecoration && !revealed && cell.MarkState == CellMarkState.Empty;
+                _displayState = !cell.IsMine && cell.ProximityCount == 0 ? DecorationState.RevealedEmpty : 0;
             }
+            else
+            {
+                _displayState = cell.MarkState == CellMarkState.Empty ? DecorationState.Covered : DecorationState.Marked;
+            }
+
+            RefreshDecorationVisibility();
 
             if (revealed)
             {
@@ -259,7 +278,6 @@ namespace GeneratedThemes
             }
 
             _hasState = true;
-            _wasRevealed = revealed;
             _lastMark = cell.MarkState;
         }
 

@@ -33,6 +33,9 @@ public class CellView : MonoBehaviour
     public float CellSize => _cellSpriteRenderer != null ? _cellSpriteRenderer.bounds.size.x : 1f;
     public bool IsSurfaceExposed => _cell != null && (_presentation ? _presentation.IsSurfaceExposed(_cell) : _cell.IsRevealed);
 
+    public float GetDecorationPercentage(float fallback) =>
+        _presentation ? _presentation.GetDecorationPercentage(fallback) : fallback;
+
     public void ConfigureDecoration(bool visible, float size)
     {
         if (_presentation) _presentation.ConfigureDecoration(visible, size);
@@ -69,7 +72,7 @@ public class CellView : MonoBehaviour
     /// - Registers the click callback (provided by CellViewController).
     /// - Refreshes initial appearance. 
     /// </summary>
-    public void Init(Cell cell, int column, int row, Action<int, int> onCellClickCallBack, bool isBottomRow = false)
+    public void Init(Cell cell, int column, int row, Action<int, int> onCellClickCallBack, bool isBottomRow = false, uint matchSeed = 0)
     {
         if (cell == null)
         {
@@ -81,7 +84,7 @@ public class CellView : MonoBehaviour
 
         _column = column;
         _row = row;
-        if (_presentation != null) _presentation.ConfigureCoordinates(column, row, isBottomRow);
+        if (_presentation != null) _presentation.ConfigureCoordinates(column, row, isBottomRow, matchSeed);
 
         UpdateVisual();
     }

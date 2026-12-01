@@ -17,6 +17,7 @@ public class BoardView : MonoBehaviour, IBoardView
     private IBoardCellSource _cellSource;
     private CellView[] _activeCells = Array.Empty<CellView>();
     private int _columns, _rows;
+    private uint _matchVisualSeed;
     private BoardViewController _boardViewController;
     public int Columns => _columns;
     public int Rows => _rows;
@@ -27,6 +28,7 @@ public class BoardView : MonoBehaviour, IBoardView
         if (cameraController == null) throw new ArgumentNullException(nameof(cameraController));
         Release();
         _boardViewController = boardViewController ?? throw new ArgumentNullException(nameof(boardViewController));
+        _matchVisualSeed = DecorationDistribution.MatchSeed(boardViewController.MatchId);
         GenerateBoard(boardViewController.Columns, boardViewController.Rows);
         _boardViewController.OnCellUpdated += UpdateCell;
         _boardViewController.InitializeMineCounter();
@@ -57,7 +59,7 @@ public class BoardView : MonoBehaviour, IBoardView
                 // Row zero is at the top; recalculate this for every generated grid and pooled reuse.
                 bool isBottomRow = row == rows - 1;
                 view.Init(_boardViewController.GetCell(column, row), column, row,
-                    _boardViewController.CellViewController.HandleCellClick, isBottomRow);
+                    _boardViewController.CellViewController.HandleCellClick, isBottomRow, _matchVisualSeed);
             }
         for (int row = 0; row < rows; row++)
             for (int column = 0; column < columns; column++) RefreshDepthNeighbors(column, row);
@@ -85,12 +87,27 @@ public class BoardView : MonoBehaviour, IBoardView
 
     public void RefreshDecorations()
     {
-        if (!_decorationSettings) return;
-        CellView[] cells = Application.isPlaying ? _activeCells : _authoredCells;
-        bool[] mask = DecorationDistribution.CreateMask(cells.Length,
-            _decorationSettings.DecorationPercentage, _decorationSettings.Seed);
+        bool playing = Application.isPlaying;
+        CellView[] cells = playing ? _activeCells : _authoredCells;
+        int columns = playing ? _columns : _authoredColumns;
+        int rows = playing ? _rows : _authoredRows;
+        if (cells.Length == 0 || columns <= 0 || rows <= 0)
+        {
+            return;
+        }
+
+        float fallback = _decorationSettings ? _decorationSettings.DecorationPercentage : 0f;
+        float percentage = _cellPrefab ? _cellPrefab.GetDecorationPercentage(fallback) : fallback;
+        float size = _decorationSettings ? _decorationSettings.DecorationSize : 0.6f;
+        int salt = _decorationSettings ? _decorationSettings.Seed : 0;
+        bool[] mask = DecorationDistribution.CreateMask(columns, rows, percentage, _matchVisualSeed, salt);
         for (int i = 0; i < cells.Length; i++)
-            if (cells[i]) cells[i].ConfigureDecoration(mask[i], _decorationSettings.DecorationSize);
+        {
+            if (cells[i])
+            {
+                cells[i].ConfigureDecoration(mask[i], size);
+            }
+        }
     }
     public void UpdateCell(int column, int row)
     {
