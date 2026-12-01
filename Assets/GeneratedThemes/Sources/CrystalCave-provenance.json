@@ -1,0 +1,252 @@
+{
+  "generator": "OpenAI integrated image generation",
+  "sources": {
+    "CrystalCave-Background.png": {
+      "prompt": "Portrait 1:2 hand-painted casual Minesweeper game background. subterranean dark mauve cave with green and magenta mineral clusters and illuminated veins at the margins, no ice or stars. Landscape detail concentrated in upper distance and narrow sides and bottom perimeter. Quiet low contrast central 70% for board readability. No UI, text, board, characters, icons or border.",
+      "sha256": "2085eec6f8ca3c79321f6671d09b34346560f775e83438e975ab437a6030d93f"
+    },
+    "CrystalCave-Atlas.png": {
+      "prompt": "Square 3 by 3 production sprite atlas, nine equally spaced isolated items in a perfect equal-cell grid with very generous transparent gutters. Each fully within its grid cell. No text. Row 1: three front-on perfectly square matching game tiles, subdued uniformly mid-dark deep plum mineral-bearing slate, fine green and mauve seams, equal straight edged bevel silhouettes, subtle varied surface details. Row 2: fourth matching bevel square tile, flat pale light neutral stone square with no bevel and no dark marks for digits, red pennant on gold pole. Row 3: round black spiked mine with small themed highlight, diagonal metallic shovel with matching grip, upright emerald and amethyst mineral cluster. Crisp painted game sprites, no external shadows.",
+      "sha256": "b977825c9e9576ae3de412917e51e2f9dd2fce59cbdcce3affe800fae3e709e5"
+    }
+  },
+  "exports": {
+    "Background.png": {
+      "source": "CrystalCave-Background.png",
+      "sourceBox": [
+        0,
+        0,
+        887,
+        1774
+      ],
+      "transform": "Centered portrait crop and Lanczos resize",
+      "size": [
+        768,
+        1536
+      ],
+      "alphaBounds": null,
+      "sha256": "94c8b2b443325741a1de45c39e39248ef6fdd1283fc6246aa3bafa41f33671b6"
+    },
+    "SelectionPreview.png": {
+      "source": "CrystalCave-Background.png",
+      "sourceBox": [
+        104,
+        0,
+        336,
+        464
+      ],
+      "transform": "Dedicated landmark crop for the center of the selector card, Lanczos resize",
+      "size": [
+        128,
+        256
+      ],
+      "alphaBounds": null,
+      "sha256": "273a2913c2f2438420721032272718d1c2333559fff684c10ae8df870f80184d"
+    },
+    "Covered0.png": {
+      "source": "CrystalCave-Atlas.png",
+      "sourceBox": [
+        58,
+        54,
+        385,
+        380
+      ],
+      "transform": "Normalized square silhouette with restrained saturation",
+      "size": [
+        128,
+        128
+      ],
+      "alphaBounds": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "sha256": "e661f3d6a6a41ae3a2ec33de5a24b7369c3ccfef0085a08db8309efbdfbb9ed1"
+    },
+    "Covered1.png": {
+      "source": "CrystalCave-Atlas.png",
+      "sourceBox": [
+        463,
+        54,
+        789,
+        380
+      ],
+      "transform": "Normalized square silhouette with restrained saturation",
+      "size": [
+        128,
+        128
+      ],
+      "alphaBounds": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "sha256": "4379563dfc5b31e1482d5bdf32b143d2bb2ab3146ea734459b14599081904ee8"
+    },
+    "Covered2.png": {
+      "source": "CrystalCave-Atlas.png",
+      "sourceBox": [
+        868,
+        53,
+        1195,
+        380
+      ],
+      "transform": "Normalized square silhouette with restrained saturation",
+      "size": [
+        128,
+        128
+      ],
+      "alphaBounds": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "sha256": "92ee2ffc50f9cb27f0e497e8ec574e395ad613ff7bae8bc1873696d8859667c6"
+    },
+    "Covered3.png": {
+      "source": "CrystalCave-Atlas.png",
+      "sourceBox": [
+        59,
+        458,
+        385,
+        785
+      ],
+      "transform": "Normalized square silhouette with restrained saturation",
+      "size": [
+        128,
+        128
+      ],
+      "alphaBounds": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "sha256": "c5b4c58e10ed545966bef63dbe3f8ea3156defd34f0fab0edc190ab4baac3bd7"
+    },
+    "Floor.png": {
+      "source": "CrystalCave-Atlas.png",
+      "sourceBox": [
+        508,
+        505,
+        745,
+        740
+      ],
+      "transform": "Opaque interior crop softened and lightened for dark digits",
+      "size": [
+        128,
+        128
+      ],
+      "alphaBounds": null,
+      "sha256": "dea0c7e0f6bab75ea727faa0b56e4f0fcda80a33e9e8293f39dae4bba3bada5e"
+    },
+    "Flag.png": {
+      "source": "CrystalCave-Atlas.png",
+      "sourceBox": [
+        899,
+        445,
+        1191,
+        797
+      ],
+      "transform": "Centered with preserved aspect ratio",
+      "size": [
+        96,
+        96
+      ],
+      "alphaBounds": [
+        12,
+        5,
+        83,
+        91
+      ],
+      "sha256": "f9917de97712479ab8d021ee17aa281b2129749a1537bf202fbf43abb0965252"
+    },
+    "Mine.png": {
+      "source": "CrystalCave-Atlas.png",
+      "sourceBox": [
+        49,
+        853,
+        395,
+        1206
+      ],
+      "transform": "Centered with preserved aspect ratio",
+      "size": [
+        96,
+        96
+      ],
+      "alphaBounds": [
+        6,
+        5,
+        90,
+        91
+      ],
+      "sha256": "f038526d1b1c798d4e9c9f352a44ebab819ccbac44456e51ec440d007ce633e3"
+    },
+    "Shovel.png": {
+      "source": "CrystalCave-Atlas.png",
+      "sourceBox": [
+        464,
+        849,
+        789,
+        1216
+      ],
+      "transform": "Centered with preserved aspect ratio",
+      "size": [
+        96,
+        96
+      ],
+      "alphaBounds": [
+        10,
+        5,
+        86,
+        91
+      ],
+      "sha256": "00fad7073e5cf14c06616797a9caf3e129da5c0463d4940a9635766676825908"
+    },
+    "Crest.png": {
+      "source": "CrystalCave-Atlas.png",
+      "sourceBox": [
+        876,
+        845,
+        1186,
+        1204
+      ],
+      "transform": "Centered with preserved aspect ratio",
+      "size": [
+        96,
+        96
+      ],
+      "alphaBounds": [
+        11,
+        5,
+        85,
+        91
+      ],
+      "sha256": "af86ba2efae17118fd030e9588d6e74a7061ecc4ed06b67c0fe55a19cca53d1a"
+    },
+    "Decoration.png": {
+      "source": "CrystalCave-Atlas.png",
+      "sourceBox": [
+        876,
+        845,
+        1186,
+        1204
+      ],
+      "transform": "Muted in the local stone palette at 74% alpha",
+      "size": [
+        96,
+        96
+      ],
+      "alphaBounds": [
+        11,
+        5,
+        85,
+        91
+      ],
+      "sha256": "5f2a4095cdaccc16889621d9401d3348115adccfd13cd6d800f5b668814048ba"
+    }
+  }
+}

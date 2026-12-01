@@ -49,3 +49,21 @@ MonoBehaviour:
     _previewArt: {fileID: 21300000, guid: cab58440a49aee942923855713c866bb, type: 3}
     _scene: {fileID: 102900000, guid: d784ebded131f594ead0393367519e84, type: 3}
     _scenePath: Assets/GeneratedThemes/Scenes/Underwater.unity
+  - _id: 6
+    _label: Desert
+    _enabled: 1
+    _previewArt: {fileID: 21300000, guid: 6a604cd8079087f478e0c97d0c05410a, type: 3}
+    _scene: {fileID: 102900000, guid: 4a89ef7ca12fdb84c8c4259f43c0c3ea, type: 3}
+    _scenePath: Assets/GeneratedThemes/Scenes/Desert.unity
+  - _id: 7
+    _label: Crystal Cave
+    _enabled: 1
+    _previewArt: {fileID: 21300000, guid: 054d9eff5d81a2148862145f62c466ed, type: 3}
+    _scene: {fileID: 102900000, guid: b6ac1db3c30a0c647971730cc1b9d7ce, type: 3}
+    _scenePath: Assets/GeneratedThemes/Scenes/CrystalCave.unity
+  - _id: 8
+    _label: Ancient Ruins
+    _enabled: 1
+    _previewArt: {fileID: 21300000, guid: 700c79e4494b4fe49b399dea752e086d, type: 3}
+    _scene: {fileID: 102900000, guid: 7207631bca6f084479063fb839524e24, type: 3}
+    _scenePath: Assets/GeneratedThemes/Scenes/AncientRuins.unity

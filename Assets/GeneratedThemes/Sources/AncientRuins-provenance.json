@@ -1,0 +1,252 @@
+{
+  "generator": "OpenAI integrated image generation",
+  "sources": {
+    "AncientRuins-Background.png": {
+      "prompt": "Portrait 1:2 hand-painted casual Minesweeper game background. fictional weathered geometric stone architecture, carved lintels and broken blocks, moss only in sparse crevices, no forest or identifiable culture. Landscape detail concentrated in upper distance and narrow sides and bottom perimeter. Quiet low contrast central 70% for board readability. No UI, text, board, characters, icons or border.",
+      "sha256": "6bb590fcbba93c7286fcea780f08d5076a1438d360063be2af40965210e14808"
+    },
+    "AncientRuins-Atlas.png": {
+      "prompt": "Square 3 by 3 production sprite atlas, nine equally spaced isolated items in a perfect equal-cell grid with very generous transparent gutters. Each fully within its grid cell. No text. Row 1: three front-on perfectly square matching game tiles, subdued uniformly mid-dark warm muted olive gray carved weathered stone, shallow incised motifs, equal straight edged bevel silhouettes, subtle varied surface details. Row 2: fourth matching bevel square tile, flat pale light neutral stone square with no bevel and no dark marks for digits, red pennant on gold pole. Row 3: round black spiked mine with small themed highlight, diagonal metallic shovel with matching grip, fictional upright carved stone medallion with geometric relief. Crisp painted game sprites, no external shadows.",
+      "sha256": "a2e9a0ccdc2c79a1367852774402a2ffeaaf2da675e5131229d269707c8ef899"
+    }
+  },
+  "exports": {
+    "Background.png": {
+      "source": "AncientRuins-Background.png",
+      "sourceBox": [
+        0,
+        0,
+        887,
+        1774
+      ],
+      "transform": "Centered portrait crop and Lanczos resize",
+      "size": [
+        768,
+        1536
+      ],
+      "alphaBounds": null,
+      "sha256": "404b051755b04ba52983211e28f66acbe8a7413af6e62ede47c5f218e5cd2807"
+    },
+    "SelectionPreview.png": {
+      "source": "AncientRuins-Background.png",
+      "sourceBox": [
+        49,
+        0,
+        281,
+        464
+      ],
+      "transform": "Dedicated landmark crop for the center of the selector card, Lanczos resize",
+      "size": [
+        128,
+        256
+      ],
+      "alphaBounds": null,
+      "sha256": "9627044d83fc7119f788537015da8b680de07337808bb0b7db432ea064fa79e4"
+    },
+    "Covered0.png": {
+      "source": "AncientRuins-Atlas.png",
+      "sourceBox": [
+        59,
+        58,
+        369,
+        363
+      ],
+      "transform": "Normalized square silhouette with restrained saturation",
+      "size": [
+        128,
+        128
+      ],
+      "alphaBounds": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "sha256": "62b070bab24fe7a51c603a4246384071881a9b521611859ba4afd1cd962a335f"
+    },
+    "Covered1.png": {
+      "source": "AncientRuins-Atlas.png",
+      "sourceBox": [
+        473,
+        58,
+        782,
+        363
+      ],
+      "transform": "Normalized square silhouette with restrained saturation",
+      "size": [
+        128,
+        128
+      ],
+      "alphaBounds": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "sha256": "60212aa081ad3e47361347aca91d4aa141bc624902e3662e41141ad357d7ccc9"
+    },
+    "Covered2.png": {
+      "source": "AncientRuins-Atlas.png",
+      "sourceBox": [
+        887,
+        58,
+        1196,
+        363
+      ],
+      "transform": "Normalized square silhouette with restrained saturation",
+      "size": [
+        128,
+        128
+      ],
+      "alphaBounds": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "sha256": "b38fa5a641337df4b8adfeec6c8ecb97556d7101601a0656833d14a0b777f699"
+    },
+    "Covered3.png": {
+      "source": "AncientRuins-Atlas.png",
+      "sourceBox": [
+        59,
+        473,
+        369,
+        778
+      ],
+      "transform": "Normalized square silhouette with restrained saturation",
+      "size": [
+        128,
+        128
+      ],
+      "alphaBounds": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "sha256": "6379d2982d10f7d113eeb2870e33a8e164767260d8c364dfd45c24c3b5cb81e4"
+    },
+    "Floor.png": {
+      "source": "AncientRuins-Atlas.png",
+      "sourceBox": [
+        515,
+        514,
+        738,
+        736
+      ],
+      "transform": "Opaque interior crop softened and lightened for dark digits",
+      "size": [
+        128,
+        128
+      ],
+      "alphaBounds": null,
+      "sha256": "fd4d1137db7821fb95c3941d96072506c9ea7801d6be44f5cf940ca7c8f1d3a6"
+    },
+    "Flag.png": {
+      "source": "AncientRuins-Atlas.png",
+      "sourceBox": [
+        915,
+        462,
+        1196,
+        784
+      ],
+      "transform": "Centered with preserved aspect ratio",
+      "size": [
+        96,
+        96
+      ],
+      "alphaBounds": [
+        10,
+        5,
+        85,
+        91
+      ],
+      "sha256": "28ea0fc87ccd62c10e310759ad52239cf132a9a2621854d7bae489284731a5c2"
+    },
+    "Mine.png": {
+      "source": "AncientRuins-Atlas.png",
+      "sourceBox": [
+        44,
+        864,
+        382,
+        1206
+      ],
+      "transform": "Centered with preserved aspect ratio",
+      "size": [
+        96,
+        96
+      ],
+      "alphaBounds": [
+        5,
+        5,
+        90,
+        91
+      ],
+      "sha256": "2175cbd016b7ce14efbadde5e158023bba40362e921f53d88e20e907adbfed2c"
+    },
+    "Shovel.png": {
+      "source": "AncientRuins-Atlas.png",
+      "sourceBox": [
+        460,
+        859,
+        790,
+        1213
+      ],
+      "transform": "Centered with preserved aspect ratio",
+      "size": [
+        96,
+        96
+      ],
+      "alphaBounds": [
+        8,
+        5,
+        88,
+        91
+      ],
+      "sha256": "c11737c9613113aa35d3692ae88968ef639abf0ae980e6598d1ebb90a6715e51"
+    },
+    "Crest.png": {
+      "source": "AncientRuins-Atlas.png",
+      "sourceBox": [
+        878,
+        868,
+        1203,
+        1204
+      ],
+      "transform": "Centered with preserved aspect ratio",
+      "size": [
+        96,
+        96
+      ],
+      "alphaBounds": [
+        6,
+        5,
+        89,
+        91
+      ],
+      "sha256": "7eeab4ca68cfa071f68eb080c29505bd92531217d8be51c841f9f10308a72a73"
+    },
+    "Decoration.png": {
+      "source": "AncientRuins-Atlas.png",
+      "sourceBox": [
+        878,
+        868,
+        1203,
+        1204
+      ],
+      "transform": "Muted in the local stone palette at 74% alpha",
+      "size": [
+        96,
+        96
+      ],
+      "alphaBounds": [
+        6,
+        5,
+        89,
+        91
+      ],
+      "sha256": "6593bc4df6615f0c76dffd16d575a95e7af49bc3d7a0bea6fc97bc498dab2ca0"
+    }
+  }
+}

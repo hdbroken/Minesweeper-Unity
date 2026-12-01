@@ -1,0 +1,1274 @@
+fileFormatVersion: 2
+guid: 17d27a1cdc9275d459c94cde601b156d
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5618252435597870947
+    second: CrystalCave-Atlas_0
+  - first:
+      213: -2199458363933970790
+    second: CrystalCave-Atlas_1
+  - first:
+      213: 4088801195193048727
+    second: CrystalCave-Atlas_2
+  - first:
+      213: 8369854177793907220
+    second: CrystalCave-Atlas_3
+  - first:
+      213: -2285149692949339635
+    second: CrystalCave-Atlas_4
+  - first:
+      213: -1187314497915933272
+    second: CrystalCave-Atlas_5
+  - first:
+      213: -9081576196369164609
+    second: CrystalCave-Atlas_6
+  - first:
+      213: 1962591431434494018
+    second: CrystalCave-Atlas_7
+  - first:
+      213: 6424398335695484574
+    second: CrystalCave-Atlas_8
+  - first:
+      213: 2060926996968059816
+    second: CrystalCave-Atlas_9
+  - first:
+      213: 4039951322458227846
+    second: CrystalCave-Atlas_10
+  - first:
+      213: 1882923182119676549
+    second: CrystalCave-Atlas_11
+  - first:
+      213: -2813383713804068959
+    second: CrystalCave-Atlas_12
+  - first:
+      213: 2737929738789509642
+    second: CrystalCave-Atlas_13
+  - first:
+      213: -5490684784481522091
+    second: CrystalCave-Atlas_14
+  - first:
+      213: -5002512437611847737
+    second: CrystalCave-Atlas_15
+  - first:
+      213: -8412023948911212286
+    second: CrystalCave-Atlas_16
+  - first:
+      213: -8708786929695680154
+    second: CrystalCave-Atlas_17
+  - first:
+      213: 1715542960968407014
+    second: CrystalCave-Atlas_18
+  - first:
+      213: 3301470159951741343
+    second: CrystalCave-Atlas_19
+  - first:
+      213: 7252254478546666222
+    second: CrystalCave-Atlas_20
+  - first:
+      213: 2975521943869453475
+    second: CrystalCave-Atlas_21
+  - first:
+      213: 8732775625112666707
+    second: CrystalCave-Atlas_22
+  - first:
+      213: -6110864319141965678
+    second: CrystalCave-Atlas_23
+  - first:
+      213: 5580414771990548002
+    second: CrystalCave-Atlas_24
+  - first:
+      213: 2354033003254124991
+    second: CrystalCave-Atlas_25
+  - first:
+      213: 4450667510501006508
+    second: CrystalCave-Atlas_26
+  - first:
+      213: -6922106919854806299
+    second: CrystalCave-Atlas_27
+  - first:
+      213: 4971284198758105342
+    second: CrystalCave-Atlas_28
+  - first:
+      213: 7785254833373529783
+    second: CrystalCave-Atlas_29
+  - first:
+      213: 1621356868511359783
+    second: CrystalCave-Atlas_30
+  - first:
+      213: -536609229532201267
+    second: CrystalCave-Atlas_31
+  - first:
+      213: -1261189895649035980
+    second: CrystalCave-Atlas_32
+  - first:
+      213: -5063633887906583512
+    second: CrystalCave-Atlas_33
+  - first:
+      213: -3658921226375725639
+    second: CrystalCave-Atlas_34
+  - first:
+      213: -7162562561892368924
+    second: CrystalCave-Atlas_35
+  - first:
+      213: -599436943367076350
+    second: CrystalCave-Atlas_36
+  - first:
+      213: -1538597105476442422
+    second: CrystalCave-Atlas_37
+  - first:
+      213: 2046754558891207117
+    second: CrystalCave-Atlas_38
+  - first:
+      213: -4148736940912584288
+    second: CrystalCave-Atlas_39
+  - first:
+      213: -8908388413327115720
+    second: CrystalCave-Atlas_40
+  - first:
+      213: -7900430187988288451
+    second: CrystalCave-Atlas_41
+  - first:
+      213: 1035425246278604817
+    second: CrystalCave-Atlas_42
+  - first:
+      213: -8205066805883370922
+    second: CrystalCave-Atlas_43
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: CrystalCave-Atlas_0
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 808
+        width: 411
+        height: 438
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9837b53d25f702b0800000000000000
+      internalID: -5618252435597870947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrystalCave-Atlas_1
+      rect:
+        serializedVersion: 2
+        x: 214
+        y: 1225
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9e247f6544f971e0800000000000000
+      internalID: -2199458363933970790
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrystalCave-Atlas_2
+      rect:
+        serializedVersion: 2
+        x: 446
+        y: 817
+        width: 397
+        height: 419
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79e9cac06075eb830800000000000000
+      internalID: 4088801195193048727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrystalCave-Atlas_3
+      rect:
+        serializedVersion: 2
+        x: 681
+        y: 1215
+        width: 9
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41a99318702b72470800000000000000
+      internalID: 8369854177793907220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrystalCave-Atlas_4
+      rect:
+        serializedVersion: 2
+        x: 687
+        y: 1219
+        width: 11
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d02692526748940e0800000000000000
+      internalID: -2285149692949339635
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrystalCave-Atlas_5
+      rect:
+        serializedVersion: 2
+        x: 862
+        y: 817
+        width: 387
+        height: 421
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8adac0b31cfc58fe0800000000000000
+      internalID: -1187314497915933272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrystalCave-Atlas_6
+      rect:
+        serializedVersion: 2
+        x: 410
+        y: 1207
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb6d5cec092c7f180800000000000000
+      internalID: -9081576196369164609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrystalCave-Atlas_7
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 1115
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 240e0e532868c3b10800000000000000
+      internalID: 1962591431434494018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrystalCave-Atlas_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1076
+        width: 7
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e967db69f3c082950800000000000000
+      internalID: 6424398335695484574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrystalCave-Atlas_9
+      rect:
+        serializedVersion: 2
+        x: 820
+        y: 1100
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a33b4a3f22e99c10800000000000000
+      internalID: 2060926996968059816
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrystalCave-Atlas_10
+      rect:
+        serializedVersion: 2
+        x: 826
+        y: 1098
+        width: 17
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6840efcb25ac01830800000000000000
+      internalID: 4039951322458227846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrystalCave-Atlas_11
+      rect:
+        serializedVersion: 2
+        x: 449
+        y: 853
+        width: 8
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58a679178ac712a10800000000000000
+      internalID: 1882923182119676549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrystalCave-Atlas_12
+      rect:
+        serializedVersion: 2
+        x: 819
+        y: 859
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a7d6d11b6ad4f8d0800000000000000
+      internalID: -2813383713804068959
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrystalCave-Atlas_13
+      rect:
+        serializedVersion: 2
+        x: 82
+        y: 819
+        width: 14
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0ad68c57941ff520800000000000000
+      internalID: 2737929738789509642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrystalCave-Atlas_14
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 825
+        width: 13
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55e2657874b2dc3b0800000000000000
+      internalID: -5490684784481522091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrystalCave-Atlas_15
+      rect:
+        serializedVersion: 2
+        x: 225
+        y: 827
+        width: 15
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7cf1ca34171839ab0800000000000000
+      internalID: -5002512437611847737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrystalCave-Atlas_16
+      rect:
+        serializedVersion: 2
+        x: 327
+        y: 834
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 209811b89cc724b80800000000000000
+      internalID: -8412023948911212286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrystalCave-Atlas_17
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 813
+        width: 25
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6699ce6bd6c242780800000000000000
+      internalID: -8708786929695680154
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrystalCave-Atlas_18
+      rect:
+        serializedVersion: 2
+        x: 788
+        y: 793
+        width: 65
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e79171db35dec710800000000000000
+      internalID: 1715542960968407014
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrystalCave-Atlas_19
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 408
+        width: 352
+        height: 420
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f91c9785e9d21dd20800000000000000
+      internalID: 3301470159951741343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrystalCave-Atlas_20
+      rect:
+        serializedVersion: 2
+        x: 410
+        y: 407
+        width: 465
+        height: 412
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee2828e260f25a460800000000000000
+      internalID: 7252254478546666222
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrystalCave-Atlas_21
+      rect:
+        serializedVersion: 2
+        x: 442
+        y: 819
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a4f7b5617d2b4920800000000000000
+      internalID: 2975521943869453475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrystalCave-Atlas_22
+      rect:
+        serializedVersion: 2
+        x: 701
+        y: 810
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 352c70ea92d013970800000000000000
+      internalID: 8732775625112666707
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrystalCave-Atlas_23
+      rect:
+        serializedVersion: 2
+        x: 721
+        y: 811
+        width: 14
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2901fea4749d13ba0800000000000000
+      internalID: -6110864319141965678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrystalCave-Atlas_24
+      rect:
+        serializedVersion: 2
+        x: 895
+        y: 416
+        width: 320
+        height: 406
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22ec6d73bad917d40800000000000000
+      internalID: 5580414771990548002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrystalCave-Atlas_25
+      rect:
+        serializedVersion: 2
+        x: 1029
+        y: 811
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb112845b843ba020800000000000000
+      internalID: 2354033003254124991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrystalCave-Atlas_26
+      rect:
+        serializedVersion: 2
+        x: 828
+        y: 721
+        width: 21
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cacd8c82582f3cd30800000000000000
+      internalID: 4450667510501006508
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrystalCave-Atlas_27
+      rect:
+        serializedVersion: 2
+        x: 858
+        y: 714
+        width: 11
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5eae7c86e6cbfef90800000000000000
+      internalID: -6922106919854806299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrystalCave-Atlas_28
+      rect:
+        serializedVersion: 2
+        x: 882
+        y: 470
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef04d78c3ac8df440800000000000000
+      internalID: 4971284198758105342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrystalCave-Atlas_29
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 433
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b64f1dd508ca0c60800000000000000
+      internalID: 7785254833373529783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrystalCave-Atlas_30
+      rect:
+        serializedVersion: 2
+        x: 235
+        y: 431
+        width: 23
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72362c94b77308610800000000000000
+      internalID: 1621356868511359783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrystalCave-Atlas_31
+      rect:
+        serializedVersion: 2
+        x: 788
+        y: 419
+        width: 9
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dce7982bfb49d88f0800000000000000
+      internalID: -536609229532201267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrystalCave-Atlas_32
+      rect:
+        serializedVersion: 2
+        x: 796
+        y: 419
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 439f683d87a5f7ee0800000000000000
+      internalID: -1261189895649035980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrystalCave-Atlas_33
+      rect:
+        serializedVersion: 2
+        x: 1091
+        y: 422
+        width: 15
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82ca2b6aecb5ab9b0800000000000000
+      internalID: -5063633887906583512
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrystalCave-Atlas_34
+      rect:
+        serializedVersion: 2
+        x: 1210
+        y: 395
+        width: 25
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9bdfcb8c786e83dc0800000000000000
+      internalID: -3658921226375725639
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrystalCave-Atlas_35
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 46
+        width: 385
+        height: 366
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4edb4e08c47799c90800000000000000
+      internalID: -7162562561892368924
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrystalCave-Atlas_36
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 405
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2060c55a64f5ea7f0800000000000000
+      internalID: -599436943367076350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrystalCave-Atlas_37
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 399
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac6e1ab951ec5aae0800000000000000
+      internalID: -1538597105476442422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrystalCave-Atlas_38
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 31
+        width: 405
+        height: 377
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc92f195d68876c10800000000000000
+      internalID: 2046754558891207117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrystalCave-Atlas_39
+      rect:
+        serializedVersion: 2
+        x: 860
+        y: 33
+        width: 359
+        height: 387
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a95d52bbb9bc66c0800000000000000
+      internalID: -4148736940912584288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrystalCave-Atlas_40
+      rect:
+        serializedVersion: 2
+        x: 1139
+        y: 407
+        width: 10
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83a7e6ecfeb0f5480800000000000000
+      internalID: -8908388413327115720
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrystalCave-Atlas_41
+      rect:
+        serializedVersion: 2
+        x: 438
+        y: 339
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3c7f203a980c5290800000000000000
+      internalID: -7900430187988288451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrystalCave-Atlas_42
+      rect:
+        serializedVersion: 2
+        x: 1197
+        y: 353
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11858eb86c19e5e00800000000000000
+      internalID: 1035425246278604817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrystalCave-Atlas_43
+      rect:
+        serializedVersion: 2
+        x: 808
+        y: 304
+        width: 35
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65209fc563fb12e80800000000000000
+      internalID: -8205066805883370922
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      CrystalCave-Atlas_0: -5618252435597870947
+      CrystalCave-Atlas_1: -2199458363933970790
+      CrystalCave-Atlas_10: 4039951322458227846
+      CrystalCave-Atlas_11: 1882923182119676549
+      CrystalCave-Atlas_12: -2813383713804068959
+      CrystalCave-Atlas_13: 2737929738789509642
+      CrystalCave-Atlas_14: -5490684784481522091
+      CrystalCave-Atlas_15: -5002512437611847737
+      CrystalCave-Atlas_16: -8412023948911212286
+      CrystalCave-Atlas_17: -8708786929695680154
+      CrystalCave-Atlas_18: 1715542960968407014
+      CrystalCave-Atlas_19: 3301470159951741343
+      CrystalCave-Atlas_2: 4088801195193048727
+      CrystalCave-Atlas_20: 7252254478546666222
+      CrystalCave-Atlas_21: 2975521943869453475
+      CrystalCave-Atlas_22: 8732775625112666707
+      CrystalCave-Atlas_23: -6110864319141965678
+      CrystalCave-Atlas_24: 5580414771990548002
+      CrystalCave-Atlas_25: 2354033003254124991
+      CrystalCave-Atlas_26: 4450667510501006508
+      CrystalCave-Atlas_27: -6922106919854806299
+      CrystalCave-Atlas_28: 4971284198758105342
+      CrystalCave-Atlas_29: 7785254833373529783
+      CrystalCave-Atlas_3: 8369854177793907220
+      CrystalCave-Atlas_30: 1621356868511359783
+      CrystalCave-Atlas_31: -536609229532201267
+      CrystalCave-Atlas_32: -1261189895649035980
+      CrystalCave-Atlas_33: -5063633887906583512
+      CrystalCave-Atlas_34: -3658921226375725639
+      CrystalCave-Atlas_35: -7162562561892368924
+      CrystalCave-Atlas_36: -599436943367076350
+      CrystalCave-Atlas_37: -1538597105476442422
+      CrystalCave-Atlas_38: 2046754558891207117
+      CrystalCave-Atlas_39: -4148736940912584288
+      CrystalCave-Atlas_4: -2285149692949339635
+      CrystalCave-Atlas_40: -8908388413327115720
+      CrystalCave-Atlas_41: -7900430187988288451
+      CrystalCave-Atlas_42: 1035425246278604817
+      CrystalCave-Atlas_43: -8205066805883370922
+      CrystalCave-Atlas_5: -1187314497915933272
+      CrystalCave-Atlas_6: -9081576196369164609
+      CrystalCave-Atlas_7: 1962591431434494018
+      CrystalCave-Atlas_8: 6424398335695484574
+      CrystalCave-Atlas_9: 2060926996968059816
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -26,6 +26,15 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/GeneratedThemes/Scenes/Underwater.unity
     guid: d784ebded131f594ead0393367519e84
+  - enabled: 1
+    path: Assets/GeneratedThemes/Scenes/Desert.unity
+    guid: 4a89ef7ca12fdb84c8c4259f43c0c3ea
+  - enabled: 1
+    path: Assets/GeneratedThemes/Scenes/CrystalCave.unity
+    guid: b6ac1db3c30a0c647971730cc1b9d7ce
+  - enabled: 1
+    path: Assets/GeneratedThemes/Scenes/AncientRuins.unity
+    guid: 7207631bca6f084479063fb839524e24
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0

@@ -1,0 +1,252 @@
+{
+  "generator": "OpenAI integrated image generation",
+  "sources": {
+    "Desert-Background.png": {
+      "prompt": "Portrait 1:2 hand-painted casual Minesweeper game background. amber wind-sculpted dunes and layered red sandstone canyons, fictional geography, dusty warm atmosphere. Landscape detail concentrated in upper distance and narrow sides and bottom perimeter. Quiet low contrast central 70% for board readability. No UI, text, board, characters, icons or border.",
+      "sha256": "803dd1d9a0d4ab19b76a130fc22c6ea0c2ff2f26b89e69f09021b5510babff8c"
+    },
+    "Desert-Atlas.png": {
+      "prompt": "Square 3 by 3 production sprite atlas, nine equally spaced isolated items in a perfect equal-cell grid with very generous transparent gutters. Each fully within its grid cell. No text. Row 1: three front-on perfectly square matching game tiles, subdued uniformly mid-dark ochre sandstone, subtle sediment strata, equal straight edged bevel silhouettes, subtle varied surface details. Row 2: fourth matching bevel square tile, flat pale light neutral stone square with no bevel and no dark marks for digits, red pennant on gold pole. Row 3: round black spiked mine with small themed highlight, diagonal metallic shovel with matching grip, carved amber sandstone compass crest, no lettering. Crisp painted game sprites, no external shadows.",
+      "sha256": "6bb2c2b84453043b9591511dbfc4fd64b541acddeadabe62c2f9cb174688eb58"
+    }
+  },
+  "exports": {
+    "Background.png": {
+      "source": "Desert-Background.png",
+      "sourceBox": [
+        0,
+        0,
+        887,
+        1774
+      ],
+      "transform": "Centered portrait crop and Lanczos resize",
+      "size": [
+        768,
+        1536
+      ],
+      "alphaBounds": null,
+      "sha256": "425051e3892962284818909a8956a0b43af4efb85566319cc5652ade49c155d5"
+    },
+    "SelectionPreview.png": {
+      "source": "Desert-Background.png",
+      "sourceBox": [
+        304,
+        0,
+        536,
+        464
+      ],
+      "transform": "Dedicated landmark crop for the center of the selector card, Lanczos resize",
+      "size": [
+        128,
+        256
+      ],
+      "alphaBounds": null,
+      "sha256": "f8d2164498761e918db886a9ebcaa2b0fc9fb733d71e49941f7371f4c490a497"
+    },
+    "Covered0.png": {
+      "source": "Desert-Atlas.png",
+      "sourceBox": [
+        70,
+        70,
+        368,
+        363
+      ],
+      "transform": "Normalized square silhouette with restrained saturation",
+      "size": [
+        128,
+        128
+      ],
+      "alphaBounds": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "sha256": "0999b8d9aacfe96bd9678e2d1a1ed7adf9908c30045c5d86aed775d13f5be186"
+    },
+    "Covered1.png": {
+      "source": "Desert-Atlas.png",
+      "sourceBox": [
+        479,
+        70,
+        776,
+        363
+      ],
+      "transform": "Normalized square silhouette with restrained saturation",
+      "size": [
+        128,
+        128
+      ],
+      "alphaBounds": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "sha256": "4a0fb6e730c2eb57a17704a25b021657d9052e72bfe28bde6b93711724b211f9"
+    },
+    "Covered2.png": {
+      "source": "Desert-Atlas.png",
+      "sourceBox": [
+        886,
+        70,
+        1185,
+        363
+      ],
+      "transform": "Normalized square silhouette with restrained saturation",
+      "size": [
+        128,
+        128
+      ],
+      "alphaBounds": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "sha256": "10ee1d06ab7b4ebbe6be1a762c8d607991176691e953500cfa7c023e20fec69f"
+    },
+    "Covered3.png": {
+      "source": "Desert-Atlas.png",
+      "sourceBox": [
+        70,
+        479,
+        368,
+        773
+      ],
+      "transform": "Normalized square silhouette with restrained saturation",
+      "size": [
+        128,
+        128
+      ],
+      "alphaBounds": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "sha256": "88440a9441b56693d15869f80e7a0cb7aef6b5e205cdc23e405f0c7e7caa9090"
+    },
+    "Floor.png": {
+      "source": "Desert-Atlas.png",
+      "sourceBox": [
+        518,
+        516,
+        737,
+        737
+      ],
+      "transform": "Opaque interior crop softened and lightened for dark digits",
+      "size": [
+        128,
+        128
+      ],
+      "alphaBounds": null,
+      "sha256": "a63251a9b0333bc18b0621117ea07a5501951b27e62b270403ba478759e05b37"
+    },
+    "Flag.png": {
+      "source": "Desert-Atlas.png",
+      "sourceBox": [
+        914,
+        462,
+        1189,
+        783
+      ],
+      "transform": "Centered with preserved aspect ratio",
+      "size": [
+        96,
+        96
+      ],
+      "alphaBounds": [
+        11,
+        5,
+        85,
+        91
+      ],
+      "sha256": "e1ff749816a303989a985d4069c54c4ddfd886c51b93963c51cde684ecd7d3d4"
+    },
+    "Mine.png": {
+      "source": "Desert-Atlas.png",
+      "sourceBox": [
+        58,
+        875,
+        382,
+        1188
+      ],
+      "transform": "Centered with preserved aspect ratio",
+      "size": [
+        96,
+        96
+      ],
+      "alphaBounds": [
+        5,
+        6,
+        91,
+        89
+      ],
+      "sha256": "69c8d911a4bd94683a201525eb930e7276b48e2a61d979fee65c9ce6dcc31b8f"
+    },
+    "Shovel.png": {
+      "source": "Desert-Atlas.png",
+      "sourceBox": [
+        480,
+        861,
+        777,
+        1195
+      ],
+      "transform": "Centered with preserved aspect ratio",
+      "size": [
+        96,
+        96
+      ],
+      "alphaBounds": [
+        10,
+        5,
+        86,
+        91
+      ],
+      "sha256": "2b24a4123aa4140a276cd29ddbb0ef0f65bd38de40ca2cdb2e1cf4dbe47cdc00"
+    },
+    "Crest.png": {
+      "source": "Desert-Atlas.png",
+      "sourceBox": [
+        885,
+        875,
+        1187,
+        1176
+      ],
+      "transform": "Centered with preserved aspect ratio",
+      "size": [
+        96,
+        96
+      ],
+      "alphaBounds": [
+        5,
+        5,
+        91,
+        91
+      ],
+      "sha256": "d3f4a34749ca21bd5ff86a3e2ed6397830efb8da1f9ba08c4edbf550f2c491a6"
+    },
+    "Decoration.png": {
+      "source": "Desert-Atlas.png",
+      "sourceBox": [
+        885,
+        875,
+        1187,
+        1176
+      ],
+      "transform": "Muted in the local stone palette at 74% alpha",
+      "size": [
+        96,
+        96
+      ],
+      "alphaBounds": [
+        5,
+        5,
+        91,
+        91
+      ],
+      "sha256": "4492afaa0836c1b5118fc1a318f77c988d2c9b864c953683f54ffc84292049e5"
+    }
+  }
+}

@@ -1,0 +1,1690 @@
+fileFormatVersion: 2
+guid: 90907bad6a8e2264594c9fdc5ffca8bb
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7418127559451780634
+    second: Desert-Atlas_0
+  - first:
+      213: 8641464274207128353
+    second: Desert-Atlas_1
+  - first:
+      213: 146781089823180432
+    second: Desert-Atlas_2
+  - first:
+      213: 3395649992557484151
+    second: Desert-Atlas_3
+  - first:
+      213: -7640666223368526054
+    second: Desert-Atlas_4
+  - first:
+      213: -6076156775522388159
+    second: Desert-Atlas_5
+  - first:
+      213: -7942148584400259990
+    second: Desert-Atlas_6
+  - first:
+      213: 1658608895413410561
+    second: Desert-Atlas_7
+  - first:
+      213: 8094560723986455276
+    second: Desert-Atlas_8
+  - first:
+      213: -8883254326170106643
+    second: Desert-Atlas_9
+  - first:
+      213: 8349723590081421117
+    second: Desert-Atlas_10
+  - first:
+      213: -1150734080901486983
+    second: Desert-Atlas_11
+  - first:
+      213: 1442038811935775987
+    second: Desert-Atlas_12
+  - first:
+      213: 5572173008701880986
+    second: Desert-Atlas_13
+  - first:
+      213: -4763754908914682309
+    second: Desert-Atlas_14
+  - first:
+      213: 9022577461604383493
+    second: Desert-Atlas_15
+  - first:
+      213: -5001877187451261297
+    second: Desert-Atlas_16
+  - first:
+      213: -5940474699108997020
+    second: Desert-Atlas_17
+  - first:
+      213: 7029615678902511574
+    second: Desert-Atlas_18
+  - first:
+      213: -716248720201664514
+    second: Desert-Atlas_19
+  - first:
+      213: -6560385967514089698
+    second: Desert-Atlas_20
+  - first:
+      213: -1575713178404760773
+    second: Desert-Atlas_21
+  - first:
+      213: -7155184744237104862
+    second: Desert-Atlas_22
+  - first:
+      213: -7948987558763976257
+    second: Desert-Atlas_23
+  - first:
+      213: -4625396432159739677
+    second: Desert-Atlas_24
+  - first:
+      213: 644163363022363202
+    second: Desert-Atlas_25
+  - first:
+      213: -8596318622238947901
+    second: Desert-Atlas_26
+  - first:
+      213: -4193015964785488428
+    second: Desert-Atlas_27
+  - first:
+      213: 8216751714550765194
+    second: Desert-Atlas_28
+  - first:
+      213: -4665850690710113677
+    second: Desert-Atlas_29
+  - first:
+      213: -6887221600805656404
+    second: Desert-Atlas_30
+  - first:
+      213: -8165961887189066675
+    second: Desert-Atlas_31
+  - first:
+      213: 4770043392106280854
+    second: Desert-Atlas_32
+  - first:
+      213: 8612859769963680018
+    second: Desert-Atlas_33
+  - first:
+      213: -776565197877196745
+    second: Desert-Atlas_34
+  - first:
+      213: -6054150802395265679
+    second: Desert-Atlas_35
+  - first:
+      213: 1399089136216068903
+    second: Desert-Atlas_36
+  - first:
+      213: 6775878341330125105
+    second: Desert-Atlas_37
+  - first:
+      213: 6224421393267122383
+    second: Desert-Atlas_38
+  - first:
+      213: 1426100407716338072
+    second: Desert-Atlas_39
+  - first:
+      213: 6780544307258293257
+    second: Desert-Atlas_40
+  - first:
+      213: 4538914583676605483
+    second: Desert-Atlas_41
+  - first:
+      213: -3871476670923376009
+    second: Desert-Atlas_42
+  - first:
+      213: -5768076186172595854
+    second: Desert-Atlas_43
+  - first:
+      213: -9089896105454420180
+    second: Desert-Atlas_44
+  - first:
+      213: 1516705327271798177
+    second: Desert-Atlas_45
+  - first:
+      213: -4352461523980442216
+    second: Desert-Atlas_46
+  - first:
+      213: -7340194739954530415
+    second: Desert-Atlas_47
+  - first:
+      213: 7969112341258935394
+    second: Desert-Atlas_48
+  - first:
+      213: 8873089743462012538
+    second: Desert-Atlas_49
+  - first:
+      213: 6012922631813911198
+    second: Desert-Atlas_50
+  - first:
+      213: -7442451474539621072
+    second: Desert-Atlas_51
+  - first:
+      213: 8147531995309620289
+    second: Desert-Atlas_52
+  - first:
+      213: -6481402323899164847
+    second: Desert-Atlas_53
+  - first:
+      213: 4421129548592116506
+    second: Desert-Atlas_54
+  - first:
+      213: -4833149475436319831
+    second: Desert-Atlas_55
+  - first:
+      213: 4879764192409091549
+    second: Desert-Atlas_56
+  - first:
+      213: -5003908624241803638
+    second: Desert-Atlas_57
+  - first:
+      213: -8348648745532718953
+    second: Desert-Atlas_58
+  - first:
+      213: 3226856026095581
+    second: Desert-Atlas_59
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Desert-Atlas_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1254
+        height: 1247
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e95750a9448d0990800000000000000
+      internalID: -7418127559451780634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desert-Atlas_1
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 827
+        width: 438
+        height: 420
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12b385319f5ace770800000000000000
+      internalID: 8641464274207128353
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desert-Atlas_2
+      rect:
+        serializedVersion: 2
+        x: 605
+        y: 1239
+        width: 24
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 096c7ae9f98790200800000000000000
+      internalID: 146781089823180432
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desert-Atlas_3
+      rect:
+        serializedVersion: 2
+        x: 850
+        y: 843
+        width: 404
+        height: 409
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77852f36da5cf1f20800000000000000
+      internalID: 3395649992557484151
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desert-Atlas_4
+      rect:
+        serializedVersion: 2
+        x: 1073
+        y: 1243
+        width: 15
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a172bc44d86e6f590800000000000000
+      internalID: -7640666223368526054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desert-Atlas_5
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1163
+        width: 5
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 147b7630b972daba0800000000000000
+      internalID: -6076156775522388159
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desert-Atlas_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1106
+        width: 7
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a64737911f1d7c190800000000000000
+      internalID: -7942148584400259990
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desert-Atlas_7
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 1126
+        width: 21
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10b5b60b000940710800000000000000
+      internalID: 1658608895413410561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desert-Atlas_8
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 1128
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cea9a067718a55070800000000000000
+      internalID: 8094560723986455276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desert-Atlas_9
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 1108
+        width: 17
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de4cd2f714758b480800000000000000
+      internalID: -8883254326170106643
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desert-Atlas_10
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 1114
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3f908fcd5d20e370800000000000000
+      internalID: 8349723590081421117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desert-Atlas_11
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 1104
+        width: 9
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9766ee44375c700f0800000000000000
+      internalID: -1150734080901486983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desert-Atlas_12
+      rect:
+        serializedVersion: 2
+        x: 41
+        y: 1078
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3fc12c1c8a6230410800000000000000
+      internalID: 1442038811935775987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desert-Atlas_13
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1026
+        width: 5
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9af1ba24d5545d40800000000000000
+      internalID: 5572173008701880986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desert-Atlas_14
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 1044
+        width: 25
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b36fd19562eb3edb0800000000000000
+      internalID: -4763754908914682309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desert-Atlas_15
+      rect:
+        serializedVersion: 2
+        x: 1232
+        y: 1053
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50bff5dc562a63d70800000000000000
+      internalID: 9022577461604383493
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desert-Atlas_16
+      rect:
+        serializedVersion: 2
+        x: 1224
+        y: 998
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8e66d7f233c59ab0800000000000000
+      internalID: -5001877187451261297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desert-Atlas_17
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 937
+        width: 11
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 468a9623cb13f8da0800000000000000
+      internalID: -5940474699108997020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desert-Atlas_18
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 789
+        width: 17
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d7208827363e8160800000000000000
+      internalID: 7029615678902511574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desert-Atlas_19
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 815
+        width: 11
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef73d85759f5f06f0800000000000000
+      internalID: -716248720201664514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desert-Atlas_20
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 787
+        width: 23
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e178dd098b3d4f4a0800000000000000
+      internalID: -6560385967514089698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desert-Atlas_21
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 782
+        width: 19
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3358457631f12ae0800000000000000
+      internalID: -1575713178404760773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desert-Atlas_22
+      rect:
+        serializedVersion: 2
+        x: 1222
+        y: 789
+        width: 30
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2210479826da3bc90800000000000000
+      internalID: -7155184744237104862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desert-Atlas_23
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 714
+        width: 39
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb9afdb4ee58fa190800000000000000
+      internalID: -7948987558763976257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desert-Atlas_24
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 689
+        width: 13
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e072cb837a4fcfb0800000000000000
+      internalID: -4625396432159739677
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desert-Atlas_25
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 650
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24ad44e6a2780f800800000000000000
+      internalID: 644163363022363202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desert-Atlas_26
+      rect:
+        serializedVersion: 2
+        x: 1167
+        y: 417
+        width: 48
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c54f5122cdb3b880800000000000000
+      internalID: -8596318622238947901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desert-Atlas_27
+      rect:
+        serializedVersion: 2
+        x: 1212
+        y: 430
+        width: 6
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4dd4b61123a6fc5c0800000000000000
+      internalID: -4193015964785488428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desert-Atlas_28
+      rect:
+        serializedVersion: 2
+        x: 1216
+        y: 426
+        width: 7
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8651617624c70270800000000000000
+      internalID: 8216751714550765194
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desert-Atlas_29
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 345
+        width: 56
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 372763d74819f3fb0800000000000000
+      internalID: -4665850690710113677
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desert-Atlas_30
+      rect:
+        serializedVersion: 2
+        x: 354
+        y: 393
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca8e492b17cab60a0800000000000000
+      internalID: -6887221600805656404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desert-Atlas_31
+      rect:
+        serializedVersion: 2
+        x: 466
+        y: 43
+        width: 323
+        height: 365
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4c97b0cdecacae80800000000000000
+      internalID: -8165961887189066675
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desert-Atlas_32
+      rect:
+        serializedVersion: 2
+        x: 563
+        y: 359
+        width: 75
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 697b1bd3139923240800000000000000
+      internalID: 4770043392106280854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desert-Atlas_33
+      rect:
+        serializedVersion: 2
+        x: 866
+        y: 393
+        width: 29
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21110f0f356078770800000000000000
+      internalID: 8612859769963680018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desert-Atlas_34
+      rect:
+        serializedVersion: 2
+        x: 924
+        y: 404
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 738499321161935f0800000000000000
+      internalID: -776565197877196745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desert-Atlas_35
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 312
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1758596ebe55bfba0800000000000000
+      internalID: -6054150802395265679
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desert-Atlas_36
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 43
+        width: 355
+        height: 345
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 723544d18209a6310800000000000000
+      internalID: 1399089136216068903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desert-Atlas_37
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 310
+        width: 13
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 131ce388371c80e50800000000000000
+      internalID: 6775878341330125105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desert-Atlas_38
+      rect:
+        serializedVersion: 2
+        x: 856
+        y: 25
+        width: 343
+        height: 377
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc0670e5746916650800000000000000
+      internalID: 6224421393267122383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desert-Atlas_39
+      rect:
+        serializedVersion: 2
+        x: 464
+        y: 240
+        width: 60
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 899d8f7d3c68ac310800000000000000
+      internalID: 1426100407716338072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desert-Atlas_40
+      rect:
+        serializedVersion: 2
+        x: 1206
+        y: 294
+        width: 11
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90c7de16f15591e50800000000000000
+      internalID: 6780544307258293257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desert-Atlas_41
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 216
+        width: 10
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2452e104c67dfe30800000000000000
+      internalID: 4538914583676605483
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desert-Atlas_42
+      rect:
+        serializedVersion: 2
+        x: 422
+        y: 208
+        width: 23
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77a7661da70c54ac0800000000000000
+      internalID: -3871476670923376009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desert-Atlas_43
+      rect:
+        serializedVersion: 2
+        x: 820
+        y: 226
+        width: 23
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 271eacde44da3ffa0800000000000000
+      internalID: -5768076186172595854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desert-Atlas_44
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 164
+        width: 21
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2fbe2507a33ad180800000000000000
+      internalID: -9089896105454420180
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desert-Atlas_45
+      rect:
+        serializedVersion: 2
+        x: 444
+        y: 181
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a56af4957b6c0510800000000000000
+      internalID: 1516705327271798177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desert-Atlas_46
+      rect:
+        serializedVersion: 2
+        x: 619
+        y: 11
+        width: 132
+        height: 162
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8952794ed43f893c0800000000000000
+      internalID: -4352461523980442216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desert-Atlas_47
+      rect:
+        serializedVersion: 2
+        x: 1220
+        y: 111
+        width: 9
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 197c1d626c3622a90800000000000000
+      internalID: -7340194739954530415
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desert-Atlas_48
+      rect:
+        serializedVersion: 2
+        x: 1228
+        y: 105
+        width: 7
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26c9be3c379f79e60800000000000000
+      internalID: 7969112341258935394
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desert-Atlas_49
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 49
+        width: 12
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a76173b2c1c832b70800000000000000
+      internalID: 8873089743462012538
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desert-Atlas_50
+      rect:
+        serializedVersion: 2
+        x: 428
+        y: 38
+        width: 33
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e92dc2b9641327350800000000000000
+      internalID: 6012922631813911198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desert-Atlas_51
+      rect:
+        serializedVersion: 2
+        x: 1019
+        y: 9
+        width: 55
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 035dbf1d0d917b890800000000000000
+      internalID: -7442451474539621072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desert-Atlas_52
+      rect:
+        serializedVersion: 2
+        x: 1117
+        y: 15
+        width: 64
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14c3f88ae29d11170800000000000000
+      internalID: 8147531995309620289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desert-Atlas_53
+      rect:
+        serializedVersion: 2
+        x: 313
+        y: 33
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15759952dee6d06a0800000000000000
+      internalID: -6481402323899164847
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desert-Atlas_54
+      rect:
+        serializedVersion: 2
+        x: 595
+        y: 18
+        width: 19
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a13f0d976e10b5d30800000000000000
+      internalID: 4421129548592116506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desert-Atlas_55
+      rect:
+        serializedVersion: 2
+        x: 1011
+        y: 22
+        width: 9
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9aba042c8243decb0800000000000000
+      internalID: -4833149475436319831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desert-Atlas_56
+      rect:
+        serializedVersion: 2
+        x: 1093
+        y: 23
+        width: 7
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dddf63ccda768b340800000000000000
+      internalID: 4879764192409091549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desert-Atlas_57
+      rect:
+        serializedVersion: 2
+        x: 615
+        y: 13
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8ebd8b3e9b8e8ab0800000000000000
+      internalID: -5003908624241803638
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desert-Atlas_58
+      rect:
+        serializedVersion: 2
+        x: 735
+        y: 13
+        width: 18
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7900300f234a32c80800000000000000
+      internalID: -8348648745532718953
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desert-Atlas_59
+      rect:
+        serializedVersion: 2
+        x: 944
+        y: 15
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ddf3d27fec67b0000800000000000000
+      internalID: 3226856026095581
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Desert-Atlas_0: -7418127559451780634
+      Desert-Atlas_1: 8641464274207128353
+      Desert-Atlas_10: 8349723590081421117
+      Desert-Atlas_11: -1150734080901486983
+      Desert-Atlas_12: 1442038811935775987
+      Desert-Atlas_13: 5572173008701880986
+      Desert-Atlas_14: -4763754908914682309
+      Desert-Atlas_15: 9022577461604383493
+      Desert-Atlas_16: -5001877187451261297
+      Desert-Atlas_17: -5940474699108997020
+      Desert-Atlas_18: 7029615678902511574
+      Desert-Atlas_19: -716248720201664514
+      Desert-Atlas_2: 146781089823180432
+      Desert-Atlas_20: -6560385967514089698
+      Desert-Atlas_21: -1575713178404760773
+      Desert-Atlas_22: -7155184744237104862
+      Desert-Atlas_23: -7948987558763976257
+      Desert-Atlas_24: -4625396432159739677
+      Desert-Atlas_25: 644163363022363202
+      Desert-Atlas_26: -8596318622238947901
+      Desert-Atlas_27: -4193015964785488428
+      Desert-Atlas_28: 8216751714550765194
+      Desert-Atlas_29: -4665850690710113677
+      Desert-Atlas_3: 3395649992557484151
+      Desert-Atlas_30: -6887221600805656404
+      Desert-Atlas_31: -8165961887189066675
+      Desert-Atlas_32: 4770043392106280854
+      Desert-Atlas_33: 8612859769963680018
+      Desert-Atlas_34: -776565197877196745
+      Desert-Atlas_35: -6054150802395265679
+      Desert-Atlas_36: 1399089136216068903
+      Desert-Atlas_37: 6775878341330125105
+      Desert-Atlas_38: 6224421393267122383
+      Desert-Atlas_39: 1426100407716338072
+      Desert-Atlas_4: -7640666223368526054
+      Desert-Atlas_40: 6780544307258293257
+      Desert-Atlas_41: 4538914583676605483
+      Desert-Atlas_42: -3871476670923376009
+      Desert-Atlas_43: -5768076186172595854
+      Desert-Atlas_44: -9089896105454420180
+      Desert-Atlas_45: 1516705327271798177
+      Desert-Atlas_46: -4352461523980442216
+      Desert-Atlas_47: -7340194739954530415
+      Desert-Atlas_48: 7969112341258935394
+      Desert-Atlas_49: 8873089743462012538
+      Desert-Atlas_5: -6076156775522388159
+      Desert-Atlas_50: 6012922631813911198
+      Desert-Atlas_51: -7442451474539621072
+      Desert-Atlas_52: 8147531995309620289
+      Desert-Atlas_53: -6481402323899164847
+      Desert-Atlas_54: 4421129548592116506
+      Desert-Atlas_55: -4833149475436319831
+      Desert-Atlas_56: 4879764192409091549
+      Desert-Atlas_57: -5003908624241803638
+      Desert-Atlas_58: -8348648745532718953
+      Desert-Atlas_59: 3226856026095581
+      Desert-Atlas_6: -7942148584400259990
+      Desert-Atlas_7: 1658608895413410561
+      Desert-Atlas_8: 8094560723986455276
+      Desert-Atlas_9: -8883254326170106643
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
