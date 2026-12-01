@@ -40,6 +40,7 @@ namespace GeneratedThemes
         [SerializeField] private float _openSurfaceSize = 1.05f;
         [SerializeField] private Color[] _floorNormalization;
         [SerializeField] private Color _openTint = Color.white;
+        [SerializeField] private Color _detonationTint = new Color(1f, .55f, .45f);
         [SerializeField] private int _variationSeed = 37;
         [SerializeField] private Color[] _numberColors =
         {
@@ -106,6 +107,7 @@ namespace GeneratedThemes
         internal float OpenSurfaceSize => _openSurfaceSize;
         internal Color[] FloorNormalization => _floorNormalization;
         internal Color OpenTint => _openTint;
+        internal Color DetonationTint => _detonationTint;
         internal int VariationSeed => _variationSeed;
         internal Material SurfaceMaterial => _surfaceMaterial;
         internal Material SymbolMaterial => _symbolMaterial;

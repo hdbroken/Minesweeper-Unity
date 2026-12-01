@@ -15,8 +15,8 @@ MonoBehaviour:
   _covered: {fileID: 21300000, guid: a30f8d5fc05deb7439adf6c1fc1c84b8, type: 3}
   _open: {fileID: 21300000, guid: 6b9ae1754b0393a478d35438d8db15b3, type: 3}
   _flag: {fileID: 21300000, guid: 43f9ffab9bd77f142a53fa56d26e23f3, type: 3}
-  _mine: {fileID: -5376534831972186403, guid: bd8147e20c631704792f3183e711c07d, type: 3}
-  _question: {fileID: 0}
+  _mine: {fileID: 21300000, guid: 97aa245bf7e747a42be50292ea98bc02, type: 3}
+  _question: {fileID: 21300000, guid: aa2a9b967d2c563428465ed2285c2465, type: 3}
   _coveredVariants:
   - {fileID: 21300000, guid: a30f8d5fc05deb7439adf6c1fc1c84b8, type: 3}
   - {fileID: 21300000, guid: 291bc13504fb154469e06847029ec6fc, type: 3}
@@ -35,6 +35,8 @@ MonoBehaviour:
   - {fileID: 21300000, guid: ced0f6a0372c31f40abcbe4135177ec9, type: 3}
   - {fileID: 21300000, guid: 86fb8f896de3ac24291c71fbbedd9e1f, type: 3}
   - {fileID: 21300000, guid: f94b543e81dce0b4ca3597730e35a79c, type: 3}
+  _decorations: []
+  _decorationPercentage: -1
   _surfaceSize: 1.03
   _openSurfaceSize: 1.05
   _floorNormalization:
@@ -43,16 +45,17 @@ MonoBehaviour:
   - {r: 0.97939706, g: 0.9708716, b: 0.9588214, a: 1}
   - {r: 0.98972267, g: 0.98485374, b: 0.97715855, a: 1}
   _openTint: {r: 0.96, g: 0.93, b: 0.88, a: 1}
+  _detonationTint: {r: 1, g: 0.42, b: 0.28, a: 1}
   _variationSeed: 37
   _numberColors:
-  - {r: 0.02, g: 0.3, b: 0.65, a: 1}
-  - {r: 0.14, g: 0.38, b: 0.02, a: 1}
-  - {r: 0.8, g: 0.2, b: 0.01, a: 1}
-  - {r: 0.35, g: 0.1, b: 0.55, a: 1}
-  - {r: 1, g: 0, b: 0, a: 1}
-  - {r: 0, g: 1, b: 1, a: 1}
-  - {r: 0, g: 0, b: 0, a: 1}
-  - {r: 0.5, g: 0.5, b: 0.5, a: 1}
+  - {r: 0.03529412, g: 0.18431373, b: 0.40784314, a: 1}
+  - {r: 0.09019608, g: 0.25490198, b: 0.06666667, a: 1}
+  - {r: 0.44313726, g: 0.11372549, b: 0.047058824, a: 1}
+  - {r: 0.24313726, g: 0.08627451, b: 0.35686275, a: 1}
+  - {r: 0.4392157, g: 0.12941177, b: 0.22352941, a: 1}
+  - {r: 0.050980393, g: 0.23529412, b: 0.2627451, a: 1}
+  - {r: 0.1254902, g: 0.101960786, b: 0.09411765, a: 1}
+  - {r: 0.27450982, g: 0.20392157, b: 0.1254902, a: 1}
   _surfaceMaterial: {fileID: 2100000, guid: 242064a30f721504694cd52000161e8d, type: 2}
   _symbolMaterial: {fileID: 2100000, guid: 242064a30f721504694cd52000161e8d, type: 2}
   _decorationMaterial: {fileID: 2100000, guid: 242064a30f721504694cd52000161e8d, type: 2}

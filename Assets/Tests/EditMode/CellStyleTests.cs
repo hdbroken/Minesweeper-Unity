@@ -73,8 +73,10 @@ public sealed class CellStyleTests : ProfilePlayModeTests
         questionCell.ToggleMark(CellMarkState.Question);
         Bind(cells[1], questionCell, recordOldClick);
         var question = Reference<MonoBehaviour>(cells[1], "_presentation");
-        Assert.That(Reference<TMP_Text>(question, "_number").text, Is.EqualTo("?"));
-        Assert.That(Reference<SpriteRenderer>(question, "_symbol").enabled, Is.False);
+        Assert.That(Reference<TMP_Text>(question, "_number").text, Is.Empty);
+        var questionSymbol = Reference<SpriteRenderer>(question, "_symbol");
+        Assert.That(questionSymbol.enabled, Is.True);
+        Assert.That(questionSymbol.sprite, Is.SameAs(Reference<Sprite>(style, "_question")));
 
         for (int value = 1; value <= 8; value++)
         {
@@ -92,6 +94,12 @@ public sealed class CellStyleTests : ProfilePlayModeTests
         Bind(cells[10], mineCell, recordOldClick);
         Assert.That(Reference<SpriteRenderer>(Reference<MonoBehaviour>(cells[10], "_presentation"), "_symbol").sprite,
             Is.SameAs(Reference<Sprite>(style, "_mine")));
+        var wrongFlag = new Cell();
+        wrongFlag.ToggleMark();
+        wrongFlag.Reveal();
+        Bind(cells[12], wrongFlag, recordOldClick);
+        var wrongFlagView = Reference<MonoBehaviour>(cells[12], "_presentation");
+        Assert.That(Reference<TMP_Text>(wrongFlagView, "_number").text, Is.EqualTo("X"));
         var empty = new Cell();
         empty.Reveal();
         Bind(cells[11], empty, recordOldClick);

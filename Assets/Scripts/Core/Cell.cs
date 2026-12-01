@@ -22,6 +22,7 @@ public class Cell
 
     public bool IsMine => _isMine;
     public bool IsRevealed => _isRevealed;
+    public bool IsDetonated { get; private set; }
     public bool IsInteractable => _isInteractable;
     public CellMarkState MarkState => _markState;
     public int ProximityCount => _proximityCount;
@@ -29,11 +30,18 @@ public class Cell
     public void SetMine(bool value) => _isMine = value;
     public void SetProximityCount(int count) => _proximityCount = count;
     public void Reveal() => _isRevealed = true;
+
+    internal void Detonate()
+    {
+        IsDetonated = true;
+        Reveal();
+    }
     public void Interactable(bool isInteractable) => _isInteractable = isInteractable;
 
     internal void Hydrate(bool revealed, CellMarkState mark)
     {
         _isRevealed = revealed;
+        IsDetonated = false;
         _markState = mark;
         _isInteractable = mark == CellMarkState.Empty;
     }

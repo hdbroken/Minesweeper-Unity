@@ -241,6 +241,15 @@ namespace GeneratedThemes
                 if (cell.IsMine)
                 {
                     ShowSymbol(_style.Mine);
+                    if (cell.IsDetonated)
+                    {
+                        _surface.color *= _style.DetonationTint;
+                    }
+                }
+                else if (cell.MarkState == CellMarkState.Flag)
+                {
+                    _number.text = "X";
+                    _number.color = _style.NumberColor(3);
                 }
                 else if (cell.ProximityCount > 0)
                 {
@@ -265,7 +274,7 @@ namespace GeneratedThemes
                 }
             }
 
-            _surface.enabled = !_useBoardGround || !revealed;
+            _surface.enabled = !_useBoardGround || !revealed || cell.IsDetonated;
             if (_depth)
             {
                 _depth.SetRevealed(revealed);

@@ -16,18 +16,18 @@ MonoBehaviour:
   - _id: 0
     _label: Beach
     _enabled: 1
-    _previewArt: {fileID: 21300000, guid: 025e91cd8d9be424298c1acf621dac03, type: 3}
+    _previewArt: {fileID: 21300000, guid: cc0927144b3a4294f9f0a0aca20bf048, type: 3}
     _scene: {fileID: 102900000, guid: 2a1a23d8392d9a144bd4b85d4103f5ea, type: 3}
     _scenePath: Assets/GeneratedThemes/Scenes/Beach.unity
   - _id: 1
     _label: Forest
     _enabled: 1
-    _previewArt: {fileID: 21300000, guid: febcf2c3aadba894a98c46703adb66de, type: 3}
+    _previewArt: {fileID: 21300000, guid: 71e1a03723274a844ab76f33aeb6960f, type: 3}
     _scene: {fileID: 102900000, guid: 7544022da4d148249ae7388f0aa8a9a6, type: 3}
     _scenePath: Assets/GeneratedThemes/Scenes/Forest.unity
   - _id: 2
     _label: Space
     _enabled: 1
-    _previewArt: {fileID: 21300000, guid: fbbc9c9036c3ddd45a27cb118f61f816, type: 3}
+    _previewArt: {fileID: 21300000, guid: 2b421ed787f308b47ad6843bba89dac1, type: 3}
     _scene: {fileID: 102900000, guid: a1a2ad0b099739542b9f278ddb0ff1ee, type: 3}
     _scenePath: Assets/GeneratedThemes/Scenes/Space.unity

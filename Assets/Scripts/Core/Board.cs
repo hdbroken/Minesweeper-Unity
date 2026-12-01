@@ -253,7 +253,14 @@ public class Board
             Generate(column, row);
         }
 
-        cell.Reveal();
+        if (cell.IsMine)
+        {
+            cell.Detonate();
+        }
+        else
+        {
+            cell.Reveal();
+        }
         _revealedCellsCount++;
         OnCellRevealed?.Invoke(column, row);
     }
