@@ -39,8 +39,9 @@ public class MainMenuView : MonoBehaviour
     [SerializeField] private Button[] _themeButtons;
     [SerializeField] private TMP_Text[] _themeLabels;
     [SerializeField] private TMP_Text _themeHeading;
-    [SerializeField] private Button _previousThemePage;
-    [SerializeField] private Button _nextThemePage;
+    [SerializeField] private ScrollRect _themeScroll;
+    [SerializeField] private Image[] _themeArt;
+    [SerializeField] private Sprite _randomArt;
     [SerializeField] private GameObject _customFields;
     [SerializeField] private TMP_Text _dimensionHint;
     [SerializeField] private TMP_InputField _rows;
@@ -53,7 +54,16 @@ public class MainMenuView : MonoBehaviour
 
     private MatchDifficulty _difficulty;
     private int? _theme;
-    private int _themePage;
+    private const int VisibleThemeCards = 3;
+    private const float ThemeCardGap = 8f;
+    private const float PresetThemeOffset = 0.14f;
+    private float _themeSlotWidth;
+    private int _firstThemeSlot;
+    private RectTransform _themeScrollRect;
+    private Vector2 _themeScrollMin;
+    private Vector2 _themeScrollMax;
+    private Vector2 _themeHeadingMin;
+    private Vector2 _themeHeadingMax;
     private List<ThemeCatalog.Entry> _availableThemes;
     private MatchConfiguration _selection;
     private Button _selectedDifficulty;
@@ -105,8 +115,12 @@ public class MainMenuView : MonoBehaviour
             _themeButtons[slot].onClick.AddListener(() => SelectThemeSlot(slot));
         }
 
-        _previousThemePage.onClick.AddListener(() => ChangeThemePage(-1));
-        _nextThemePage.onClick.AddListener(() => ChangeThemePage(1));
+        _themeScrollRect = (RectTransform)_themeScroll.transform;
+        _themeScrollMin = _themeScrollRect.anchorMin;
+        _themeScrollMax = _themeScrollRect.anchorMax;
+        _themeHeadingMin = _themeHeading.rectTransform.anchorMin;
+        _themeHeadingMax = _themeHeading.rectTransform.anchorMax;
+        _themeScroll.onValueChanged.AddListener(_ => RenderThemeCards());
 
         _rows.onValueChanged.AddListener(OnInputChanged);
         _columns.onValueChanged.AddListener(OnInputChanged);
@@ -127,6 +141,10 @@ public class MainMenuView : MonoBehaviour
     private void Update()
     {
         UpdateSafeArea();
+        if (_setupPage.activeInHierarchy && !Mathf.Approximately(_themeSlotWidth, GetThemeSlotWidth()))
+        {
+            LayoutThemeCards();
+        }
     }
 
     private void UpdateSafeArea()
@@ -168,9 +186,9 @@ public class MainMenuView : MonoBehaviour
         _rows.SetTextWithoutNotify(defaults.LastCustom.Rows.ToString(CultureInfo.InvariantCulture));
         _columns.SetTextWithoutNotify(defaults.LastCustom.Columns.ToString(CultureInfo.InvariantCulture));
         _mines.SetTextWithoutNotify(defaults.LastCustom.MineCount.ToString(CultureInfo.InvariantCulture));
+        ShowPage(_setupPage);
         OpenThemeSelection(defaults.DefaultTheme);
         SelectDifficulty(defaults.DefaultDifficulty, _difficultyButtons[(int)defaults.DefaultDifficulty]);
-        ShowPage(_setupPage);
     }
 
     internal void RememberCustom(MatchConfiguration configuration)
@@ -301,58 +319,106 @@ public class MainMenuView : MonoBehaviour
     {
         _difficulty = difficulty;
         SetSelectedButton(ref _selectedDifficulty, button);
-        _customFields.SetActive(difficulty == MatchDifficulty.Custom);
+        bool showCustom = difficulty == MatchDifficulty.Custom;
+        _customFields.SetActive(showCustom);
+        SetThemeSectionPosition(showCustom);
         RefreshSelection();
+    }
+
+    private void SetThemeSectionPosition(bool showCustom)
+    {
+        Vector2 offset = showCustom ? Vector2.zero : new Vector2(0f, PresetThemeOffset);
+        _themeHeading.rectTransform.anchorMin = _themeHeadingMin + offset;
+        _themeHeading.rectTransform.anchorMax = _themeHeadingMax + offset;
+        _themeScrollRect.anchorMin = _themeScrollMin + offset;
+        _themeScrollRect.anchorMax = _themeScrollMax + offset;
     }
 
     private void OpenThemeSelection(int preferredId)
     {
         _availableThemes = _themeCatalog?.GetAvailable() ?? new List<ThemeCatalog.Entry>();
         int preferredIndex = _availableThemes.FindIndex(entry => entry.Id == preferredId);
-        int selectedIndex = Math.Max(0, preferredIndex);
-        _theme = _availableThemes.Count == 0 ? null : _availableThemes[selectedIndex].Id;
-        _themePage = selectedIndex / _themeButtons.Length;
-        RenderThemePage();
-    }
+        _theme = preferredId == PlayerPreferences.RandomTheme || _availableThemes.Count == 0
+            ? PlayerPreferences.RandomTheme : _availableThemes[Math.Max(0, preferredIndex)].Id;
+        Canvas.ForceUpdateCanvases();
+        _themeScroll.StopMovement();
+        _themeScroll.content.anchoredPosition = Vector2.zero;
+        LayoutThemeCards();
 
-    private void ChangeThemePage(int direction)
-    {
-        int page = _themePage + direction;
-        if (page >= 0 && page * _themeButtons.Length < _availableThemes.Count)
+        int selectedIndex = _theme == PlayerPreferences.RandomTheme ? _availableThemes.Count : Math.Max(0, preferredIndex);
+        RectTransform content = _themeScroll.content;
+        float maxOffset = Mathf.Max(0f, content.rect.width - _themeScroll.viewport.rect.width);
+        if (selectedIndex >= VisibleThemeCards)
         {
-            _themePage = page;
-            RenderThemePage();
+            content.anchoredPosition = new Vector2(-Mathf.Min(selectedIndex * _themeSlotWidth, maxOffset), 0f);
         }
+        RenderThemeCards();
     }
 
-    private void RenderThemePage()
+    private float GetThemeSlotWidth() => (_themeScroll.viewport.rect.width + ThemeCardGap) / VisibleThemeCards;
+
+    private void LayoutThemeCards()
     {
-        _themeHeading.text = _availableThemes.Count == 0 ? "No themes are available." : "Theme";
-        int start = _themePage * _themeButtons.Length;
+        _themeSlotWidth = GetThemeSlotWidth();
+        _themeScroll.content.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal,
+            Mathf.Max(_themeScroll.viewport.rect.width, ThemeOptionCount * _themeSlotWidth - ThemeCardGap));
+        RenderThemeCards();
+    }
+
+    private int ThemeOptionCount => _availableThemes.Count == 0 ? 0 : _availableThemes.Count + 1;
+
+    // Rebind the authored cards as they enter the viewport. The fourth covers a partially visible card.
+    private void RenderThemeCards()
+    {
+        if (_availableThemes == null || _themeSlotWidth <= 0f)
+        {
+            return;
+        }
+
+        _firstThemeSlot = Mathf.Clamp(Mathf.FloorToInt((.01f - _themeScroll.content.anchoredPosition.x) / _themeSlotWidth),
+            0, Mathf.Max(0, ThemeOptionCount - VisibleThemeCards));
         for (int slot = 0; slot < _themeButtons.Length; slot++)
         {
-            int index = start + slot;
-            bool occupied = index < _availableThemes.Count;
-            _themeButtons[slot].gameObject.SetActive(occupied);
-            if (occupied)
+            int index = _firstThemeSlot + slot;
+            Button button = _themeButtons[slot];
+            button.gameObject.SetActive(index < ThemeOptionCount);
+            if (!button.gameObject.activeSelf)
             {
-                ThemeCatalog.Entry entry = _availableThemes[index];
-                _themeLabels[slot].text = entry.Label;
-                _themeButtons[slot].interactable = entry.Id != _theme;
+                continue;
             }
-        }
 
-        _previousThemePage.gameObject.SetActive(_themePage > 0);
-        _nextThemePage.gameObject.SetActive(start + _themeButtons.Length < _availableThemes.Count);
+            ThemeCatalog.Entry entry = index < _availableThemes.Count ? _availableThemes[index] : null;
+            RectTransform rect = (RectTransform)button.transform;
+            rect.anchoredPosition = new Vector2(index * _themeSlotWidth, 0f);
+            rect.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, _themeSlotWidth - ThemeCardGap);
+            _themeLabels[slot].text = entry?.Label ?? "Random";
+            Image preview = _themeArt[slot];
+            Sprite sprite = entry == null ? _randomArt : entry.PreviewArt;
+            if (preview.sprite != sprite)
+            {
+                preview.sprite = sprite;
+                if (sprite != null)
+                {
+                    var fitter = preview.GetComponent<AspectRatioFitter>();
+                    fitter.aspectMode = entry == null
+                        ? AspectRatioFitter.AspectMode.FitInParent : AspectRatioFitter.AspectMode.EnvelopeParent;
+                    fitter.aspectRatio = sprite.rect.width / sprite.rect.height;
+                }
+            }
+
+            preview.enabled = sprite != null;
+            bool selected = (entry?.Id ?? PlayerPreferences.RandomTheme) == _theme;
+            button.interactable = !selected && _availableThemes.Count > 0;
+        }
     }
 
     private void SelectThemeSlot(int slot)
     {
-        int index = _themePage * _themeButtons.Length + slot;
-        if (index < _availableThemes.Count)
+        int index = _firstThemeSlot + slot;
+        if (_availableThemes.Count > 0 && index < ThemeOptionCount)
         {
-            _theme = _availableThemes[index].Id;
-            RenderThemePage();
+            _theme = index < _availableThemes.Count ? _availableThemes[index].Id : PlayerPreferences.RandomTheme;
+            RenderThemeCards();
             RefreshSelection();
         }
     }
@@ -375,17 +441,19 @@ public class MainMenuView : MonoBehaviour
 
     private void RefreshSelection()
     {
-        if (!_theme.HasValue)
+        if (!_theme.HasValue || _availableThemes.Count == 0)
         {
-            _feedback.text = string.Empty;
+            _feedback.text = _availableThemes == null ? string.Empty : "No playable themes are available.";
             _selection = null;
             _startButton.interactable = false;
             return;
         }
 
+        // Validate dimensions before drawing a theme. A real ID is required by MatchConfiguration.
+        int validationId = _theme == PlayerPreferences.RandomTheme ? _availableThemes[0].Id : _theme.Value;
         _selection = _difficulty == MatchDifficulty.Custom
-            ? ReadCustomSelection()
-            : MatchConfiguration.ForPreset(_difficulty, _theme.Value);
+            ? ReadCustomSelection(validationId)
+            : MatchConfiguration.ForPreset(_difficulty, validationId);
         if (_difficulty != MatchDifficulty.Custom)
         {
             _feedback.text = string.Empty;
@@ -394,7 +462,7 @@ public class MainMenuView : MonoBehaviour
         _startButton.interactable = _selection != null;
     }
 
-    private MatchConfiguration ReadCustomSelection()
+    private MatchConfiguration ReadCustomSelection(int theme)
     {
         _mineRange.text = "Allowed mines: —";
         _density.text = "Density: —";
@@ -417,7 +485,7 @@ public class MainMenuView : MonoBehaviour
 
         try
         {
-            var selection = new MatchConfiguration(_difficulty, _theme.Value, rows, columns, mines);
+            var selection = new MatchConfiguration(_difficulty, theme, rows, columns, mines);
             _feedback.text = string.Empty;
             return selection;
         }
@@ -447,6 +515,16 @@ public class MainMenuView : MonoBehaviour
             return;
         }
 
+        if (!MatchNavigation.TryResolveTheme(_themeCatalog, _theme.Value, _selection, out MatchConfiguration resolved))
+        {
+            OpenThemeSelection(_theme.Value);
+            RefreshSelection();
+            _feedback.text = _availableThemes.Count == 0
+                ? "No playable themes are available." : "The selected theme is no longer available.";
+            return;
+        }
+
+        _selection = resolved;
         _replacementTarget = GuestProfileSession.Current?.PendingMatch;
         if (_replacementTarget == null)
         {

@@ -35,6 +35,8 @@ public sealed class ThemeCatalog : ScriptableObject
 #endif
     }
 
+    private readonly System.Random _themeRandom = new System.Random();
+
     [SerializeField] private Entry[] _entries = Array.Empty<Entry>();
 
     /// <summary>Returns eligible entries in Inspector order, excluding every occurrence of a duplicate ID.</summary>
@@ -60,6 +62,12 @@ public sealed class ThemeCatalog : ScriptableObject
         }
 
         return available;
+    }
+
+    internal Entry PickRandomAvailable()
+    {
+        List<Entry> available = GetAvailable();
+        return available.Count == 0 ? null : available[_themeRandom.Next(available.Count)];
     }
 
 #if UNITY_EDITOR

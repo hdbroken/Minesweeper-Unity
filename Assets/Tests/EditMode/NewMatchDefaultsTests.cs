@@ -88,7 +88,7 @@ public sealed class NewMatchDefaultsTests : ProfilePlayModeTests
         Click(settings, "_theme");
         Click(settings, "_difficulty");
         Click(settings, "_back");
-        Assert.That(PlayerPreferencesSession.Open(PreferencesRoot).Current.DefaultTheme, Is.EqualTo(LegacyThemeIds.Beach));
+        Assert.That(PlayerPreferencesSession.Open(PreferencesRoot).Current.DefaultTheme, Is.EqualTo(PlayerPreferences.RandomTheme));
         Assert.That(PlayerPreferencesSession.Open(PreferencesRoot).Current.DefaultDifficulty, Is.EqualTo(MatchDifficulty.Easy));
 
         Click(menu, "_continueButton");

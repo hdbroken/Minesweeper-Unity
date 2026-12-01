@@ -36,11 +36,10 @@ public sealed class ThemeCatalogTests : ProfilePlayModeTests
         var settings = Find("SettingsView");
         var authoredCatalog = Reference<ScriptableObject>(menu, "_themeCatalog");
         Assert.That(Reference<ScriptableObject>(settings, "_themeCatalog"), Is.SameAs(authoredCatalog));
-        foreach (string pager in new[] { "_previousThemePage", "_nextThemePage" })
-        {
-            var button = Reference<Button>(menu, pager);
-            Assert.That(button.onClick.GetPersistentMethodName(0), Is.EqualTo("PlayButton"));
-        }
+        var scroll = Reference<ScrollRect>(menu, "_themeScroll");
+        Assert.That(scroll.horizontal, Is.True);
+        Assert.That(scroll.viewport.GetComponent<RectMask2D>(), Is.Not.Null);
+        Assert.That(scroll.horizontalScrollbar, Is.Not.Null);
 
         var catalog = Object.Instantiate(authoredCatalog);
         SetCatalog(menu, catalog);
@@ -59,12 +58,14 @@ public sealed class ThemeCatalogTests : ProfilePlayModeTests
         Click(menu, "_playButton");
         Assert.That(LabelAt(menu, 0).text, Is.EqualTo("Beach"));
         Assert.That(SlotAt(menu, 0).interactable, Is.False);
-        Assert.That(Reference<Button>(menu, "_nextThemePage").gameObject.activeSelf, Is.False);
+        Assert.That(Item<Image>(menu, "_themeArt", 0).sprite, Is.Not.Null);
+        Assert.That(Item<Image>(menu, "_themeArt", 1).sprite,
+            Is.Not.SameAs(Item<Image>(menu, "_themeArt", 0).sprite));
         yield return Capture("01-original-three");
         Assert.That(PlayerPreferencesSession.Open(PreferencesRoot).Current.DefaultTheme, Is.EqualTo(ExtraTheme));
 
         entries.arraySize = 6;
-        Configure(entries, 3, ExtraTheme, "New display label", "Forest", true);
+        Configure(entries, 3, ExtraTheme, "Ancient ruins beyond the northern mountains", "Forest", true);
         Configure(entries, 4, 418, "Missing", null, true);
         Configure(entries, 5, 419, "Disabled", "Space", false);
         asset.ApplyModifiedPropertiesWithoutUndo();
@@ -72,29 +73,34 @@ public sealed class ThemeCatalogTests : ProfilePlayModeTests
         BackFromSetup(menu);
         Assert.That(Reference<Button>(menu, "_continueButton").interactable, Is.True);
         Click(menu, "_playButton");
-        Assert.That(LabelAt(menu, 0).text, Is.EqualTo("New display label"));
-        Assert.That(SlotAt(menu, 0).interactable, Is.False);
-        Assert.That(SlotAt(menu, 1).gameObject.activeSelf, Is.False);
-        yield return Capture("02-last-page");
-        Click(menu, "_previousThemePage");
+        AssertSelectedTheme(menu, "Ancient ruins beyond the northern mountains");
+        yield return Capture("02-scrolled-long-label", 320, 568);
+        ScrollTo(scroll, 0f);
         Assert.That(LabelAt(menu, 2).text, Is.EqualTo("Space"));
-        yield return Capture("03-first-page");
-        Click(menu, "_nextThemePage");
-        Assert.That(SlotAt(menu, 0).interactable, Is.False);
+        yield return Capture("03-start-of-carousel");
+        Item<Button>(menu, "_difficultyButtons", (int)MatchDifficulty.Custom).onClick.Invoke();
+        Reference<TMP_InputField>(menu, "_rows").text = "6";
+        Reference<TMP_InputField>(menu, "_columns").text = "12";
+        Reference<TMP_InputField>(menu, "_mines").text = "22";
+        Assert.That(Reference<Button>(menu, "_startButton").interactable, Is.False);
+        yield return Capture("06-custom-density", 320, 568);
+        Item<Button>(menu, "_difficultyButtons", (int)MatchDifficulty.Easy).onClick.Invoke();
+        ScrollTo(scroll, 1f);
+        AssertSelectedTheme(menu, "Ancient ruins beyond the northern mountains");
 
         BackFromSetup(menu);
         entries.MoveArrayElement(3, 0);
         asset.ApplyModifiedPropertiesWithoutUndo();
         Click(menu, "_playButton");
-        Assert.That(LabelAt(menu, 0).text, Is.EqualTo("New display label"));
+        Assert.That(LabelAt(menu, 0).text, Is.EqualTo("Ancient ruins beyond the northern mountains"));
         Assert.That(SlotAt(menu, 0).interactable, Is.False);
         BackFromSetup(menu);
 
         Click(menu, "_settingsButton");
-        Assert.That(Reference<TMP_Text>(settings, "_themeLabel").text, Is.EqualTo("New display label"));
+        Assert.That(Reference<TMP_Text>(settings, "_themeLabel").text, Is.EqualTo("Ancient ruins beyond the northern mountains"));
         Click(settings, "_theme");
         Assert.That(Reference<TMP_Text>(settings, "_themeLabel").text, Is.EqualTo("Beach"));
-        for (int index = 0; index < 3; index++)
+        for (int index = 0; index < 4; index++)
         {
             Click(settings, "_theme");
         }
@@ -112,18 +118,25 @@ public sealed class ThemeCatalogTests : ProfilePlayModeTests
         asset.ApplyModifiedPropertiesWithoutUndo();
         Click(menu, "_playButton");
         Assert.That(Reference<Button>(menu, "_startButton").interactable, Is.False);
-        Assert.That(Reference<TMP_Text>(menu, "_themeHeading").text, Is.EqualTo("No themes are available."));
+        Assert.That(Reference<TMP_Text>(menu, "_feedback").text, Is.EqualTo("No playable themes are available."));
         Assert.That(SlotAt(menu, 0).gameObject.activeSelf, Is.False);
-        yield return Capture("04-empty");
+        Click(menu, "_startButton");
+        Assert.That(File.ReadAllText(savedFile), Is.EqualTo(originalSave));
+        yield return Capture("04-empty", 320, 568);
         BackFromSetup(menu);
         Assert.That(Reference<Button>(menu, "_continueButton").interactable, Is.False);
         Click(menu, "_settingsButton");
+        Click(settings, "_theme");
+        Assert.That(Reference<TMP_Text>(settings, "_themeLabel").text, Is.EqualTo("Random"));
         Assert.That(Reference<Button>(settings, "_theme").interactable, Is.False);
         Click(settings, "_back");
+        Assert.That(PlayerPreferencesSession.Open(PreferencesRoot).Current.DefaultTheme,
+            Is.EqualTo(PlayerPreferences.RandomTheme));
 
         Configure(entries, 5, 419, "Disabled", "Space", false);
         asset.ApplyModifiedPropertiesWithoutUndo();
         Click(menu, "_playButton");
+        AssertSelectedTheme(menu, "Random");
         BackFromSetup(menu);
         Assert.That(File.ReadAllText(savedFile), Is.EqualTo(originalSave));
         Click(menu, "_continueButton");
@@ -142,7 +155,86 @@ public sealed class ThemeCatalogTests : ProfilePlayModeTests
         Object.Destroy(catalog);
     }
 
-    private static IEnumerator Capture(string state)
+    [UnityTest]
+    public IEnumerator RandomStartsWithARealIdAndContinueAndReplayKeepIt()
+    {
+        PrepareProfileRoot();
+        var preferences = PlayerPreferencesSession.Open(PreferencesRoot);
+        preferences.Apply(new PlayerPreferences(true, 1f, true, 1f, true,
+            LegacyThemeIds.Beach, MatchDifficulty.Medium, 9, 9, 10));
+        Assert.That(preferences.TryCommit(), Is.True);
+
+        yield return new EnterPlayMode();
+        yield return SceneManager.LoadSceneAsync(0);
+        var menu = Find("MainMenuView");
+        var catalog = Object.Instantiate(Reference<ScriptableObject>(menu, "_themeCatalog"));
+        using var serialized = new SerializedObject(catalog);
+        var entries = serialized.FindProperty("_entries");
+        Configure(entries, 0, LegacyThemeIds.Beach, "Beach", "Beach", false);
+        Configure(entries, 1, LegacyThemeIds.Forest, "Forest", "Forest", true);
+        Configure(entries, 2, LegacyThemeIds.Space, "Space", "Space", false);
+        serialized.ApplyModifiedPropertiesWithoutUndo();
+        SetCatalog(menu, catalog);
+
+        Click(menu, "_playButton");
+        Assert.That(LabelAt(menu, 1).text, Is.EqualTo("Random"));
+        SlotAt(menu, 1).onClick.Invoke();
+        Assert.That(SlotAt(menu, 1).interactable, Is.False);
+        yield return Capture("05-random-selected");
+        Click(menu, "_startButton");
+
+        float deadline = Time.realtimeSinceStartup + 10;
+        while (SceneManager.GetActiveScene().name != "Forest" && Time.realtimeSinceStartup < deadline)
+        {
+            yield return null;
+        }
+
+        Assert.That(SceneManager.GetActiveScene().name, Is.EqualTo("Forest"));
+        yield return null;
+        SavedMatchState initial = GuestProfileSession.Current.PendingMatch;
+        Assert.That(initial.Configuration.Theme, Is.EqualTo(LegacyThemeIds.Forest));
+        Assert.That(initial.Configuration.Rows, Is.EqualTo(12));
+        Assert.That(initial.Configuration.Columns, Is.EqualTo(12));
+        Assert.That(initial.Configuration.MineCount, Is.EqualTo(25));
+        Assert.That(PlayerPreferencesSession.Open(PreferencesRoot).Current.DefaultTheme, Is.EqualTo(LegacyThemeIds.Beach));
+        Assert.That(GuestProfileSession.Open(ProfileRoot).PendingMatch.Configuration.Theme, Is.EqualTo(LegacyThemeIds.Forest));
+
+        yield return SceneManager.LoadSceneAsync(0);
+        Click(Find("MainMenuView"), "_continueButton");
+        deadline = Time.realtimeSinceStartup + 10;
+        while (SceneManager.GetActiveScene().name != "Forest" && Time.realtimeSinceStartup < deadline)
+        {
+            yield return null;
+        }
+
+        Assert.That(SceneManager.GetActiveScene().name, Is.EqualTo("Forest"));
+        yield return null;
+        Assert.That(GuestProfileSession.Current.PendingMatch.MatchId, Is.EqualTo(initial.MatchId));
+        Assert.That(GuestProfileSession.Current.PendingMatch.Seed, Is.EqualTo(initial.Seed));
+        MonoBehaviour session = Find("AuthoredGameSession");
+        session.GetType().GetMethod("RestartGame").Invoke(session, null);
+        SavedMatchState replayed = GuestProfileSession.Current.PendingMatch;
+        Assert.That(replayed.MatchId, Is.Not.EqualTo(initial.MatchId));
+        Assert.That(replayed.Configuration.Theme, Is.EqualTo(initial.Configuration.Theme));
+        Assert.That(replayed.Configuration.MineCount, Is.EqualTo(initial.Configuration.MineCount));
+        Object.Destroy(catalog);
+        yield return new ExitPlayMode();
+    }
+
+    private static void ScrollTo(ScrollRect scroll, float position)
+    {
+        scroll.horizontalNormalizedPosition = position;
+        scroll.onValueChanged.Invoke(scroll.normalizedPosition);
+    }
+
+    private static void AssertSelectedTheme(Object menu, string name)
+    {
+        int index = Enumerable.Range(0, 4).Single(slot =>
+            SlotAt(menu, slot).gameObject.activeSelf && LabelAt(menu, slot).text == name);
+        Assert.That(SlotAt(menu, index).interactable, Is.False);
+    }
+
+    private static IEnumerator Capture(string state, int width = 390, int height = 844)
     {
         string output = System.Environment.GetEnvironmentVariable("MINESWEEPER_THEME_CAPTURE");
         if (!string.IsNullOrEmpty(output))
@@ -153,7 +245,20 @@ public sealed class ThemeCatalogTests : ProfilePlayModeTests
                 yield return null;
             }
 
-            RenderScene(Path.Combine(output, state + ".png"), 390, 844);
+            MonoBehaviour menu = Find("MainMenuView");
+            var scroll = Reference<ScrollRect>(menu, "_themeScroll");
+            float position = scroll.horizontalNormalizedPosition;
+            var layout = menu.GetType().GetMethod("LayoutThemeCards",
+                System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+            void UpdateLayout()
+            {
+                layout.Invoke(menu, null);
+                ScrollTo(scroll, position);
+                Canvas.ForceUpdateCanvases();
+            }
+
+            RenderScene(Path.Combine(output, state + ".png"), width, height, UpdateLayout);
+            UpdateLayout();
         }
     }
 

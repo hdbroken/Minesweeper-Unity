@@ -5,6 +5,8 @@ namespace Minesweeper.Persistence
     /// <summary>Holds a validated, immutable snapshot of the player's offline settings.</summary>
     public sealed class PlayerPreferences
     {
+        public const int RandomTheme = -1;
+
         public static PlayerPreferences Defaults { get; } =
             new PlayerPreferences(true, 1f, true, 1f, true, LegacyThemeIds.Beach, MatchDifficulty.Easy, 9, 9, 10);
 
@@ -28,7 +30,13 @@ namespace Minesweeper.Persistence
                 throw new ArgumentOutOfRangeException(nameof(defaultDifficulty));
             }
 
-            LastCustom = new MatchConfiguration(MatchDifficulty.Custom, defaultTheme,
+            if (defaultTheme < RandomTheme)
+            {
+                throw new ArgumentOutOfRangeException(nameof(defaultTheme));
+            }
+
+            int customTheme = defaultTheme == RandomTheme ? LegacyThemeIds.Beach : defaultTheme;
+            LastCustom = new MatchConfiguration(MatchDifficulty.Custom, customTheme,
                 customRows, customColumns, customMines);
             MusicEnabled = musicEnabled;
             MusicVolume = musicVolume;

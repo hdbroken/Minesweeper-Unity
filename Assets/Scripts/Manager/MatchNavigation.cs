@@ -89,6 +89,17 @@ internal static class MatchNavigation
         menu.ResumeRequested += ResumeMatch;
     }
 
+    internal static bool TryResolveTheme(ThemeCatalog catalog, int choice, MatchConfiguration board,
+        out MatchConfiguration resolved)
+    {
+        ThemeCatalog.Entry entry = choice == PlayerPreferences.RandomTheme
+            ? catalog?.PickRandomAvailable()
+            : catalog?.GetAvailable().Find(candidate => candidate.Id == choice);
+        resolved = entry == null ? null
+            : new MatchConfiguration(board.Difficulty, entry.Id, board.Rows, board.Columns, board.MineCount);
+        return resolved != null;
+    }
+
     internal static string ReplaceMatch(ThemeCatalog catalog, SavedMatchState expected, MatchConfiguration configuration)
     {
         int buildIndex = BuildIndexForTheme(catalog, configuration.Theme);

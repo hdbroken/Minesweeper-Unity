@@ -80,8 +80,9 @@ public sealed class SettingsView : MonoBehaviour
         _sfxPercent.text = $"{Mathf.RoundToInt(preferences.SfxVolume * 100)}%";
         _availableThemes = _themeCatalog?.GetAvailable() ?? new List<ThemeCatalog.Entry>();
         ThemeCatalog.Entry theme = _availableThemes.Find(entry => entry.Id == _selectedTheme);
-        _themeLabel.text = theme?.Label ?? "Unavailable";
-        _theme.interactable = _availableThemes.Count > (theme == null ? 0 : 1);
+        _themeLabel.text = _selectedTheme == PlayerPreferences.RandomTheme
+            ? "Random" : theme?.Label ?? "Unavailable";
+        _theme.interactable = _availableThemes.Count > 0 || _selectedTheme != PlayerPreferences.RandomTheme;
         _difficultyLabel.text = preferences.DefaultDifficulty.ToString();
     }
 
@@ -106,13 +107,15 @@ public sealed class SettingsView : MonoBehaviour
 
     private void NextTheme()
     {
-        if (_availableThemes == null || _availableThemes.Count == 0)
+        if (_availableThemes == null || !_theme.interactable)
         {
             return;
         }
 
         int current = _availableThemes.FindIndex(entry => entry.Id == _selectedTheme);
-        _selectedTheme = _availableThemes[(current + 1) % _availableThemes.Count].Id;
+        int next = current + 1;
+        _selectedTheme = next < _availableThemes.Count
+            ? _availableThemes[next].Id : PlayerPreferences.RandomTheme;
         Edited?.Invoke();
     }
 

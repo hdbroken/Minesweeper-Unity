@@ -58,7 +58,7 @@ public abstract class ProfilePlayModeTests
         }
     }
 
-    protected static void RenderScene(string output, int width, int height)
+    protected static void RenderScene(string output, int width, int height, Action updateLayout = null)
     {
         Camera camera = Camera.main;
         RenderTexture target = RenderTexture.GetTemporary(width, height, 24);
@@ -69,6 +69,7 @@ public abstract class ProfilePlayModeTests
         {
             camera.targetTexture = target;
             Canvas.ForceUpdateCanvases();
+            updateLayout?.Invoke();
             camera.Render();
             RenderTexture.active = target;
             image.ReadPixels(new Rect(0, 0, width, height), 0, 0);

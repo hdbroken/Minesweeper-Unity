@@ -71,6 +71,24 @@ public sealed class PlayerPreferencesTests
         Assert.That(restored.LastCustom.MineCount, Is.EqualTo(12));
     }
 
+    [Test]
+    public void RandomPreferenceRoundTripsWithoutBecomingAMatchTheme()
+    {
+        var session = PlayerPreferencesSession.Open(PreferencesRoot);
+        session.Apply(new PlayerPreferences(true, 1f, true, 1f, true,
+            PlayerPreferences.RandomTheme, MatchDifficulty.Custom, 6, 12, 21));
+        Assert.That(session.TryCommit(), Is.True);
+        Assert.That(File.ReadAllText(PreferencesFile), Does.Contain("\"defaultTheme\":\"random\""));
+
+        PlayerPreferences restored = PlayerPreferencesSession.Open(PreferencesRoot).Current;
+        Assert.That(restored.DefaultTheme, Is.EqualTo(PlayerPreferences.RandomTheme));
+        Assert.That(restored.LastCustom.Rows, Is.EqualTo(6));
+        Assert.That(restored.LastCustom.Columns, Is.EqualTo(12));
+        Assert.That(restored.LastCustom.MineCount, Is.EqualTo(21));
+        Assert.Throws<ArgumentOutOfRangeException>(() =>
+            MatchConfiguration.ForPreset(MatchDifficulty.Easy, PlayerPreferences.RandomTheme));
+    }
+
     [TestCase("{")]
     [TestCase("{}")]
     [TestCase("future")]

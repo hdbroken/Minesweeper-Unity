@@ -197,11 +197,28 @@ namespace Minesweeper.Persistence
                 Read<bool>(json, "musicEnabled", JTokenType.Boolean), ReadVolume(json, "musicVolume"),
                 Read<bool>(json, "sfxEnabled", JTokenType.Boolean), ReadVolume(json, "sfxVolume"),
                 Read<bool>(json, "vibrationEnabled", JTokenType.Boolean),
-                Read<int>(json, "defaultTheme", JTokenType.Integer),
+                ReadDefaultTheme(json),
                 (MatchDifficulty)Read<int>(json, "defaultDifficulty", JTokenType.Integer),
                 Read<int>(json, "customRows", JTokenType.Integer),
                 Read<int>(json, "customColumns", JTokenType.Integer),
                 Read<int>(json, "customMines", JTokenType.Integer));
+        }
+
+        private static int ReadDefaultTheme(JObject json)
+        {
+            JToken theme = json["defaultTheme"];
+            if (theme?.Type == JTokenType.String && theme.Value<string>() == "random")
+            {
+                return PlayerPreferences.RandomTheme;
+            }
+
+            int id = Read<int>(json, "defaultTheme", JTokenType.Integer);
+            if (id < 0)
+            {
+                throw new JsonReaderException("Invalid theme ID.");
+            }
+
+            return id;
         }
 
         private static float ReadVolume(JObject json, string name)
@@ -236,7 +253,8 @@ namespace Minesweeper.Persistence
                 ["sfxEnabled"] = preferences.SfxEnabled,
                 ["sfxVolume"] = preferences.SfxVolume,
                 ["vibrationEnabled"] = preferences.VibrationEnabled,
-                ["defaultTheme"] = preferences.DefaultTheme,
+                ["defaultTheme"] = preferences.DefaultTheme == PlayerPreferences.RandomTheme
+                    ? new JValue("random") : new JValue(preferences.DefaultTheme),
                 ["defaultDifficulty"] = (int)preferences.DefaultDifficulty,
                 ["customRows"] = preferences.LastCustom.Rows,
                 ["customColumns"] = preferences.LastCustom.Columns,
