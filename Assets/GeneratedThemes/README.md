@@ -1,5 +1,16 @@
 # Temas por capas para Unity
 
+## Catálogo de producción y décimo tema
+
+El [catálogo](../Settings/ThemeCatalog.asset) habilita Beach (0), Forest (1), Space (2), Frozen (3), Volcano (4), Underwater (5), Desert (6), Crystal Cave (7) y Ancient Ruins (8). Las secciones históricas de esta guía describen la integración inicial de Beach, Forest y Space.
+
+1. Usar [Frozen](../../docs/reports/MIN-59-frozen.md) como ejemplo. En Unity, guardar una escena para el nuevo tema y sus prefabs de celda, tablero, entorno, HUD y sesión. Conservar los enlaces entre las raíces, el estilo de celda, el origen del pool y las referencias de cámara, pausa, resultado y feedback. Verificar en el Inspector los overrides y que cada instancia utilice el prefab nuevo donde corresponda.
+2. Importar por separado el fondo, las superficies, las marcas, la mina, la decoración y una miniatura de 128 × 256. La miniatura debe tener su propio PNG y sprite. Los selectores cargan los sprites enlazados en el catálogo, así que una referencia al fondo completo arrastraría esa textura al menú. Conservar el alfa, registrar fuentes, licencia y transformaciones, y revisar en Unity el pivote, PPU, filtro y recorte. Reutilizar los paneles seccionados y el material TMP cuando sean compatibles con el diseño.
+3. Añadir la escena habilitada a los perfiles de build. En `ThemeCatalog`, agregar una entrada habilitada con ID **9**, rótulo, miniatura y SceneAsset. Unity guarda la ruta al validar el asset. Conservar los IDs 0–8 y evitar duplicados, ya que el catálogo excluye todas las entradas con un ID repetido. El orden de las entradas determina el recorrido del selector. La opción Random elige entre las entradas elegibles.
+4. Con un perfil QA, verificar la décima tarjeta y Random en New Game y Settings, y probar Start, Pause, Continue, resultados y Play Again. Confirmar el mismo ID después de cerrar y volver a ejecutar, y que al regresar al menú se descargue la escena y se libere su pool. Revisar tablero cerrado, marcas, números, resultado y encuadre en vertical compacto y horizontal, incluido Custom 16 × 16 con 76 minas.
+
+La [dirección visual](../../docs/reports/MIN-53-direccion-visual-y-linea-base.md#guía-de-arte) define los criterios de arte, importación, tipografía y capturas. El [roadmap](../../docs/roadmap.md) enlaza los informes por entrega.
+
 Tres temas: Beach (playa), Forest (bosque), Space (ciencia ficción).
 
 La revisión actual usa ArtV2: 18 PNG por tema, con cuatro superficies cubiertas, cuatro reveladas, mascota, bandera, reloj, engranaje, dos decoraciones, botón, pala, cabecera continua y fondo. Los originales permanecen en Art. Las nuevas superficies, cabeceras y fondos se generaron de nuevo a partir de la referencia del usuario mediante el generador integrado de imágenes. Atlas y prompts exactos: Sources/*-v2-atlas.png y Sources/prompts-v2.json. Son reconstrucciones visuales; no se garantiza identidad píxel por píxel con la referencia aplanada.
