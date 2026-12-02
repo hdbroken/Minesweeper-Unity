@@ -14,7 +14,7 @@ public sealed class AtomicFileReplacementTests
         AtomicFileReplacement.Publish(() =>
         {
             attempts++;
-            if (attempts < 4)
+            if (attempts < 6)
             {
                 throw new IOException("Synthetic Windows replacement collision.", error);
             }
@@ -24,13 +24,14 @@ public sealed class AtomicFileReplacementTests
             return true;
         });
 
-        Assert.That(attempts, Is.EqualTo(4));
-        Assert.That(observations, Is.EqualTo(3));
+        Assert.That(attempts, Is.EqualTo(6));
+        Assert.That(observations, Is.EqualTo(5));
     }
 
     [TestCase(unchecked((int)0x80070497), 1, 1, 1)]
     [TestCase(unchecked((int)0x80070497), 2, 2, 2)]
-    [TestCase(unchecked((int)0x80070020), 0, 4, 3)]
+    [TestCase(unchecked((int)0x80070497), 0, 6, 5)]
+    [TestCase(unchecked((int)0x80070020), 0, 6, 5)]
     [TestCase(unchecked((int)0x80070005), 0, 1, 0)]
     public void PublicationStopsAtChangedStateOrTheAttemptLimit(
         int error, int changeOnObservation, int expectedAttempts, int expectedObservations)

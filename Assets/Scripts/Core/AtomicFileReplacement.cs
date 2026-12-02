@@ -12,8 +12,8 @@ namespace Minesweeper.Persistence
     {
         private const int SharingViolation = unchecked((int)0x80070020);
         private const int UnableToRemoveReplaced = unchecked((int)0x80070497);
-        private const int MaximumAttempts = 4;
-        private const int RetryDelayMilliseconds = 20;
+        private const int MaximumAttempts = 6;
+        private const int RetryDelayStepMilliseconds = 20;
 
         internal static void Publish(Action replace, Func<bool> isUnchanged)
         {
@@ -27,8 +27,8 @@ namespace Minesweeper.Persistence
                 catch (IOException exception) when (attempt < MaximumAttempts
                     && (exception.HResult is SharingViolation or UnableToRemoveReplaced))
                 {
-                    // A short delay lets a transient handle close before checking the publication inputs again.
-                    Thread.Sleep(RetryDelayMilliseconds);
+                    // Back off under contention, with at most 300 ms of total sleep.
+                    Thread.Sleep(attempt * RetryDelayStepMilliseconds);
                     if (!isUnchanged())
                     {
                         throw;
